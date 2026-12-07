@@ -715,11 +715,17 @@ button {
 
 .preview-caption {
   position: absolute;
+  top: 18px;
   right: 18px;
-  bottom: 25px;
-  color: #414958;
+  max-width: calc(100% - 36px);
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  background: rgba(17, 18, 20, 0.88);
+  color: #fff;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .project-description {
@@ -1307,8 +1313,9 @@ button {
 
   .preview-caption {
     right: 12px;
-    bottom: 20px;
-    font-size: 9px;
+    top: 12px;
+    max-width: calc(100% - 24px);
+    font-size: 10px;
   }
 
   .project-eyebrow {

@@ -177,7 +177,7 @@ export const portfolio = {
   contacts: {
     section: { number: '05', label: 'Kontak', title: 'Kontak & Profil' },
     intro:
-      'Hubungi saya melalui email, Discord, atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
+      'Hubungi saya melalui email, atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
     links: [
       {
         label: 'GitHub',
