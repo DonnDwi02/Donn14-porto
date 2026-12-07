@@ -58,6 +58,7 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('donn14-theme') !== 'light')
+  const pendingSectionRef = useRef<string | null>(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
@@ -75,6 +76,13 @@ function Navbar() {
     const updateActiveSection = () => {
       const activeLine =
         (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0) + 32
+      const pendingSection = pendingSectionRef.current
+        ? document.getElementById(pendingSectionRef.current)
+        : null
+
+      if (pendingSection && pendingSection.getBoundingClientRect().top > activeLine) return
+      pendingSectionRef.current = null
+
       const currentSections = sections.filter(
         (section) => section.getBoundingClientRect().top <= activeLine,
       )
@@ -134,7 +142,18 @@ function Navbar() {
                 key={item.label}
                 href={item.href}
                 aria-current={activeSection === item.href.slice(1) ? 'location' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  const sectionId = item.href.slice(1)
+                  const target = document.getElementById(sectionId)
+                  const activeLine =
+                    (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0) +
+                    32
+
+                  setActiveSection(sectionId)
+                  pendingSectionRef.current =
+                    target && target.getBoundingClientRect().top > activeLine ? sectionId : null
+                  setMenuOpen(false)
+                }}
               >
                 {item.label}
               </a>
