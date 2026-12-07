@@ -43,14 +43,14 @@ export const portfolio = {
     skipLink: 'Lewati ke konten',
     profileLabel: 'Profil',
     allProjects: 'Semua',
-    projectFiltersLabel: 'Filter teknologi proyek',
+    projectFiltersLabel: 'Filter teknologi project',
     projectDetailLabel: (title: string) => `Lihat detail ${title}`,
     closeDetailLabel: 'Tutup detail',
     closeDetail: 'Tutup',
     technologiesLabel: 'Teknologi terkait',
     technology: 'Teknologi',
     viewProject: 'Lihat Website',
-    openProject: 'Buka proyek',
+    openProject: 'Buka project',
     backToTop: 'Kembali ke atas',
     footerTagline: 'Ruang untuk memperkenalkan diri dan karya.',
     copyright: '©',
@@ -62,7 +62,7 @@ export const portfolio = {
     school: 'RPL 1 · SMKS PGRI Wlingi',
     image: '/donn14-profile.webp',
     imageAlt: 'Siluet foto profil Donn14',
-    viewProjects: 'Lihat Proyek',
+    viewProjects: 'Lihat Project',
     contact: 'Hubungi Saya',
   },
   about: {
@@ -130,13 +130,13 @@ export const portfolio = {
     ],
   },
   projects: {
-    section: { number: '04', label: 'Proyek', title: 'Proyek Pilihan' },
+    section: { number: '04', label: 'Project', title: 'Project Pilihan' },
     items: [
       {
         id: 'jastip-bydsi',
         number: '01',
         title: 'Jastip byDSI',
-        category: 'Proyek Unggulan · Pengembangan Web',
+        category: 'Project Unggulan · Pengembangan Web',
         tagline: 'Luxury Sourcing Concierge',
         description:
           'Situs Jastip byDSI menampilkan layanan personal shopper dan katalog produk, disertai informasi pre-order serta akses pelacakan pesanan.',
@@ -154,10 +154,10 @@ export const portfolio = {
         id: 'donn14-portfolio',
         number: '02',
         title: 'Portofolio Donn14',
-        category: 'Proyek Pribadi · Portofolio Web',
+        category: 'Project Pribadi · Portofolio Web',
         tagline: 'Profil, pembelajaran, dan karya',
         description:
-          'Situs portofolio pribadi untuk memperkenalkan profil, perjalanan belajar, keterampilan, dan proyek yang sedang dikembangkan.',
+          'Situs portofolio pribadi untuk memperkenalkan profil, perjalanan belajar, keterampilan, dan project yang sedang dikembangkan.',
         role: 'Peran saya: merancang dan mengembangkan situs portofolio ini.',
         image: '/donn14-portfolio-preview.webp',
         imageAlt: 'Tampilan halaman utama situs portofolio Donn14',
@@ -225,7 +225,7 @@ export const portfolio = {
     { label: 'Tentang', href: '#about' },
     { label: 'Perjalanan', href: '#journey' },
     { label: 'Teknologi', href: '#skills' },
-    { label: 'Proyek', href: '#projects' },
+    { label: 'Project', href: '#projects' },
     { label: 'Kontak', href: '#contact' },
   ],
 }
