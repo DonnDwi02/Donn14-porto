@@ -412,7 +412,7 @@ function Projects() {
           </div>
           {projects.map((project) => <article className="project-showcase project-featured" key={project.id}>
             <a
-              className="project-preview jastip-preview"
+              className="project-preview project-image-preview"
               href="#project-detail"
               onClick={(event) => {
                 event.preventDefault()
@@ -424,8 +424,8 @@ function Projects() {
               <img
                 src={project.image}
                 alt={project.imageAlt}
-                width="1200"
-                height="896"
+                width={project.imageWidth}
+                height={project.imageHeight}
                 decoding="async"
                 loading="lazy"
               />
