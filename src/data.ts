@@ -17,6 +17,15 @@ import {
 
 export const portfolio = {
   name: 'Donn14',
+  metadata: {
+    title: 'Donn14 — Siswa RPL 1 & Web Development',
+    description:
+      'Portofolio Donn14, siswa RPL 1 SMKS PGRI Wlingi yang sedang menjalani PKL di ARRE TECH (RRTC) dan belajar web development, PHP, serta database.',
+    themeColors: {
+      dark: '#111214',
+      light: '#f6f4f0',
+    },
+  },
   links: {
     github: 'https://github.com/donyristanto',
     repository: 'https://github.com/donyristanto04-hash/Donn14-porto',
@@ -44,7 +53,6 @@ export const portfolio = {
     openProject: 'Buka proyek',
     backToTop: 'Kembali ke atas',
     footerTagline: 'Ruang untuk memperkenalkan diri dan karya.',
-    whatsappLabel: 'Mulai percakapan melalui WhatsApp',
     copyright: '©',
   },
   profile: {
@@ -136,9 +144,9 @@ export const portfolio = {
         image: '/jastip-bydsi-hero.webp',
         imageAlt:
           'Produk Stanley Quencher warna merah muda yang ditampilkan Jastip byDSI',
-        brandImage: '/jastip-bydsi-brand.png',
+        brandImage: '/jastip-bydsi-brand.webp',
         url: 'https://jastip-by-dsi.vercel.app/',
-        technologies: ['Web', 'React'],
+        technologies: ['React'],
       },
     ],
   },
@@ -188,6 +196,8 @@ export const portfolio = {
         href: 'https://wa.me/6285649059650',
         icon: MessageCircle,
         external: true,
+        variant: 'whatsapp',
+        ariaLabel: 'Mulai percakapan melalui WhatsApp',
       },
     ],
   },

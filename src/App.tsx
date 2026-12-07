@@ -19,19 +19,16 @@ function Reveal({
   className?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(
+    () =>
+      typeof window === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window),
+  )
 
   useEffect(() => {
     const element = ref.current
-    if (!element) return
-
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window)
-    ) {
-      setVisible(true)
-      return
-    }
+    if (!element || visible) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -45,7 +42,7 @@ function Reveal({
 
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [visible])
 
   return (
     <div
@@ -65,6 +62,9 @@ function Navbar() {
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
     localStorage.setItem('donn14-theme', darkMode ? 'dark' : 'light')
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', portfolio.metadata.themeColors[darkMode ? 'dark' : 'light'])
   }, [darkMode])
 
   useEffect(() => {
@@ -149,7 +149,13 @@ function Navbar() {
           >
             <Github size={17} aria-hidden="true" />
           </a>
-          <button className="theme-toggle" type="button" onClick={() => setDarkMode((mode) => !mode)} aria-label={darkMode ? portfolio.ui.lightTheme : portfolio.ui.darkTheme}>
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={darkMode ? portfolio.ui.lightTheme : portfolio.ui.darkTheme}
+            aria-pressed={darkMode}
+            onClick={() => setDarkMode((mode) => !mode)}
+          >
             {darkMode ? portfolio.ui.lightThemeLabel : portfolio.ui.darkThemeLabel}
           </button>
         </div>
@@ -322,8 +328,51 @@ function Skills() {
 function Projects() {
   const [technology, setTechnology] = useState(portfolio.ui.allProjects)
   const [selectedProject, setSelectedProject] = useState<(typeof portfolio.projects.items)[number] | null>(null)
+  const projectTriggerRef = useRef<HTMLAnchorElement | null>(null)
+  const modalRef = useRef<HTMLElement | null>(null)
   const technologies = [portfolio.ui.allProjects, ...new Set(portfolio.projects.items.flatMap((project) => project.technologies))]
   const projects = portfolio.projects.items.filter((project) => technology === portfolio.ui.allProjects || project.technologies.includes(technology))
+
+  useEffect(() => {
+    if (!selectedProject) return
+
+    const previousOverflow = document.body.style.overflow
+    const closeButton = modalRef.current?.querySelector<HTMLButtonElement>('button')
+    closeButton?.focus()
+    document.body.style.overflow = 'hidden'
+
+    const handleModalKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProject(null)
+        return
+      }
+
+      if (event.key !== 'Tab') return
+
+      const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      )
+      if (!focusableElements?.length) return
+
+      const firstElement = focusableElements[0]
+      const lastElement = focusableElements[focusableElements.length - 1]
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault()
+        lastElement.focus()
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault()
+        firstElement.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleModalKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleModalKeyDown)
+      document.body.style.overflow = previousOverflow
+      projectTriggerRef.current?.focus()
+    }
+  }, [selectedProject])
+
   return (
     <section className="projects-section section-space" id="projects">
       <div className="page-width">
@@ -336,7 +385,11 @@ function Projects() {
             <a
               className="project-preview jastip-preview"
               href="#project-detail"
-              onClick={(event) => { event.preventDefault(); setSelectedProject(project) }}
+              onClick={(event) => {
+                event.preventDefault()
+                projectTriggerRef.current = event.currentTarget
+                setSelectedProject(project)
+              }}
               aria-label={portfolio.ui.projectDetailLabel(project.title)}
             >
               <img
@@ -373,7 +426,40 @@ function Projects() {
               </a>
             </div>
           </article>)}
-          {selectedProject && <div className="project-modal-backdrop" role="presentation" onClick={() => setSelectedProject(null)}><section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" onClick={(event) => event.stopPropagation()}><button className="modal-close" type="button" onClick={() => setSelectedProject(null)} aria-label={portfolio.ui.closeDetailLabel}>{portfolio.ui.closeDetail}</button><h3 id="project-modal-title">{selectedProject.title}</h3><p>{selectedProject.description}</p><p>{selectedProject.role}</p><p>{portfolio.ui.technology}: {selectedProject.technologies.join(', ')}</p><a href={selectedProject.url} target="_blank" rel="noreferrer">{portfolio.ui.openProject} <ArrowUpRight size={15} /></a></section></div>}
+          {selectedProject && (
+            <div
+              className="project-modal-backdrop"
+              role="presentation"
+              onClick={() => setSelectedProject(null)}
+            >
+              <section
+                ref={modalRef}
+                className="project-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-modal-title"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <button
+                  className="modal-close"
+                  type="button"
+                  onClick={() => setSelectedProject(null)}
+                  aria-label={portfolio.ui.closeDetailLabel}
+                >
+                  {portfolio.ui.closeDetail}
+                </button>
+                <h3 id="project-modal-title">{selectedProject.title}</h3>
+                <p>{selectedProject.description}</p>
+                <p>{selectedProject.role}</p>
+                <p>
+                  {portfolio.ui.technology}: {selectedProject.technologies.join(', ')}
+                </p>
+                <a href={selectedProject.url} target="_blank" rel="noreferrer">
+                  {portfolio.ui.openProject} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </section>
+            </div>
+          )}
 
         </Reveal>
       </div>
@@ -390,17 +476,23 @@ function Contact() {
           <div className="contact-layout">
             <p>{portfolio.contacts.intro}</p>
             <div className="contact-links">
-              {portfolio.contacts.links.map(({ label, value, href, icon: Icon, external }) => (
+              {portfolio.contacts.links.map(({
+                label,
+                value,
+                href,
+                icon: Icon,
+                external,
+                variant,
+                ariaLabel,
+              }) => (
                 <a
                   key={label}
-                  className={label === 'WhatsApp' ? 'contact-whatsapp' : undefined}
+                  className={variant === 'whatsapp' ? 'contact-whatsapp' : undefined}
                   href={href}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noreferrer' : undefined}
                   aria-label={
-                    label === 'WhatsApp'
-                      ? portfolio.ui.whatsappLabel
-                      : undefined
+                    ariaLabel
                   }
                 >
                   <Icon size={17} aria-hidden="true" />
@@ -442,6 +534,13 @@ function Footer() {
 }
 
 export default function App() {
+  useEffect(() => {
+    document.title = portfolio.metadata.title
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', portfolio.metadata.description)
+  }, [])
+
   return (
     <>
       <a
