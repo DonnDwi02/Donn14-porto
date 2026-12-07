@@ -38,7 +38,7 @@ Tampilan diuji pada viewport ponsel 375 px, tablet 768 px, dan desktop 1440 px.
 
 ## Demo
 
-Demo publik belum tersedia karena belum ada URL deployment aktif yang dapat dikonfirmasi. Setelah deployment berhasil, tambahkan URL aktual pada bagian ini.
+Demo aktif: [myportogw-donn.vercel.app](https://myportogw-donn.vercel.app/).
 
 ## Deploy ke Vercel atau Netlify
 

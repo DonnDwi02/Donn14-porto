@@ -673,11 +673,11 @@ button {
   background: #fff5f7;
 }
 
-.jastip-preview {
+.project-image-preview {
   min-height: 420px;
 }
 
-.jastip-preview > img {
+.project-image-preview > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -687,7 +687,7 @@ button {
   transition: transform 350ms ease;
 }
 
-.jastip-preview:hover > img {
+.project-image-preview:hover > img {
   transform: scale(1.025);
 }
 
@@ -993,8 +993,8 @@ button {
   }
 
   .project-featured,
-  .jastip-preview,
-  .jastip-preview > img {
+  .project-image-preview,
+  .project-image-preview > img {
     min-height: 390px;
   }
 }
@@ -1208,11 +1208,11 @@ button {
     min-height: 0;
   }
 
-  .jastip-preview {
+  .project-image-preview {
     aspect-ratio: 1.25 / 1;
   }
 
-  .jastip-preview > img {
+  .project-image-preview > img {
     aspect-ratio: 1.25 / 1;
   }
 
