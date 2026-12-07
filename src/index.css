@@ -840,6 +840,16 @@ button {
   grid-template-columns: 20px minmax(0, 1fr) 16px;
 }
 
+.contact-links a.contact-link-email {
+  grid-column: 1 / -1;
+}
+
+.contact-links a .contact-email-address {
+  display: block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .contact-links a:hover {
   border-color: rgba(208, 164, 138, 0.45);
   background: rgba(208, 164, 138, 0.04);
@@ -1294,6 +1304,10 @@ button {
   }
 
   .profile-meta {
+    font-size: 11px;
+  }
+
+  .contact-links a .contact-email-address {
     font-size: 11px;
   }
 

@@ -513,30 +513,36 @@ function Contact() {
                 external,
                 variant,
                 ariaLabel,
-              }) => (
-                <a
-                  key={label}
-                  className={[
-                    external && 'contact-link-external',
-                    variant === 'whatsapp' && 'contact-whatsapp',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  href={href}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noreferrer' : undefined}
-                  aria-label={
-                    ariaLabel
-                  }
-                >
-                  <Icon size={17} aria-hidden="true" />
-                  <span>
-                    <small>{label}</small>
-                    {value}
-                  </span>
-                  {external && <ArrowUpRight size={16} aria-hidden="true" />}
-                </a>
-              ))}
+              }) => {
+                const isEmail = href.startsWith('mailto:')
+                return (
+                  <a
+                    key={label}
+                    className={[
+                      external && 'contact-link-external',
+                      isEmail && 'contact-link-email',
+                      variant === 'whatsapp' && 'contact-whatsapp',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noreferrer' : undefined}
+                    aria-label={ariaLabel}
+                  >
+                    <Icon size={17} aria-hidden="true" />
+                    <span>
+                      <small>{label}</small>
+                      {isEmail ? (
+                        <span className="contact-email-address">{value}</span>
+                      ) : (
+                        value
+                      )}
+                    </span>
+                    {external && <ArrowUpRight size={16} aria-hidden="true" />}
+                  </a>
+                )
+              })}
             </div>
           </div>
         </Reveal>
