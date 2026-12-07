@@ -44,6 +44,7 @@ export const portfolio = {
     profileLabel: 'Profil',
     allProjects: 'Semua',
     projectFiltersLabel: 'Filter teknologi proyek',
+    projectResultsLabel: (count: number) => `${count} proyek ditampilkan`,
     projectDetailLabel: (title: string) => `Lihat detail ${title}`,
     closeDetailLabel: 'Tutup detail',
     closeDetail: 'Tutup',
