@@ -553,7 +553,11 @@ function Contact() {
                     <Icon size={17} aria-hidden="true" />
                     <span>
                       <small>{label}</small>
-                      {value}
+                      {isEmail ? (
+                        <span className="contact-email-address">{value}</span>
+                      ) : (
+                        value
+                      )}
                     </span>
                     {external && <ArrowUpRight size={16} aria-hidden="true" />}
                   </a>
@@ -575,7 +579,11 @@ function Contact() {
                       ) : (
                         <Copy size={16} aria-hidden="true" />
                       )}
-                      <span>{emailCopied ? portfolio.ui.copiedEmail : portfolio.ui.copyEmail}</span>
+                      <span>
+                        {emailCopied
+                          ? portfolio.ui.copiedEmailButton
+                          : portfolio.ui.copyEmailButton}
+                      </span>
                     </button>
                     <span className="copy-email-status" role="status" aria-live="polite">
                       {emailCopyFailed
