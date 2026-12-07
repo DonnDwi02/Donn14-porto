@@ -18,6 +18,8 @@
   --text-primary: #ededeb;
   --text-secondary: #a4a6a2;
   --accent: #d0a48a;
+  --button-primary-text: #17181a;
+  --button-primary-hover-text: #17181a;
   --border: rgba(255, 255, 255, 0.09);
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "DM Sans", sans-serif;
@@ -32,6 +34,8 @@
   --text-primary: #20211f;
   --text-secondary: #62645f;
   --accent: #9b6245;
+  --button-primary-text: #ffffff;
+  --button-primary-hover-text: #ffffff;
   --border: rgba(30, 31, 29, 0.13);
   color: #20211f;
 }
@@ -312,11 +316,12 @@ button {
 
 .button-primary {
   background: var(--text-primary);
-  color: #17181a;
+  color: var(--button-primary-text);
 }
 
 .button-primary:hover {
   background: var(--accent);
+  color: var(--button-primary-hover-text);
 }
 
 .button-secondary {
