@@ -487,7 +487,12 @@ function Contact() {
               }) => (
                 <a
                   key={label}
-                  className={variant === 'whatsapp' ? 'contact-whatsapp' : undefined}
+                  className={[
+                    external && 'contact-link-external',
+                    variant === 'whatsapp' && 'contact-whatsapp',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                   href={href}
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noreferrer' : undefined}
