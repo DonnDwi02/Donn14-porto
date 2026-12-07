@@ -27,14 +27,14 @@ export const portfolio = {
     },
   },
   links: {
-    github: 'https://github.com/donyristanto',
+    github: 'https://github.com/DonnDwi02',
     repository: 'https://github.com/donyristanto04-hash/Donn14-porto',
   },
   ui: {
     navigationLabel: 'Navigasi utama',
     openMenu: 'Buka menu navigasi',
     closeMenu: 'Tutup menu navigasi',
-    githubLabel: 'Kunjungi GitHub Donn.144p',
+    githubLabel: 'Kunjungi GitHub DonnDwi02 (DonnTugas)',
     lightTheme: 'Gunakan tema terang',
     darkTheme: 'Gunakan tema gelap',
     lightThemeLabel: 'Terang',
@@ -157,14 +157,14 @@ export const portfolio = {
     links: [
       {
         label: 'GitHub',
-        value: 'Donn.144p',
-        href: 'https://github.com/donyristanto',
+        value: 'DonnDwi02',
+        href: 'https://github.com/DonnDwi02',
         icon: Github,
         external: true,
       },
       {
         label: 'Repository portofolio',
-        value: 'Kode sumber Donn14',
+        value: 'repo porto Donn14',
         href: 'https://github.com/donyristanto04-hash/Donn14-porto',
         icon: Code2,
         external: true,
