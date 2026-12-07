@@ -199,8 +199,13 @@ button {
   color: var(--text-primary);
   cursor: pointer;
 }
-.project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .project-filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.project-results {
+  margin: 0 0 18px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
 .project-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -759,6 +764,23 @@ button {
   color: var(--accent);
   font-family: var(--mono);
   font-size: 12px;
+}
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-technologies li {
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-size: 11px;
 }
 
 .project-copy {
