@@ -74,6 +74,16 @@ function Navbar() {
       .filter((section): section is HTMLElement => section !== null)
 
     const updateActiveSection = () => {
+      const lastSection = sections[sections.length - 1]
+      const isAtPageBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+
+      if (isAtPageBottom && lastSection) {
+        pendingSectionRef.current = null
+        setActiveSection(lastSection.id)
+        return
+      }
+
       const activeLine =
         (document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0) + 32
       const pendingSection = pendingSectionRef.current
