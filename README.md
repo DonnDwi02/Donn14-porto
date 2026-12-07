@@ -1,6 +1,6 @@
-# Donn14 — Portofolio Siswa RPL
+# Donn14 — Portofolio Siswa RPL 1 
 
-Portofolio pribadi Donn14 dibuat dengan React, TypeScript, dan Vite. Profil, narasi, navigasi, keahlian, proyek, kontak, serta teks aksesibilitas dikelola terpusat di `src/data.ts`. Pengunjung dapat memfilter proyek berdasarkan teknologi, membuka detail proyek, dan memilih tema terang atau gelap.
+Portofolio pribadi Dony Dwi Ristanto dibuat dengan React, TypeScript, dan Vite. Profil, narasi, navigasi, keahlian, proyek, kontak, serta teks aksesibilitas dikelola terpusat di `src/data.ts`. Pengunjung dapat memfilter proyek berdasarkan teknologi, membuka detail proyek, dan memilih tema terang atau gelap.
 
 ## Instalasi dan menjalankan
 
