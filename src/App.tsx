@@ -412,9 +412,6 @@ function Projects() {
           <div className="project-filters" aria-label={portfolio.ui.projectFiltersLabel}>
             {technologies.map((item) => <button key={item} type="button" aria-pressed={technology === item} onClick={() => setTechnology(item)}>{item}</button>)}
           </div>
-          <p className="project-results" aria-live="polite">
-            {portfolio.ui.projectResultsLabel(projects.length)}
-          </p>
           {projects.map((project) => <article className="project-showcase project-featured" key={project.id}>
             <a
               className="project-preview project-image-preview"
@@ -448,9 +445,6 @@ function Projects() {
               </div>
               <h3>{project.title}</h3>
               <p className="project-tagline">{project.tagline}</p>
-              <ul className="project-technologies" aria-label={portfolio.ui.technologiesLabel}>
-                {project.technologies.map((item) => <li key={item}>{item}</li>)}
-              </ul>
               <p className="project-copy">{project.description}</p>
               <p className="project-role">{project.role}</p>
               <a
@@ -510,6 +504,12 @@ function Contact() {
 
   const copyEmail = async (email: string) => {
     try {
+      if (!navigator.clipboard?.writeText) {
+        setEmailCopied(false)
+        setEmailCopyFailed(true)
+        return
+      }
+
       await navigator.clipboard.writeText(email)
       setEmailCopied(true)
       setEmailCopyFailed(false)
@@ -539,8 +539,10 @@ function Contact() {
                 const isEmail = href.startsWith('mailto:')
                 const contactLink = (
                   <a
+                    key={label}
                     className={[
                       external && 'contact-link-external',
+                      isEmail && 'contact-link-email',
                       variant === 'whatsapp' && 'contact-whatsapp',
                     ]
                       .filter(Boolean)
@@ -553,13 +555,17 @@ function Contact() {
                     <Icon size={17} aria-hidden="true" />
                     <span>
                       <small>{label}</small>
-                      {value}
+                      {isEmail ? (
+                        <span className="contact-email-address">{value}</span>
+                      ) : (
+                        value
+                      )}
                     </span>
                     {external && <ArrowUpRight size={16} aria-hidden="true" />}
                   </a>
                 )
 
-                if (!isEmail) return <div key={label}>{contactLink}</div>
+                if (!isEmail) return contactLink
 
                 return (
                   <div className="contact-entry-copy" key={label}>
@@ -575,7 +581,11 @@ function Contact() {
                       ) : (
                         <Copy size={16} aria-hidden="true" />
                       )}
-                      <span>{emailCopied ? portfolio.ui.copiedEmail : portfolio.ui.copyEmail}</span>
+                      <span>
+                        {emailCopied
+                          ? portfolio.ui.copiedEmailButton
+                          : portfolio.ui.copyEmailButton}
+                      </span>
                     </button>
                     <span className="copy-email-status" role="status" aria-live="polite">
                       {emailCopyFailed
