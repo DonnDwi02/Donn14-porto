@@ -56,7 +56,7 @@ export const portfolio = {
     copyright: '©',
   },
   profile: {
-    greeting: 'Halo, saya Donn14.',
+    greeting: 'Halo, saya Dony Dwi Ristanto.',
     headline: 'Siswa RPL 1 yang sedang belajar web development.',
     intro: 'Saat ini saya menjalani PKL di ARRE TECH (RRTC).',
     school: 'RPL 1 · SMKS PGRI Wlingi',
