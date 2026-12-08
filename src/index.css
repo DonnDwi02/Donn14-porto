@@ -183,11 +183,12 @@ img { max-width: 100%; }
 .contact-links a > svg:last-child { color: var(--text-muted); }
 
 .site-footer { border-top: 1px solid var(--border); }
-.footer-inner { display: flex; min-height: 68px; align-items: center; gap: 18px; }
-.footer-brand { font-size: 12px; }
-.footer-inner > p { margin: 0; color: var(--text-muted); font-size: 9px; }
-.footer-right { display: flex; align-items: center; gap: 17px; margin-left: auto; color: var(--text-muted); font-size: 8px; }
-.footer-right a { display: grid; width: 28px; height: 28px; place-items: center; color: var(--text-secondary); }
+.footer-inner { display: flex; min-height: 82px; align-items: center; gap: 20px; }
+.footer-brand { font-size: 15px; }
+.footer-inner > p { margin: 0; color: var(--text-muted); font-size: 12px; }
+.footer-right { display: flex; align-items: center; gap: 12px; margin-left: auto; color: var(--text-muted); font-size: 10px; }
+.footer-right a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-secondary); transition: color 160ms ease, border-color 160ms ease, background 160ms ease; }
+.footer-right a:hover { border-color: var(--border-strong); background: var(--surface-raised); }
 .footer-right a:hover { color: var(--text-primary); }
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.7,.2,1); }
 .reveal-visible { opacity: 1; transform: none; }
@@ -246,9 +247,10 @@ img { max-width: 100%; }
   .contact-map { min-height: 250px; }
   .contact-links { gap: 7px; }
   .contact-links a { min-height: 47px; }
-  .footer-inner { min-height: 76px; flex-wrap: wrap; gap: 6px 12px; padding-block: 12px; }
+  .footer-inner { min-height: 88px; flex-wrap: wrap; gap: 8px 14px; padding-block: 14px; }
   .footer-inner > p { order: 3; flex-basis: 100%; }
-  .footer-right { gap: 8px; }
+  .footer-right { gap: 8px; font-size: 9px; }
+  .footer-right a { width: 34px; height: 34px; }
 }
 @media (max-width: 390px) {
   .page-width { width: calc(100% - 32px); }
