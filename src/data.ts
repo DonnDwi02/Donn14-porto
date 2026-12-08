@@ -22,13 +22,13 @@ export const portfolio = {
     description:
       'Portofolio Donn14, siswa RPL 1 SMKS PGRI Wlingi yang sedang menjalani PKL di ARRE TECH (RRTC) dan belajar web development, PHP, serta database.',
     themeColors: {
-      dark: '#111214',
-      light: '#f6f4f0',
+      dark: '#090909',
+      light: '#f5f5f4',
     },
   },
   links: {
     github: 'https://github.com/DonnDwi02',
-    repository: 'https://github.com/donyristanto04-hash/Donn14-porto',
+    repository: 'https://github.com/DonnDwi02/Donn14-porto',
   },
   ui: {
     navigationLabel: 'Navigasi utama',
@@ -42,31 +42,44 @@ export const portfolio = {
     homeLabel: 'Donn14, kembali ke beranda',
     skipLink: 'Lewati ke konten',
     profileLabel: 'Profil',
+    connectLabel: 'Connect',
     allProjects: 'Semua',
-    projectFiltersLabel: 'Filter teknologi proyek',
+    projectFiltersLabel: 'Filter teknologi project',
     projectDetailLabel: (title: string) => `Lihat detail ${title}`,
+    projectDetails: 'Lihat detail',
     closeDetailLabel: 'Tutup detail',
     closeDetail: 'Tutup',
     technologiesLabel: 'Teknologi terkait',
     technology: 'Teknologi',
     viewProject: 'Lihat Website',
-    openProject: 'Buka proyek',
+    openProject: 'Buka project',
     backToTop: 'Kembali ke atas',
     footerTagline: 'Ruang untuk memperkenalkan diri dan karya.',
     copyright: '©',
   },
   profile: {
-    greeting: 'Halo, saya Dony Dwi Ristanto.',
-    headline: 'Siswa RPL 1 yang sedang belajar web development.',
-    intro: 'Saat ini saya menjalani PKL di ARRE TECH (RRTC).',
+    fullName: 'Dony Dwi Ristanto',
+    greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
+    headline: 'Siswa RPL yang belajar web development.',
+    intro: 'Merancang dan membangun pengalaman digital lewat kode dan desain.',
     school: 'RPL 1 · SMKS PGRI Wlingi',
     image: '/donn14-profile.webp',
     imageAlt: 'Siluet foto profil Donn14',
+    badges: [
+      { label: 'RPL 1 · SMKS PGRI Wlingi', icon: Code2 },
+      { label: 'PKL di ARRE TECH (RRTC)', icon: PanelsTopLeft },
+      { label: 'PHP & Database', icon: Database },
+    ],
+    socialLinks: [
+      { label: 'GitHub', href: 'https://github.com/DonnDwi02', icon: Github },
+      { label: 'Instagram', href: 'https://www.instagram.com/Donn.144p/', icon: Instagram },
+      { label: 'TikTok', href: 'https://www.tiktok.com/@donyristanto14', icon: Music2 },
+    ],
     viewProjects: 'Lihat Proyek',
     contact: 'Hubungi Saya',
   },
   about: {
-    section: { number: '01', label: 'Tentang', title: 'Tentang Saya' },
+    section: { number: '01', label: 'DISCOVER', title: 'Tentang Saya' },
     items: [
       {
         title: 'Minat Saat Ini',
@@ -79,7 +92,7 @@ export const portfolio = {
     ],
   },
   journey: {
-    section: { number: '02', label: 'Perjalanan', title: 'Pendidikan dan PKL' },
+    section: { number: '02', label: 'CAREER PATH', title: 'Pengalaman & Pendidikan' },
     entries: [
       {
         period: 'Saat ini',
@@ -92,7 +105,7 @@ export const portfolio = {
   skills: {
     section: {
       number: '03',
-      label: 'Pembelajaran',
+      label: 'SKILLS & TOOLS',
       title: 'Teknologi yang Saya Pelajari',
       description:
         'Daftar ini mencakup teknologi yang saya gunakan maupun pelajari. Saat ini, fokus belajar saya adalah PHP dan database.',
@@ -130,13 +143,13 @@ export const portfolio = {
     ],
   },
   projects: {
-    section: { number: '04', label: 'Proyek', title: 'Proyek Pilihan' },
+    section: { number: '04', label: 'PORTOFOLIO', title: 'Proyek Pilihan' },
     items: [
       {
         id: 'jastip-bydsi',
         number: '01',
         title: 'Jastip byDSI',
-        category: 'Proyek Unggulan · Pengembangan Web',
+        category: 'Project Unggulan · Pengembangan Web',
         tagline: 'Luxury Sourcing Concierge',
         description:
           'Situs Jastip byDSI menampilkan layanan personal shopper dan katalog produk, disertai informasi pre-order serta akses pelacakan pesanan.',
@@ -146,7 +159,6 @@ export const portfolio = {
           'Produk Stanley Quencher warna merah muda yang ditampilkan Jastip byDSI',
         imageWidth: 1200,
         imageHeight: 896,
-        brandImage: '/jastip-bydsi-brand.webp',
         url: 'https://jastip-by-dsi.vercel.app/',
         technologies: ['React'],
       },
@@ -154,25 +166,27 @@ export const portfolio = {
         id: 'donn14-portfolio',
         number: '02',
         title: 'Portofolio Donn14',
-        category: 'Proyek Pribadi · Portofolio Web',
+        category: 'Project Pribadi · Portofolio Web',
         tagline: 'Profil, pembelajaran, dan karya',
         description:
-          'Situs portofolio pribadi untuk memperkenalkan profil, perjalanan belajar, keterampilan, dan proyek yang sedang dikembangkan.',
+          'Situs portofolio pribadi untuk memperkenalkan profil, perjalanan belajar, keterampilan, dan project yang sedang dikembangkan.',
         role: 'Peran saya: merancang dan mengembangkan situs portofolio ini.',
         image: '/donn14-portfolio-preview.webp',
         imageAlt: 'Tampilan halaman utama situs portofolio Donn14',
         imageWidth: 1440,
         imageHeight: 900,
-        brandImage: '/donn14-profile.webp',
         url: 'https://myportogw-donn.vercel.app/',
         technologies: ['React', 'TypeScript', 'Vite'],
       },
     ],
   },
   contacts: {
-    section: { number: '05', label: 'Kontak', title: 'Kontak & Profil' },
+    section: { number: '05', label: 'GET IN TOUCH', title: 'Hubungi Saya' },
     intro:
-      'Hubungi saya melalui email, atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
+      'Hubungi saya melalui email atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
+    mapLabel: 'Rumah Donn14',
+    mapHref: 'https://maps.app.goo.gl/EdkNm61wRKdRz59H7',
+    mapLinkLabel: 'Buka lokasi rumah Donn14 di Google Maps',
     links: [
       {
         label: 'GitHub',
@@ -228,11 +242,10 @@ export const portfolio = {
     ],
   },
   navigation: [
-    { label: 'Beranda', href: '#home' },
-    { label: 'Tentang', href: '#about' },
-    { label: 'Perjalanan', href: '#journey' },
-    { label: 'Teknologi', href: '#skills' },
-    { label: 'Proyek', href: '#projects' },
-    { label: 'Kontak', href: '#contact' },
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#journey' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Contacts', href: '#contact' },
   ],
 }

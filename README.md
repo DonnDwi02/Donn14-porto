@@ -1,4 +1,4 @@
-# Donn14 — Portofolio Siswa RPL 1
+# Donn14 — Portofolio Dony Dwi Ristanto Siswa RPL 1
 
 Portofolio pribadi Dony Dwi Ristanto dibuat dengan React, TypeScript, dan Vite. Profil, narasi, navigasi, keahlian, proyek, kontak, serta teks aksesibilitas dikelola terpusat di `src/data.ts`. Pengunjung dapat memfilter proyek berdasarkan teknologi, membuka detail proyek, dan memilih tema terang atau gelap.
 
@@ -34,7 +34,7 @@ npm run preview
 
 ![Tangkapan layar portofolio Donn14](./docs/screenshots/donn14-portfolio.webp)
 
-Tampilan diuji pada viewport ponsel 375 px, tablet 768 px, dan desktop 1440 px.
+Tampilan diuji pada viewport 375 px dan 430 px (ponsel), 768 px (tablet), serta 1024 px, 1440 px, dan 1920 px (desktop). Filter proyek, detail proyek, menu mobile, dan pergantian tema juga diperiksa.
 
 ## Demo
 
