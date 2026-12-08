@@ -3,7 +3,10 @@ import {
   ArrowDown,
   ArrowUpRight,
   Github,
+  MapPin,
   Menu,
+  Moon,
+  Sun,
   X,
 } from 'lucide-react'
 import { portfolio } from './data'
@@ -128,7 +131,7 @@ function Navbar() {
           aria-label={portfolio.ui.homeLabel}
           onClick={() => setMenuOpen(false)}
         >
-          {portfolio.name.slice(0, -2)}<span>{portfolio.name.slice(-2)}</span>
+          {portfolio.name}<span className="brand-dot">.</span>
         </a>
 
         <button
@@ -185,7 +188,7 @@ function Navbar() {
             aria-pressed={darkMode}
             onClick={() => setDarkMode((mode) => !mode)}
           >
-            {darkMode ? portfolio.ui.lightThemeLabel : portfolio.ui.darkThemeLabel}
+            {darkMode ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
           </button>
         </div>
       </nav>
@@ -221,7 +224,8 @@ function Hero() {
     <section className="hero page-width" id="home">
       <div className="hero-copy">
         <p className="hero-greeting">{portfolio.profile.greeting}</p>
-        <h1>{portfolio.profile.headline}</h1>
+        <h1>{portfolio.name}</h1>
+        <p className="hero-role">{portfolio.profile.headline}</p>
         <p className="hero-intro">{portfolio.profile.intro}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">
@@ -232,10 +236,12 @@ function Hero() {
           </a>
         </div>
         <div className="hero-social">
-          <span>{portfolio.ui.profileLabel}</span>
-          <a href={githubProfile} target="_blank" rel="noreferrer" aria-label={portfolio.ui.githubLabel}>
-            <Github size={16} aria-hidden="true" />
-          </a>
+          <span>{portfolio.ui.connectLabel}</span>
+          {portfolio.profile.socialLinks.map(({ label, href, icon: Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+              <Icon size={16} aria-hidden="true" />
+            </a>
+          ))}
         </div>
       </div>
 
@@ -247,9 +253,10 @@ function Hero() {
           width="256"
           height="256"
         />
-        <figcaption className="profile-meta">
-          <span>{portfolio.name}</span>
-          <span>{portfolio.profile.school}</span>
+        <figcaption className="profile-badges">
+          {portfolio.profile.badges.map(({ label, icon: Icon }) => (
+            <span className="profile-badge" key={label}><Icon size={16} />{label}</span>
+          ))}
         </figcaption>
       </figure>
     </section>
@@ -263,12 +270,19 @@ function About() {
         <Reveal>
           <SectionHeading {...portfolio.about.section} />
           <div className="about-layout">
-            {portfolio.about.items.map((item) => (
-              <article className="about-block" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
+            <img className="about-image" src={portfolio.profile.image} alt={portfolio.profile.imageAlt} width="256" height="256" loading="lazy" />
+            <div className="about-copy">
+              {portfolio.about.items.map((item) => (
+                <article className="about-block" key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+              <div className="about-details">
+                <h3>{portfolio.profile.fullName}</h3>
+                <p>{portfolio.profile.intro}</p>
+              </div>
+            </div>
           </div>
 
         </Reveal>
@@ -410,7 +424,7 @@ function Projects() {
           <div className="project-filters" aria-label={portfolio.ui.projectFiltersLabel}>
             {technologies.map((item) => <button key={item} type="button" aria-pressed={technology === item} onClick={() => setTechnology(item)}>{item}</button>)}
           </div>
-          {projects.map((project) => <article className="project-showcase project-featured" key={project.id}>
+          <div className="projects-grid">{projects.map((project) => <article className="project-card" key={project.id}>
             <a
               className="project-preview project-image-preview"
               href="#project-detail"
@@ -429,32 +443,24 @@ function Projects() {
                 decoding="async"
                 loading="lazy"
               />
-              <span className="preview-brand">
-                <img src={project.brandImage} alt="" aria-hidden="true" />
-                <span>{project.title}</span>
-              </span>
-              <span className="preview-caption">{project.tagline}</span>
             </a>
 
             <div className="project-description">
-              <div className="project-eyebrow">
-                <span>{project.number}</span>
-                <span>{project.category}</span>
-              </div>
               <h3>{project.title}</h3>
-              <p className="project-tagline">{project.tagline}</p>
+              <div className="project-tags" aria-label={portfolio.ui.technologiesLabel}>
+                {project.technologies.map((item) => <span key={item}>{item}</span>)}
+              </div>
               <p className="project-copy">{project.description}</p>
-              <p className="project-role">{project.role}</p>
-              <a
-                className="project-link"
-                href={project.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {portfolio.ui.viewProject} <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              <div className="project-card-actions">
+                <a className="project-link" href="#project-detail" onClick={(event) => { event.preventDefault(); projectTriggerRef.current = event.currentTarget; setSelectedProject(project) }}>
+                  {portfolio.ui.projectDetails} <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <a className="project-open" href={project.url} target="_blank" rel="noreferrer" aria-label={`${portfolio.ui.viewProject}: ${project.title}`}>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </article>)}
+          </article>)}</div>
           {selectedProject && (
             <div
               className="project-modal-backdrop"
@@ -503,7 +509,20 @@ function Contact() {
         <Reveal>
           <SectionHeading {...portfolio.contacts.section} />
           <div className="contact-layout">
-            <p>{portfolio.contacts.intro}</p>
+            <a
+              className="contact-map"
+              href={portfolio.contacts.mapHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={portfolio.contacts.mapLinkLabel}
+            >
+              <span className="map-road map-road-one" /><span className="map-road map-road-two" />
+              <span className="map-road map-road-three" /><span className="map-road map-road-four" />
+              <span className="map-marker"><MapPin size={18} /></span>
+              <span className="map-label">
+                {portfolio.contacts.mapLabel} <ArrowUpRight size={12} aria-hidden="true" />
+              </span>
+            </a>
             <div className="contact-links">
               {portfolio.contacts.links.map(({
                 label,
