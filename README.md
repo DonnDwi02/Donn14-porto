@@ -34,7 +34,7 @@ npm run preview
 
 ![Tangkapan layar portofolio Donn14](./docs/screenshots/donn14-portfolio.webp)
 
-Tampilan diuji pada viewport ponsel 375 px, tablet 768 px, dan desktop 1440 px.
+Tampilan diuji pada viewport 375 px dan 430 px (ponsel), 768 px (tablet), serta 1024 px, 1440 px, dan 1920 px (desktop). Filter proyek, detail proyek, menu mobile, dan pergantian tema juga diperiksa.
 
 ## Demo
 
