@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
-  Check,
-  Copy,
   Github,
   Menu,
   X,
@@ -499,26 +497,6 @@ function Projects() {
 }
 
 function Contact() {
-  const [emailCopied, setEmailCopied] = useState(false)
-  const [emailCopyFailed, setEmailCopyFailed] = useState(false)
-
-  const copyEmail = async (email: string) => {
-    try {
-      if (!navigator.clipboard?.writeText) {
-        setEmailCopied(false)
-        setEmailCopyFailed(true)
-        return
-      }
-
-      await navigator.clipboard.writeText(email)
-      setEmailCopied(true)
-      setEmailCopyFailed(false)
-    } catch {
-      setEmailCopied(false)
-      setEmailCopyFailed(true)
-    }
-  }
-
   return (
     <section className="contact-section section-space" id="contact">
       <div className="page-width">
@@ -535,68 +513,28 @@ function Contact() {
                 external,
                 variant,
                 ariaLabel,
-              }) => {
-                const isEmail = href.startsWith('mailto:')
-                const contactLink = (
-                  <a
-                    key={label}
-                    className={[
-                      external && 'contact-link-external',
-                      isEmail && 'contact-link-email',
-                      variant === 'whatsapp' && 'contact-whatsapp',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noreferrer' : undefined}
-                    aria-label={ariaLabel}
-                  >
-                    <Icon size={17} aria-hidden="true" />
-                    <span>
-                      <small>{label}</small>
-                      {isEmail ? (
-                        <span className="contact-email-address">{value}</span>
-                      ) : (
-                        value
-                      )}
-                    </span>
-                    {external && <ArrowUpRight size={16} aria-hidden="true" />}
-                  </a>
-                )
-
-                if (!isEmail) return contactLink
-
-                return (
-                  <div className="contact-entry-copy" key={label}>
-                    {contactLink}
-                    <button
-                      className="copy-email"
-                      type="button"
-                      aria-label={portfolio.ui.copyEmail}
-                      onClick={() => void copyEmail(value)}
-                    >
-                      {emailCopied ? (
-                        <Check size={16} aria-hidden="true" />
-                      ) : (
-                        <Copy size={16} aria-hidden="true" />
-                      )}
-                      <span>
-                        {emailCopied
-                          ? portfolio.ui.copiedEmailButton
-                          : portfolio.ui.copyEmailButton}
-                      </span>
-                    </button>
-                    <span className="copy-email-status" role="status" aria-live="polite">
-                      {emailCopyFailed
-                        ? portfolio.ui.copyEmailFailed
-                        : emailCopied
-                          ? portfolio.ui.copiedEmail
-                          : ''}
-                    </span>
-                  </div>
-                )
-              })}
+              }) => (
+                <a
+                  key={label}
+                  className={[
+                    external && 'contact-link-external',
+                    variant === 'whatsapp' && 'contact-whatsapp',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
+                  aria-label={ariaLabel}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  <span>
+                    <small>{label}</small>
+                    {value}
+                  </span>
+                  {external && <ArrowUpRight size={16} aria-hidden="true" />}
+                </a>
+              ))}
             </div>
           </div>
         </Reveal>
