@@ -1,16 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  Copy,
-  Github,
-  MapPin,
-  Menu,
-  Moon,
-  Sun,
-  X,
-} from 'lucide-react'
+import { useEffect } from 'react'
 import { portfolio } from './data'
 
 const githubProfile = portfolio.links.github
