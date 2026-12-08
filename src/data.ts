@@ -49,6 +49,11 @@ export const portfolio = {
     closeDetail: 'Tutup',
     technologiesLabel: 'Teknologi terkait',
     technology: 'Teknologi',
+    copyEmail: 'Salin alamat email',
+    copyEmailButton: 'Salin',
+    copiedEmail: 'Alamat email disalin',
+    copiedEmailButton: 'Tersalin',
+    copyEmailFailed: 'Email gagal disalin. Silakan salin alamatnya secara manual.',
     viewProject: 'Lihat Website',
     openProject: 'Buka project',
     backToTop: 'Kembali ke atas',
@@ -172,7 +177,7 @@ export const portfolio = {
   contacts: {
     section: { number: '05', label: 'Kontak', title: 'Kontak & Profil' },
     intro:
-      'Hubungi saya melalui email atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
+      'Hubungi saya melalui email, atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
     links: [
       {
         label: 'GitHub',
@@ -184,7 +189,7 @@ export const portfolio = {
       {
         label: 'Repository portofolio',
         value: 'repo porto Donn14',
-        href: 'https://github.com/donyristanto04-hash/Donn14-porto',
+        href: 'https://github.com/DonnDwi02/Donn14-porto',
         icon: Code2,
         external: true,
       },
@@ -207,6 +212,13 @@ export const portfolio = {
         value: '@Donn.144p',
         href: 'https://www.instagram.com/Donn.144p/',
         icon: Instagram,
+        external: true,
+      },
+      {
+        label: 'Discord',
+        value: 'Buka profil Discord',
+        href: 'https://discord.com/users/1030042934126592000',
+        icon: MessageCircle,
         external: true,
       },
       {

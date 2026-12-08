@@ -728,13 +728,6 @@ button {
   line-height: 1.4;
 }
 
-:root[data-theme="light"] .preview-caption {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-}
-
 .project-description {
   display: flex;
   align-items: flex-start;
@@ -851,6 +844,75 @@ button {
 
 .contact-links a.contact-link-external {
   grid-template-columns: 20px minmax(0, 1fr) 16px;
+}
+
+.contact-links a.contact-link-email {
+  grid-column: 1 / -1;
+}
+
+.contact-links a .contact-email-address {
+  display: block;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.contact-links > .contact-entry-copy {
+  position: relative;
+  display: flex;
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 66px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.contact-entry-copy:hover {
+  border-color: rgba(208, 164, 138, 0.45);
+  background: rgba(208, 164, 138, 0.04);
+}
+
+.contact-entry-copy > a {
+  flex: 1;
+  border: 0;
+}
+
+.contact-entry-copy > a:hover {
+  background: transparent;
+}
+
+.copy-email {
+  display: flex;
+  min-width: 52px;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-right: 5px;
+  padding: 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.copy-email:hover {
+  background: var(--surface-secondary);
+  color: var(--accent);
+}
+
+.copy-email-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }
 
 .contact-links a:hover {
@@ -1308,6 +1370,10 @@ button {
   }
 
   .profile-meta {
+    font-size: 11px;
+  }
+
+  .contact-links a .contact-email-address {
     font-size: 11px;
   }
 
