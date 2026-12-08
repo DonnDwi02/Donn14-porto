@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Github } from 'lucide-react'
 import { portfolio } from '../data'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
@@ -91,6 +91,17 @@ export function Projects() {
                 <a className="project-link" href="#project-detail" onClick={(event) => { event.preventDefault(); projectTriggerRef.current = event.currentTarget; setSelectedProject(project) }}>
                   {portfolio.ui.projectDetails} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
+                {project.repository && (
+                  <a
+                    className="project-open"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${portfolio.ui.openRepository}: ${project.title}`}
+                  >
+                    <Github size={15} aria-hidden="true" />
+                  </a>
+                )}
                 <a className="project-open" href={project.url} target="_blank" rel="noreferrer" aria-label={`${portfolio.ui.viewProject}: ${project.title}`}>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
@@ -128,6 +139,11 @@ export function Projects() {
                 <a href={selectedProject.url} target="_blank" rel="noreferrer">
                   {portfolio.ui.openProject} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
+                {selectedProject.repository && (
+                  <a href={selectedProject.repository} target="_blank" rel="noreferrer">
+                    {portfolio.ui.openRepository} <Github size={15} aria-hidden="true" />
+                  </a>
+                )}
               </section>
             </div>
           )}
