@@ -1,5 +1,37 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Github,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from 'lucide-react'
 import { portfolio } from './data'
+import { ProjectDetail } from './components/ProjectDetail'
+
+function getProjectIdFromLocation() {
+  const projectId = new URLSearchParams(window.location.search).get('project')
+  return portfolio.projects.items.some((project) => project.id === projectId) ? projectId : null
+}
+
+function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) => void }) {
+  return (
+    <>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Journey />
+        <Skills />
+        <Projects onOpenProject={onOpenProject} />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
+}
 
 const githubProfile = portfolio.links.github
 const navigation = portfolio.navigation
@@ -243,11 +275,6 @@ function Hero() {
           width="256"
           height="256"
         />
-        <figcaption className="profile-badges">
-          {portfolio.profile.badges.map(({ label, icon: Icon }) => (
-            <span className="profile-badge" key={label}><Icon size={16} />{label}</span>
-          ))}
-        </figcaption>
       </figure>
     </section>
   )
@@ -358,53 +385,10 @@ function Skills() {
   )
 }
 
-function Projects() {
+function Projects({ onOpenProject }: { onOpenProject: (projectId: string) => void }) {
   const [technology, setTechnology] = useState(portfolio.ui.allProjects)
-  const [selectedProject, setSelectedProject] = useState<(typeof portfolio.projects.items)[number] | null>(null)
-  const projectTriggerRef = useRef<HTMLAnchorElement | null>(null)
-  const modalRef = useRef<HTMLElement | null>(null)
   const technologies = [portfolio.ui.allProjects, ...new Set(portfolio.projects.items.flatMap((project) => project.technologies))]
   const projects = portfolio.projects.items.filter((project) => technology === portfolio.ui.allProjects || project.technologies.includes(technology))
-
-  useEffect(() => {
-    if (!selectedProject) return
-
-    const previousOverflow = document.body.style.overflow
-    const closeButton = modalRef.current?.querySelector<HTMLButtonElement>('button')
-    closeButton?.focus()
-    document.body.style.overflow = 'hidden'
-
-    const handleModalKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setSelectedProject(null)
-        return
-      }
-
-      if (event.key !== 'Tab') return
-
-      const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
-      )
-      if (!focusableElements?.length) return
-
-      const firstElement = focusableElements[0]
-      const lastElement = focusableElements[focusableElements.length - 1]
-      if (event.shiftKey && document.activeElement === firstElement) {
-        event.preventDefault()
-        lastElement.focus()
-      } else if (!event.shiftKey && document.activeElement === lastElement) {
-        event.preventDefault()
-        firstElement.focus()
-      }
-    }
-
-    document.addEventListener('keydown', handleModalKeyDown)
-    return () => {
-      document.removeEventListener('keydown', handleModalKeyDown)
-      document.body.style.overflow = previousOverflow
-      projectTriggerRef.current?.focus()
-    }
-  }, [selectedProject])
 
   return (
     <section className="projects-section section-space" id="projects">
@@ -417,11 +401,10 @@ function Projects() {
           <div className="projects-grid">{projects.map((project) => <article className="project-card" key={project.id}>
             <a
               className="project-preview project-image-preview"
-              href="#project-detail"
+              href={`?project=${encodeURIComponent(project.id)}`}
               onClick={(event) => {
                 event.preventDefault()
-                projectTriggerRef.current = event.currentTarget
-                setSelectedProject(project)
+                onOpenProject(project.id)
               }}
               aria-label={portfolio.ui.projectDetailLabel(project.title)}
             >
@@ -442,7 +425,7 @@ function Projects() {
               </div>
               <p className="project-copy">{project.description}</p>
               <div className="project-card-actions">
-                <a className="project-link" href="#project-detail" onClick={(event) => { event.preventDefault(); projectTriggerRef.current = event.currentTarget; setSelectedProject(project) }}>
+                <a className="project-link" href={`?project=${encodeURIComponent(project.id)}`} onClick={(event) => { event.preventDefault(); onOpenProject(project.id) }}>
                   {portfolio.ui.projectDetails} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
                 <a className="project-open" href={project.url} target="_blank" rel="noreferrer" aria-label={`${portfolio.ui.viewProject}: ${project.title}`}>
@@ -451,41 +434,6 @@ function Projects() {
               </div>
             </div>
           </article>)}</div>
-          {selectedProject && (
-            <div
-              className="project-modal-backdrop"
-              role="presentation"
-              onClick={() => setSelectedProject(null)}
-            >
-              <section
-                ref={modalRef}
-                className="project-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="project-modal-title"
-                onClick={(event) => event.stopPropagation()}
-              >
-                <button
-                  className="modal-close"
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label={portfolio.ui.closeDetailLabel}
-                >
-                  {portfolio.ui.closeDetail}
-                </button>
-                <h3 id="project-modal-title">{selectedProject.title}</h3>
-                <p>{selectedProject.description}</p>
-                <p>{selectedProject.role}</p>
-                <p>
-                  {portfolio.ui.technology}: {selectedProject.technologies.join(', ')}
-                </p>
-                <a href={selectedProject.url} target="_blank" rel="noreferrer">
-                  {portfolio.ui.openProject} <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </section>
-            </div>
-          )}
-
         </Reveal>
       </div>
     </section>
@@ -493,46 +441,12 @@ function Projects() {
 }
 
 function Contact() {
-  const [emailCopied, setEmailCopied] = useState(false)
-  const [emailCopyFailed, setEmailCopyFailed] = useState(false)
-
-  const copyEmail = async (email: string) => {
-    try {
-      if (!navigator.clipboard?.writeText) {
-        setEmailCopied(false)
-        setEmailCopyFailed(true)
-        return
-      }
-
-      await navigator.clipboard.writeText(email)
-      setEmailCopied(true)
-      setEmailCopyFailed(false)
-    } catch {
-      setEmailCopied(false)
-      setEmailCopyFailed(true)
-    }
-  }
-
   return (
     <section className="contact-section section-space" id="contact">
       <div className="page-width">
         <Reveal>
           <SectionHeading {...portfolio.contacts.section} />
           <div className="contact-layout">
-            <a
-              className="contact-map"
-              href={portfolio.contacts.mapHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={portfolio.contacts.mapLinkLabel}
-            >
-              <span className="map-road map-road-one" /><span className="map-road map-road-two" />
-              <span className="map-road map-road-three" /><span className="map-road map-road-four" />
-              <span className="map-marker"><MapPin size={18} /></span>
-              <span className="map-label">
-                {portfolio.contacts.mapLabel} <ArrowUpRight size={12} aria-hidden="true" />
-              </span>
-            </a>
             <div className="contact-links">
               {portfolio.contacts.links.map(({
                 label,
@@ -542,68 +456,28 @@ function Contact() {
                 external,
                 variant,
                 ariaLabel,
-              }) => {
-                const isEmail = href.startsWith('mailto:')
-                const contactLink = (
-                  <a
-                    key={label}
-                    className={[
-                      external && 'contact-link-external',
-                      isEmail && 'contact-link-email',
-                      variant === 'whatsapp' && 'contact-whatsapp',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noreferrer' : undefined}
-                    aria-label={ariaLabel}
-                  >
-                    <Icon size={17} aria-hidden="true" />
-                    <span>
-                      <small>{label}</small>
-                      {isEmail ? (
-                        <span className="contact-email-address">{value}</span>
-                      ) : (
-                        value
-                      )}
-                    </span>
-                    {external && <ArrowUpRight size={16} aria-hidden="true" />}
-                  </a>
-                )
-
-                if (!isEmail) return contactLink
-
-                return (
-                  <div className="contact-entry-copy" key={label}>
-                    {contactLink}
-                    <button
-                      className="copy-email"
-                      type="button"
-                      aria-label={portfolio.ui.copyEmail}
-                      onClick={() => void copyEmail(value)}
-                    >
-                      {emailCopied ? (
-                        <Check size={16} aria-hidden="true" />
-                      ) : (
-                        <Copy size={16} aria-hidden="true" />
-                      )}
-                      <span>
-                        {emailCopied
-                          ? portfolio.ui.copiedEmailButton
-                          : portfolio.ui.copyEmailButton}
-                      </span>
-                    </button>
-                    <span className="copy-email-status" role="status" aria-live="polite">
-                      {emailCopyFailed
-                        ? portfolio.ui.copyEmailFailed
-                        : emailCopied
-                          ? portfolio.ui.copiedEmail
-                          : ''}
-                    </span>
-                  </div>
-                )
-              })}
+              }) => (
+                <a
+                  key={label}
+                  className={[
+                    external && 'contact-link-external',
+                    variant === 'whatsapp' && 'contact-whatsapp',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noreferrer' : undefined}
+                  aria-label={ariaLabel}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  <span>
+                    <small>{label}</small>
+                    {value}
+                  </span>
+                  {external && <ArrowUpRight size={16} aria-hidden="true" />}
+                </a>
+              ))}
             </div>
           </div>
         </Reveal>
@@ -635,12 +509,43 @@ function Footer() {
 }
 
 export default function App() {
+  const [projectId, setProjectId] = useState(getProjectIdFromLocation)
+  const selectedProject = portfolio.projects.items.find((project) => project.id === projectId) ?? null
+
   useEffect(() => {
-    document.title = portfolio.metadata.title
+    document.title = selectedProject
+      ? `${selectedProject.title} — ${portfolio.name}`
+      : portfolio.metadata.title
     document
       .querySelector('meta[name="description"]')
-      ?.setAttribute('content', portfolio.metadata.description)
+      ?.setAttribute('content', selectedProject?.description ?? portfolio.metadata.description)
+  }, [selectedProject])
+
+  useEffect(() => {
+    const handlePopState = () => setProjectId(getProjectIdFromLocation())
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
   }, [])
+
+  const openProject = (id: string) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set('project', id)
+    url.hash = ''
+    window.history.pushState({}, '', url)
+    setProjectId(id)
+    window.scrollTo(0, 0)
+  }
+
+  const backToProjects = () => {
+    const url = new URL(window.location.href)
+    url.searchParams.delete('project')
+    url.hash = 'projects'
+    window.history.replaceState({}, '', url)
+    setProjectId(null)
+    window.requestAnimationFrame(() => {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
+    })
+  }
 
   return (
     <>
@@ -650,16 +555,11 @@ export default function App() {
       >
         {portfolio.ui.skipLink}
       </a>
-      <Navbar />
-      <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Journey />
-        <Skills />
-        <Projects />
-        <Contact />
-      </main>
-      <Footer />
+      {selectedProject ? (
+        <ProjectDetail project={selectedProject} onBack={backToProjects} />
+      ) : (
+        <PortfolioHome onOpenProject={openProject} />
+      )}
     </>
   )
 }

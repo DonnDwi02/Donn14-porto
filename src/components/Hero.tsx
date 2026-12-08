@@ -35,11 +35,6 @@ export function Hero() {
           width="256"
           height="256"
         />
-        <figcaption className="profile-badges">
-          {portfolio.profile.badges.map(({ label, icon: Icon }) => (
-            <span className="profile-badge" key={label}><Icon size={16} />{label}</span>
-          ))}
-        </figcaption>
       </figure>
     </section>
   )
