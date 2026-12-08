@@ -53,6 +53,7 @@ export const portfolio = {
     technology: 'Teknologi',
     viewProject: 'Lihat Website',
     openProject: 'Buka project',
+    openRepository: 'Lihat repository GitHub',
     backToTop: 'Kembali ke atas',
     footerTagline: 'Ruang untuk memperkenalkan diri dan karya.',
     copyright: '©',
@@ -160,6 +161,7 @@ export const portfolio = {
         imageWidth: 1200,
         imageHeight: 896,
         url: 'https://jastip-by-dsi.vercel.app/',
+        repository: 'https://github.com/DonnProject/jastip-byDSI.git',
         technologies: ['React', 'Express', 'Supabase', 'Tailwind CSS'],
       },
       {
@@ -176,6 +178,7 @@ export const portfolio = {
         imageWidth: 1440,
         imageHeight: 900,
         url: 'https://myportogw-donn.vercel.app/',
+        repository: 'https://github.com/DonnDwi02/Donn14-porto',
         technologies: ['React', 'TypeScript', 'Vite'],
       },
     ],
@@ -193,13 +196,6 @@ export const portfolio = {
         value: 'DonnDwi02',
         href: 'https://github.com/DonnDwi02',
         icon: Github,
-        external: true,
-      },
-      {
-        label: 'Repository portofolio',
-        value: 'repo porto Donn14',
-        href: 'https://github.com/DonnDwi02/Donn14-porto',
-        icon: Code2,
         external: true,
       },
       {
