@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { portfolio } from '../data'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
@@ -10,20 +10,6 @@ export function Contact() {
         <Reveal>
           <SectionHeading {...portfolio.contacts.section} />
           <div className="contact-layout">
-            <a
-              className="contact-map"
-              href={portfolio.contacts.mapHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={portfolio.contacts.mapLinkLabel}
-            >
-              <span className="map-road map-road-one" /><span className="map-road map-road-two" />
-              <span className="map-road map-road-three" /><span className="map-road map-road-four" />
-              <span className="map-marker"><MapPin size={18} /></span>
-              <span className="map-label">
-                {portfolio.contacts.mapLabel} <ArrowUpRight size={12} aria-hidden="true" />
-              </span>
-            </a>
             <div className="contact-links">
               {portfolio.contacts.links.map(({
                 label,

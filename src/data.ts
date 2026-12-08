@@ -49,6 +49,9 @@ export const portfolio = {
     projectDetails: 'Lihat detail',
     closeDetailLabel: 'Tutup detail',
     closeDetail: 'Tutup',
+    backToProjects: 'Kembali ke proyek',
+    projectRole: 'Peran dalam proyek',
+    projectStack: 'Teknologi yang digunakan',
     technologiesLabel: 'Teknologi terkait',
     technology: 'Teknologi',
     viewProject: 'Lihat Website',
@@ -66,11 +69,6 @@ export const portfolio = {
     school: 'RPL 1 · SMKS PGRI Wlingi',
     image: '/donn14-profile.webp',
     imageAlt: 'Siluet foto profil Donn14',
-    badges: [
-      { label: 'RPL 1 · SMKS PGRI Wlingi', icon: Code2 },
-      { label: 'PKL di ARRE TECH (RRTC)', icon: PanelsTopLeft },
-      { label: 'PHP & Database', icon: Database },
-    ],
     socialLinks: [
       { label: 'GitHub', href: 'https://github.com/DonnDwi02', icon: Github },
       { label: 'Instagram', href: 'https://www.instagram.com/Donn.144p/', icon: Instagram },
@@ -187,9 +185,6 @@ export const portfolio = {
     section: { number: '05', label: 'GET IN TOUCH', title: 'Hubungi Saya' },
     intro:
       'Hubungi saya melalui email atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
-    mapLabel: 'Rumah Donn14',
-    mapHref: 'https://maps.app.goo.gl/EdkNm61wRKdRz59H7',
-    mapLinkLabel: 'Buka lokasi rumah Donn14 di Google Maps',
     links: [
       {
         label: 'GitHub',
