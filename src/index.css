@@ -728,13 +728,6 @@ button {
   line-height: 1.4;
 }
 
-:root[data-theme="light"] .preview-caption {
-  border-color: rgba(30, 31, 29, 0.2);
-  background: var(--surface);
-  color: var(--text-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-}
-
 .project-description {
   display: flex;
   align-items: flex-start;
