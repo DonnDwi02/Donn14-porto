@@ -254,6 +254,8 @@ function Hero() {
           alt={portfolio.profile.imageAlt}
           width="256"
           height="256"
+          loading="eager"
+          fetchPriority="high"
         />
         <figcaption className="profile-badges">
           {portfolio.profile.badges.map(({ label, icon: Icon }) => (
