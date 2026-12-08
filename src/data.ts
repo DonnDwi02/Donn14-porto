@@ -160,7 +160,7 @@ export const portfolio = {
         imageWidth: 1200,
         imageHeight: 896,
         url: 'https://jastip-by-dsi.vercel.app/',
-        technologies: ['React'],
+        technologies: ['React', 'Express', 'Supabase', 'Tailwind CSS'],
       },
       {
         id: 'donn14-portfolio',
