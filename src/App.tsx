@@ -11,6 +11,7 @@ import {
 import { portfolio } from './data'
 import { ProjectDetail } from './components/ProjectDetail'
 import { AboutTicker } from './components/AboutTicker'
+import { LoadingScreen } from './components/LoadingScreen'
 
 function getProjectIdFromLocation() {
   const projectId = new URLSearchParams(window.location.search).get('project')
@@ -618,6 +619,7 @@ export default function App() {
 
   return (
     <>
+      <LoadingScreen />
       <a
         className="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-3 focus:text-white"
         href="#main-content"
