@@ -87,6 +87,8 @@ img { max-width: 100%; }
 .button-primary:hover { background: transparent; color: var(--text-primary); }
 .button-secondary { color: var(--text-primary); }
 .button-secondary:hover { background: var(--surface-raised); }
+.button-ghost { border-color: var(--border); color: var(--text-secondary); }
+.button-ghost:hover { border-color: var(--border-strong); background: var(--surface); color: var(--text-primary); }
 .hero-social { display: flex; align-items: center; gap: 9px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .hero-social a { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--border); border-radius: 9px; color: var(--text-secondary); transition: color 160ms ease, border-color 160ms ease, background 160ms ease; }
 .hero-social a:hover { border-color: var(--border-strong); background: var(--surface-raised); color: var(--text-primary); }
@@ -109,6 +111,7 @@ img { max-width: 100%; }
 .about-block p, .about-details p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.65; }
 .about-details { grid-column: 1 / -1; margin-top: 24px; padding-top: 4px; }
 .about-details h3 { padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+.about-cv { margin-top: 16px; }
 
 .journey-section { background: var(--background); }
 .timeline { border-top: 1px solid var(--border); }

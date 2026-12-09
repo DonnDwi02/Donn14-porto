@@ -1,3 +1,4 @@
+import { Download } from 'lucide-react'
 import { portfolio } from '../data'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
@@ -19,7 +20,15 @@ export function About() {
               ))}
               <div className="about-details">
                 <h3>{portfolio.profile.fullName}</h3>
-                <p>{portfolio.profile.intro}</p>
+                <p>{portfolio.profile.bio}</p>
+                <a
+                  className="button button-secondary about-cv"
+                  href={portfolio.profile.cv}
+                  download
+                >
+                  {portfolio.profile.downloadCv}{' '}
+                  <Download size={16} aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>

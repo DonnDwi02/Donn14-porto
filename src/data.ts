@@ -6,11 +6,13 @@ import {
   FileCode2,
   GitBranch,
   Github,
+  HardDrive,
   Instagram,
   Mail,
   MessageCircle,
   Music2,
   PanelsTopLeft,
+  Server,
   Wind,
   Zap,
 } from 'lucide-react'
@@ -18,9 +20,9 @@ import {
 export const portfolio = {
   name: 'Donn14',
   metadata: {
-    title: 'Donn14 — Siswa RPL 1 & Web Development',
+    title: 'Donn14 — Junior Web Developer',
     description:
-      'Portofolio Donn14, siswa RPL 1 SMKS PGRI Wlingi yang sedang menjalani PKL di ARRE TECH (RRTC) dan belajar web development, PHP, serta database.',
+      'Portofolio Donn14, Junior Web Developer yang sedang menjalani PKL di ARRE TECH (RRTC), mengembangkan web dengan PHP, JavaScript, dan database.',
     themeColors: {
       dark: '#090909',
       light: '#f5f5f4',
@@ -64,9 +66,13 @@ export const portfolio = {
   profile: {
     fullName: 'Dony Dwi Ristanto',
     greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
-    headline: 'Siswa RPL yang belajar web development.',
-    intro: 'Merancang dan membangun pengalaman digital lewat kode dan desain.',
+    headline: 'Junior Web Developer.',
+    intro:
+      'Seseorang yang tertarik dengan teknologi, analisis data, dan dunia bisnis serta suka mempelajari hal baru.',
     school: 'RPL 1 · SMKS PGRI Wlingi',
+    bio: 'Saya adalah seorang pelajar yang memiliki ketertarikan pada teknologi, analisis data, dan dunia bisnis digital. Saya senang mempelajari hal-hal baru, mengembangkan kemampuan diri, serta mencari pengalaman yang dapat meningkatkan pengetahuan dan keterampilan. Saya juga memiliki minat dalam bidang digital marketing dan pengelolaan bisnis. Saya berusaha menjadi pribadi yang bertanggung jawab, disiplin, dan mampu beradaptasi dengan lingkungan baru.',
+    cv: '/cv-dony-dwi-ristanto.pdf',
+    downloadCv: 'Unduh CV',
     image: '/donn14-profile.webp',
     imageAlt: 'Siluet foto profil Donn14',
     socialLinks: [
@@ -82,7 +88,7 @@ export const portfolio = {
     items: [
       {
         title: 'Minat Saat Ini',
-        text: 'Saya sedang mempelajari PHP dan database, serta tertarik pada pemecahan masalah (problem solving) dalam pengembangan web.',
+        text: 'Saat ini saya memiliki minat dalam bidang analisis data, digital marketing, teknologi AI, dan pengembangan bisnis digital. Saya juga tertarik mempelajari bahasa Inggris serta AI dan automation untuk meningkatkan kemampuan dan menunjang karier di masa depan.',
       },
       {
         title: 'Tentang Portofolio Ini',
@@ -96,7 +102,20 @@ export const portfolio = {
       {
         period: 'Saat ini',
         title: 'RPL 1 · SMKS PGRI Wlingi',
-        description: 'Saya sedang menjalani PKL di ARRE TECH (RRTC).',
+        description:
+          'Menempuh pendidikan SMK jurusan Rekayasa Perangkat Lunak (RPL) sekaligus menjalani PKL di ARRE TECH (RRTC).',
+        technologies: [],
+      },
+      {
+        period: '2022 — 2025',
+        title: 'SMPN Wlingi 02',
+        description: 'Melanjutkan pendidikan menengah pertama di SMPN Wlingi 02.',
+        technologies: [],
+      },
+      {
+        period: '2016 — 2022',
+        title: 'SDN Wlingi 02',
+        description: 'Memulai pendidikan dasar di SDN Wlingi 02.',
         technologies: [],
       },
     ],
@@ -105,9 +124,9 @@ export const portfolio = {
     section: {
       number: '03',
       label: 'SKILLS & TOOLS',
-      title: 'Teknologi yang Saya Pelajari',
+      title: 'Tech Stack',
       description:
-        'Daftar ini mencakup teknologi yang saya gunakan maupun pelajari. Saat ini, fokus belajar saya adalah PHP dan database.',
+        'Teknologi yang saya gunakan untuk membangun antarmuka, sisi server, serta mengelola data pada proyek web.',
     },
     groups: [
       {
@@ -133,10 +152,12 @@ export const portfolio = {
       },
       {
         title: 'Backend & Data',
-        description: 'Bidang yang sedang saya pelajari.',
+        description: 'Teknologi untuk logika server dan penyimpanan data.',
         items: [
           { name: 'PHP', icon: Code2 },
+          { name: 'Express', icon: Server },
           { name: 'Database', icon: Database },
+          { name: 'Supabase', icon: HardDrive },
         ],
       },
     ],
