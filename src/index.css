@@ -185,9 +185,9 @@ img { max-width: 100%; }
 .project-filters button:hover, .project-filters button[aria-pressed='true'] { border-color: var(--border-strong); background: var(--surface-raised); color: var(--text-primary); }
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
 .project-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); transition: border-color 180ms ease, transform 180ms ease; isolation: isolate; }
-.project-card::after { position: absolute; z-index: 2; inset: -60% -80%; background: linear-gradient(135deg, transparent 43%, rgba(255,255,255,.025) 47%, rgba(255,255,255,.18) 50%, rgba(255,255,255,.035) 53%, transparent 57%); content: ''; opacity: 0; pointer-events: none; transform: translate(35%, 35%); transition: transform 720ms cubic-bezier(.2,.65,.25,1), opacity 180ms ease; }
-.project-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
-.project-card:hover::after, .project-card:focus-within::after { opacity: 1; transform: translate(-35%, -35%); }
+.project-card::after { position: absolute; z-index: 2; inset: -70% -90%; background: linear-gradient(135deg, transparent 38%, rgba(255,255,255,.04) 43%, rgba(255,255,255,.2) 47%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.22) 52%, rgba(214,255,0,.1) 54%, transparent 60%); content: ''; opacity: 0; mix-blend-mode: screen; pointer-events: none; transform: translate(38%, 38%); transition: transform 820ms cubic-bezier(.2,.65,.25,1), opacity 220ms ease; }
+.project-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,.24), 0 0 18px rgba(255,255,255,.06); }
+.project-card:hover::after, .project-card:focus-within::after { opacity: 1; transform: translate(-38%, -38%); }
 .project-preview { position: relative; display: block; overflow: hidden; background: var(--surface-raised); }
 .project-image-preview { aspect-ratio: 1.48 / 1; }
 .project-image-preview > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
@@ -234,7 +234,8 @@ img { max-width: 100%; }
 .contact-links small { margin-bottom: 2px; color: var(--text-primary); font-size: 11px; font-weight: 650; }
 .contact-links a > svg:last-child { color: var(--text-muted); }
 
-.site-footer { border: 0; }
+.site-footer { border-top: 1px solid var(--border); }
+:root:not([data-theme='light']) .site-footer { border-top-color: rgba(255,255,255,.24); }
 .footer-inner { display: flex; min-height: 82px; align-items: center; gap: 20px; }
 .footer-brand { font-size: 15px; }
 .footer-inner > p { margin: 0; color: var(--text-muted); font-size: 12px; }
