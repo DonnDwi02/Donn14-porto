@@ -247,12 +247,42 @@ function SectionHeading({
 }
 
 function Hero() {
+  const headline = portfolio.profile.headline
+  const [typedHeadline, setTypedHeadline] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? headline : '',
+  )
+  const [deletingHeadline, setDeletingHeadline] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    if (!deletingHeadline && typedHeadline === headline) {
+      const pause = window.setTimeout(() => setDeletingHeadline(true), 1400)
+      return () => window.clearTimeout(pause)
+    }
+
+    const nextCharacterCount = deletingHeadline
+      ? Math.max(0, Array.from(typedHeadline).length - 1)
+      : Math.min(Array.from(headline).length, Array.from(typedHeadline).length + 1)
+    const timeout = window.setTimeout(() => {
+      setTypedHeadline(Array.from(deletingHeadline ? typedHeadline : headline).slice(0, nextCharacterCount).join(''))
+      if (deletingHeadline && nextCharacterCount === 0) setDeletingHeadline(false)
+    }, deletingHeadline ? 48 : 82)
+
+    return () => window.clearTimeout(timeout)
+  }, [deletingHeadline, headline, typedHeadline])
+
   return (
     <section className="hero page-width" id="home">
       <div className="hero-copy">
         <p className="hero-greeting">{portfolio.profile.greeting}</p>
         <h1>{portfolio.name}</h1>
-        <p className="hero-role">{portfolio.profile.headline}</p>
+        <p className="hero-role" aria-label={headline}>
+          <span aria-hidden="true">{typedHeadline}</span>
+          <span className="hero-role-cursor" aria-hidden="true" />
+        </p>
         <p className="hero-intro">{portfolio.profile.intro}</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#projects">
