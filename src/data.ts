@@ -136,6 +136,30 @@ export const portfolio = {
       },
     ],
   },
+  funFacts: {
+    section: { number: '04', label: 'DI LUAR KODE', title: 'Fun Facts' },
+    career: {
+      title: 'Rencana setelah lulus',
+      text: 'Saya tertarik dengan Business Analysis dan berkesempatan belajar langsung dari kakak yang punya bisnis online shop. Setelah lulus, saya berencana membantu mengembangkan bisnisnya atau mencoba membuka online shop sendiri.',
+    },
+    games: {
+      title: 'Game favorit',
+      text: 'Saya memainkan banyak game, tapi beberapa yang paling saya suka adalah:',
+      items: ['Mobile Legends: Bang Bang (MLBB)', 'Magic Chess: Go Go (MCGG)', 'Spider-Man: Miles Morales'],
+    },
+    hobbies: {
+      title: 'Hobi',
+      items: ['Bermain game', 'Menonton', 'Badminton'],
+    },
+    music: {
+      title: 'Lagu yang sering saya dengarkan',
+      items: ['Good Life', 'Multo', 'Magnolia'],
+    },
+    screen: {
+      title: 'Film dan serial favorit',
+      items: ['Breaking Bad', 'Better Call Saul', 'Now You See Me'],
+    },
+  },
   skills: {
     section: {
       number: '04',
@@ -275,6 +299,7 @@ export const portfolio = {
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },
+    { label: 'Fun Facts', href: '#fun-facts' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contacts', href: '#contact' },
   ],
