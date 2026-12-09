@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { portfolio } from './data'
 import { ProjectDetail } from './components/ProjectDetail'
+import { AboutTicker } from './components/AboutTicker'
 
 function getProjectIdFromLocation() {
   const projectId = new URLSearchParams(window.location.search).get('project')
@@ -23,6 +24,7 @@ function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) =
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
+        <AboutTicker />
         <Experience />
         <Journey />
         <Skills />
@@ -289,7 +291,9 @@ function About() {
         <Reveal>
           <SectionHeading {...portfolio.about.section} />
           <div className="about-layout">
-            <img className="about-image" src={portfolio.profile.image} alt={portfolio.profile.imageAlt} width="256" height="256" loading="lazy" />
+            <figure className="about-image-frame">
+              <img className="about-image" src={portfolio.profile.image} alt={portfolio.profile.imageAlt} width="256" height="256" loading="lazy" />
+            </figure>
             <div className="about-copy">
               {portfolio.about.items.map((item) => (
                 <article className="about-block" key={item.title}>
@@ -298,8 +302,15 @@ function About() {
                 </article>
               ))}
               <div className="about-details">
-                <h3>{portfolio.profile.fullName}</h3>
-                <p>{portfolio.profile.intro}</p>
+                <h3>Detail Pribadi</h3>
+                <dl className="personal-details-grid">
+                  {portfolio.about.personalDetails.map(({ label, value }) => (
+                    <div className="personal-detail" key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           </div>
@@ -413,7 +424,7 @@ function Skills() {
 
 function FunFacts() {
   const facts = portfolio.funFacts
-  const collections = [facts.games, facts.hobbies, facts.music, facts.screen]
+  const collections = [facts.hobbies, facts.games, facts.music, facts.screen]
 
   return (
     <section className="fun-facts-section section-space" id="fun-facts">
