@@ -134,6 +134,16 @@ img { max-width: 100%; }
 .skill-icon { display: grid; min-width: 24px; height: 24px; place-items: center; }
 .skill-name { color: var(--text-primary); font-size: 10px; font-weight: 600; text-align: center; }
 
+.fun-facts-section { border-top: 1px solid var(--border); }
+.fun-facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.fun-fact-card { min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.fun-fact-career { grid-column: span 2; }
+.fun-fact-index { color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.fun-fact-card h3 { margin: 14px 0 9px; color: var(--text-primary); font-size: 17px; font-weight: 650; letter-spacing: -.03em; }
+.fun-fact-card p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+.fun-fact-card ol { display: grid; gap: 8px; margin: 12px 0 0; padding-left: 20px; color: var(--text-secondary); font-size: 12px; line-height: 1.55; }
+.fun-fact-card li::marker { color: var(--text-muted); }
+
 .projects-section { background: var(--background); }
 .project-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: -8px 0 23px; }
 .project-filters button { min-height: 30px; padding: 4px 11px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 10px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease, background 150ms ease; }
@@ -205,6 +215,8 @@ img { max-width: 100%; }
   .about-layout { grid-template-columns: minmax(220px, .7fr) 1fr; gap: 35px; }
   .skill-grid { grid-template-columns: repeat(3, minmax(72px, 1fr)); }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fun-facts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fun-fact-career { grid-column: span 2; }
 }
 @media (max-width: 680px) {
   .page-width { width: calc(100% - 38px); }
@@ -242,6 +254,9 @@ img { max-width: 100%; }
   .skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 8px; }
   .skill-item { min-height: 68px; }
   .projects-grid { grid-template-columns: 1fr; gap: 13px; }
+  .fun-facts-grid { grid-template-columns: 1fr; }
+  .fun-fact-career { grid-column: auto; }
+  .fun-fact-card { padding: 17px; }
   .project-image-preview { aspect-ratio: 1.65 / 1; }
   .project-description { min-height: 185px; }
   .contact-layout { grid-template-columns: 1fr; gap: 14px; }

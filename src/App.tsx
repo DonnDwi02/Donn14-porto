@@ -26,6 +26,7 @@ function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) =
         <Experience />
         <Journey />
         <Skills />
+        <FunFacts />
         <Projects onOpenProject={onOpenProject} />
         <Contact />
       </main>
@@ -402,6 +403,38 @@ function Skills() {
           <div className="skills-layout">
             {portfolio.skills.groups.map((group) => (
               <SkillGroup key={group.title} {...group} />
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function FunFacts() {
+  const facts = portfolio.funFacts
+  const collections = [facts.games, facts.hobbies, facts.music, facts.screen]
+
+  return (
+    <section className="fun-facts-section section-space" id="fun-facts">
+      <div className="page-width">
+        <Reveal>
+          <SectionHeading {...facts.section} />
+          <div className="fun-facts-grid">
+            <article className="fun-fact-card fun-fact-career">
+              <span className="fun-fact-index">01</span>
+              <h3>{facts.career.title}</h3>
+              <p>{facts.career.text}</p>
+            </article>
+            {collections.map((fact, index) => (
+              <article className="fun-fact-card" key={fact.title}>
+                <span className="fun-fact-index">0{index + 2}</span>
+                <h3>{fact.title}</h3>
+                {fact.title === facts.games.title && <p>{facts.games.text}</p>}
+                <ol>
+                  {fact.items.map((item) => <li key={item}>{item}</li>)}
+                </ol>
+              </article>
             ))}
           </div>
         </Reveal>
