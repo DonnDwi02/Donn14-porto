@@ -55,6 +55,16 @@ img { max-width: 100%; }
 .skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 11px 15px; transform: translateY(-150%); background: var(--text-primary); color: var(--background); }
 .skip-link:focus { transform: translateY(0); }
 
+.loading-screen { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; background: var(--background); animation: loading-screen-exit 300ms cubic-bezier(.65,0,.35,1) 1700ms forwards; }
+.loading-screen-content { display: grid; width: min(320px, calc(100% - 48px)); justify-items: center; }
+.loading-screen-brand { color: var(--text-primary); font-size: clamp(36px, 8vw, 46px); font-weight: 750; letter-spacing: -.065em; line-height: 1; animation: loading-text-enter 520ms cubic-bezier(.2,.75,.25,1) both; }
+.loading-screen-label { margin-top: 18px; color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .28em; animation: loading-text-enter 520ms cubic-bezier(.2,.75,.25,1) 100ms both; }
+.loading-screen-progress { position: relative; width: 100%; height: 2px; margin-top: 25px; overflow: hidden; background: var(--border-strong); }
+.loading-screen-progress > span { position: absolute; inset: 0; width: 100%; background: var(--text-primary); transform: scaleX(0); transform-origin: left center; animation: loading-progress 1500ms cubic-bezier(.4,0,.2,1) 100ms both; }
+@keyframes loading-text-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes loading-progress { to { transform: scaleX(1); } }
+@keyframes loading-screen-exit { to { visibility: hidden; opacity: 0; transform: translateY(-18px); pointer-events: none; } }
+
 .site-header { position: sticky; z-index: 30; top: 0; padding-top: 18px; pointer-events: none; }
 .nav-shell { position: relative; display: flex; width: min(880px, calc(100% - 64px)); min-height: 54px; align-items: center; justify-content: space-between; padding: 5px 12px 5px 21px; border: 1px solid color-mix(in srgb, var(--text-primary) 12%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--background) 5%, transparent); backdrop-filter: blur(6px) saturate(110%); -webkit-backdrop-filter: blur(6px) saturate(110%); box-shadow: 0 8px 26px rgba(0,0,0,.06); pointer-events: auto; }
 .brand, .footer-brand { font-size: 14px; font-weight: 750; letter-spacing: -.055em; }
@@ -116,8 +126,7 @@ img { max-width: 100%; }
 .section-heading > p { max-width: 600px; margin: 8px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
 .about-layout { display: grid; grid-template-columns: minmax(250px, .72fr) 1fr; align-items: stretch; gap: clamp(34px, 7vw, 75px); }
 .about-image-frame { position: relative; display: block; align-self: start; width: 100%; height: clamp(380px, 38vw, 460px); margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); }
-.about-image-frame::after { position: absolute; right: 0; bottom: 0; left: 0; height: 10px; background: #fff; content: ''; }
-.about-image { display: block; width: 100%; height: calc(100% - 10px); object-fit: cover; object-position: center 35%; filter: grayscale(1); transition: filter 260ms ease; }
+.about-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; filter: grayscale(1); transition: filter 260ms ease; }
 .about-image-frame:hover .about-image, .about-image-frame:active .about-image { filter: grayscale(0); }
 .profile-image { filter: grayscale(1); transition: filter 260ms ease; }
 .profile-panel:hover .profile-image, .profile-panel:active .profile-image { filter: grayscale(0); }
@@ -303,4 +312,7 @@ img { max-width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
   .about-ticker-track { animation: none; }
+  .loading-screen { animation-duration: .01ms; animation-delay: 1700ms; }
+  .loading-screen-brand, .loading-screen-label { animation: none; opacity: 1; transform: none; }
+  .loading-screen-progress > span { animation: none; }
 }
