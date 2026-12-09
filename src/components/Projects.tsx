@@ -82,7 +82,10 @@ export function Projects() {
             </a>
 
             <div className="project-description">
-              <h3>{project.title}</h3>
+              <div className="project-heading">
+                <h3>{project.title}</h3>
+                <span className="project-year">{project.year}</span>
+              </div>
               <div className="project-tags" aria-label={portfolio.ui.technologiesLabel}>
                 {project.technologies.map((item) => <span key={item}>{item}</span>)}
               </div>

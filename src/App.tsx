@@ -23,6 +23,7 @@ function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) =
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
+        <Experience />
         <Journey />
         <Skills />
         <Projects onOpenProject={onOpenProject} />
@@ -302,6 +303,30 @@ function About() {
             </div>
           </div>
 
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+function Experience() {
+  return (
+    <section className="journey-section section-space" id="experience">
+      <div className="page-width">
+        <Reveal>
+          <SectionHeading {...portfolio.experience.section} />
+          <div className="timeline">
+            {portfolio.experience.entries.map((item) => (
+              <article className="timeline-entry" key={item.title}>
+                <span className="timeline-period">{item.period}</span>
+                <div className="timeline-marker" aria-hidden="true" />
+                <div className="timeline-content">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>

@@ -66,11 +66,11 @@ export const portfolio = {
   profile: {
     fullName: 'Dony Dwi Ristanto',
     greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
-    headline: 'Junior Web Developer.',
+    headline: 'Junior Web Developer & Business Analyst.',
     intro:
       'Seseorang yang tertarik dengan teknologi, analisis data, dan dunia bisnis serta suka mempelajari hal baru.',
-    school: 'RPL 1 · SMKS PGRI Wlingi',
-    bio: 'Saya adalah seorang pelajar yang memiliki ketertarikan pada teknologi, analisis data, dan dunia bisnis digital. Saya senang mempelajari hal-hal baru, mengembangkan kemampuan diri, serta mencari pengalaman yang dapat meningkatkan pengetahuan dan keterampilan. Saya juga memiliki minat dalam bidang digital marketing dan pengelolaan bisnis. Saya berusaha menjadi pribadi yang bertanggung jawab, disiplin, dan mampu beradaptasi dengan lingkungan baru.',
+    school: 'RPL | SMKS PGRI WLINGI',
+    bio: 'Saya seorang web developer muda yang tertarik pada teknologi, analisis data, dan dunia bisnis digital. Saya senang mempelajari hal-hal baru, mengembangkan kemampuan diri, serta mencari pengalaman yang dapat meningkatkan pengetahuan dan keterampilan. Saya juga memiliki minat dalam bidang digital marketing dan pengelolaan bisnis. Saya berusaha menjadi pribadi yang bertanggung jawab, disiplin, dan mampu beradaptasi dengan lingkungan baru.',
     cv: '/cv-dony-dwi-ristanto.pdf',
     downloadCv: 'Unduh CV',
     image: '/donn14-profile.webp',
@@ -91,38 +91,54 @@ export const portfolio = {
         text: 'Saat ini saya memiliki minat dalam bidang analisis data, digital marketing, teknologi AI, dan pengembangan bisnis digital. Saya juga tertarik mempelajari bahasa Inggris serta AI dan automation untuk meningkatkan kemampuan dan menunjang karier di masa depan.',
       },
       {
+        title: 'Fokus Karier',
+        text: 'Minat utama saya ada di bidang business analyst, sementara kemampuan teknis saya saya bangun lewat web development. Saya senang menghubungkan kebutuhan bisnis dengan solusi digital yang bisa dijalankan.',
+      },
+      {
         title: 'Tentang Portofolio Ini',
         text: 'Portofolio ini mencatat hal yang sedang saya pelajari dan karya yang saya buat.',
       },
     ],
   },
-  journey: {
-    section: { number: '02', label: 'CAREER PATH', title: 'Pengalaman & Pendidikan' },
+  experience: {
+    section: { number: '02', label: 'EXPERIENCE', title: 'Pengalaman Kerja' },
     entries: [
       {
-        period: 'Saat ini',
-        title: 'RPL 1 · SMKS PGRI Wlingi',
+        period: '2026 — 2027',
+        title: 'PKL · ARRE TECH (RRTC)',
         description:
-          'Menempuh pendidikan SMK jurusan Rekayasa Perangkat Lunak (RPL) sekaligus menjalani PKL di ARRE TECH (RRTC).',
+          'Menjalani Praktik Kerja Lapangan angkatan 2026/2027 di bidang pengembangan web: membangun antarmuka, logika sisi server, dan pengelolaan basis data.',
+        technologies: [],
+      },
+    ],
+  },
+  journey: {
+    section: { number: '03', label: 'EDUCATION', title: 'Pendidikan' },
+    entries: [
+      {
+        period: '2025 — sekarang',
+        title: 'RPL | SMKS PGRI WLINGI',
+        description:
+          'Kelas XI, menempuh pendidikan SMK jurusan Rekayasa Perangkat Lunak (RPL). Belum ada pengalaman kerja penuh waktu; fokus saat ini belajar dan menjalani PKL.',
         technologies: [],
       },
       {
         period: '2022 — 2025',
-        title: 'SMPN Wlingi 02',
-        description: 'Melanjutkan pendidikan menengah pertama di SMPN Wlingi 02.',
+        title: 'SMPN WLINGI 02',
+        description: 'Melanjutkan pendidikan menengah pertama di SMPN WLINGI 02.',
         technologies: [],
       },
       {
         period: '2016 — 2022',
-        title: 'SDN Wlingi 02',
-        description: 'Memulai pendidikan dasar di SDN Wlingi 02.',
+        title: 'SDN WLINGI 02',
+        description: 'Memulai pendidikan dasar di SDN WLINGI 02.',
         technologies: [],
       },
     ],
   },
   skills: {
     section: {
-      number: '03',
+      number: '04',
       label: 'SKILLS & TOOLS',
       title: 'Tech Stack',
       description:
@@ -163,13 +179,14 @@ export const portfolio = {
     ],
   },
   projects: {
-    section: { number: '04', label: 'PORTOFOLIO', title: 'Proyek Pilihan' },
+    section: { number: '05', label: 'PORTOFOLIO', title: 'Proyek Pilihan' },
     items: [
       {
         id: 'jastip-bydsi',
         number: '01',
         title: 'Jastip byDSI',
         category: 'Project Unggulan · Pengembangan Web',
+        year: 'Mei 2026',
         tagline: 'Luxury Sourcing Concierge',
         description:
           'Situs Jastip byDSI menampilkan layanan personal shopper dan katalog produk, disertai informasi pre-order serta akses pelacakan pesanan.',
@@ -188,6 +205,7 @@ export const portfolio = {
         number: '02',
         title: 'Portofolio Donn14',
         category: 'Project Pribadi · Portofolio Web',
+        year: 'Desember 2026',
         tagline: 'Profil, pembelajaran, dan karya',
         description:
           'Situs portofolio pribadi untuk memperkenalkan profil, perjalanan belajar, keterampilan, dan project yang sedang dikembangkan.',
@@ -203,7 +221,7 @@ export const portfolio = {
     ],
   },
   contacts: {
-    section: { number: '05', label: 'GET IN TOUCH', title: 'Hubungi Saya' },
+    section: { number: '06', label: 'GET IN TOUCH', title: 'Hubungi Saya' },
     intro:
       'Hubungi saya melalui email atau WhatsApp. Profil GitHub dan media sosial saya juga tersedia di sini.',
     links: [
@@ -256,7 +274,7 @@ export const portfolio = {
   navigation: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#journey' },
+    { label: 'Experience', href: '#experience' },
     { label: 'Projects', href: '#projects' },
     { label: 'Contacts', href: '#contact' },
   ],
