@@ -17,21 +17,18 @@ export function Reveal({
 
   useEffect(() => {
     const element = ref.current
-    if (!element || visible) return
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
+        setVisible(entry.isIntersecting)
       },
-      { threshold: 0.12 },
+      { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
     )
 
     observer.observe(element)
     return () => observer.disconnect()
-  }, [visible])
+  }, [])
 
   return (
     <div
