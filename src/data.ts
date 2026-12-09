@@ -85,6 +85,14 @@ export const portfolio = {
   },
   about: {
     section: { number: '01', label: 'DISCOVER', title: 'Tentang Saya' },
+    personalDetails: [
+      { label: 'Nama', value: 'Dony Dwi Ristanto' },
+      { label: 'TTL', value: 'Jember, Jawa Timur, Indonesia' },
+      { label: 'No. HP', value: '+62 856 4905 9650' },
+      { label: 'Email', value: 'donyristanto14@gmail.com' },
+      { label: 'Status', value: 'Pelajar RPL' },
+      { label: 'Sekolah', value: 'SMKS PGRI WLINGI' },
+    ],
     items: [
       {
         title: 'Minat Saat Ini',
