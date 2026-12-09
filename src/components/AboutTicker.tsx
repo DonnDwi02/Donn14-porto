@@ -8,12 +8,12 @@ export function AboutTicker() {
     <div className="about-ticker" aria-label={`${greeting}. ${role}.`}>
       <div className="about-ticker-row about-ticker-row-right" aria-hidden="true">
         <div className="about-ticker-track">
-          {[0, 1].map((copy) => <span className="about-ticker-copy" key={copy}>{greeting}</span>)}
+          {[0, 1, 2].map((copy) => <span className="about-ticker-copy" key={copy}>{greeting}</span>)}
         </div>
       </div>
       <div className="about-ticker-row about-ticker-row-left" aria-hidden="true">
         <div className="about-ticker-track">
-          {[0, 1].map((copy) => <span className="about-ticker-copy" key={copy}>{role}</span>)}
+          {[0, 1, 2].map((copy) => <span className="about-ticker-copy" key={copy}>{role}</span>)}
         </div>
       </div>
     </div>
