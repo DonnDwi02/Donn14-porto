@@ -33,6 +33,7 @@ export function ProjectDetail({
         <header className="project-detail-heading">
           <p className="section-label">{project.category}</p>
           <h1>{project.title}</h1>
+          <p className="project-detail-year">{project.year}</p>
           <p className="project-detail-tagline">{project.tagline}</p>
           <p className="project-detail-description">{project.description}</p>
         </header>
