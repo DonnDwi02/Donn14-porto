@@ -242,8 +242,56 @@ img { max-width: 100%; }
 .footer-right a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-secondary); transition: color 160ms ease, border-color 160ms ease, background 160ms ease; }
 .footer-right a:hover { border-color: var(--border-strong); background: var(--surface-raised); }
 .footer-right a:hover { color: var(--text-primary); }
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 500ms ease, transform 500ms cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(18px) scale(.99); transition: opacity 560ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); will-change: opacity, transform; }
+.about-section .reveal { transform: translateX(-18px); }
+.journey-section .reveal { transform: translateY(22px); }
+.skills-section .reveal { transform: translateX(18px); }
+.fun-facts-section .reveal { transform: scale(.975); }
+.projects-section .reveal { transform: translateY(24px) scale(.985); }
+.contact-section .reveal { transform: translateY(16px); }
 .reveal-visible { opacity: 1; transform: none; }
+
+.reveal .about-block,
+.reveal .personal-detail,
+.reveal .timeline-entry,
+.reveal .skill-group,
+.reveal .skill-item,
+.reveal .fun-fact-card,
+.reveal .project-card,
+.reveal .contact-links a { opacity: 0; transition: opacity 420ms ease, transform 560ms cubic-bezier(.2,.7,.2,1); }
+.reveal .about-block { transform: translateX(-10px); }
+.reveal .personal-detail { transform: translateY(9px); }
+.reveal .timeline-entry { transform: translateX(12px); }
+.reveal .skill-group { transform: translateY(16px); }
+.reveal .skill-item { transform: translateY(12px) scale(.97); }
+.reveal .fun-fact-card { transform: translateY(12px) scale(.98); }
+.reveal .project-card { transform: translateY(14px) scale(.985); }
+.reveal .contact-links a { transform: translateX(10px); }
+.reveal-visible .about-block,
+.reveal-visible .personal-detail,
+.reveal-visible .timeline-entry,
+.reveal-visible .skill-group,
+.reveal-visible .skill-item,
+.reveal-visible .fun-fact-card,
+.reveal-visible .project-card,
+.reveal-visible .contact-links a { opacity: 1; transform: none; }
+.reveal-visible .about-block:nth-child(2), .reveal-visible .timeline-entry:nth-child(2), .reveal-visible .skill-group:nth-child(2), .reveal-visible .fun-fact-card:nth-child(2), .reveal-visible .project-card:nth-child(2), .reveal-visible .contact-links a:nth-child(2) { transition-delay: 70ms; }
+.reveal-visible .about-block:nth-child(3), .reveal-visible .timeline-entry:nth-child(3), .reveal-visible .skill-group:nth-child(3), .reveal-visible .fun-fact-card:nth-child(3), .reveal-visible .project-card:nth-child(3), .reveal-visible .contact-links a:nth-child(3) { transition-delay: 140ms; }
+.reveal-visible .timeline-entry:nth-child(4), .reveal-visible .skill-group:nth-child(4), .reveal-visible .fun-fact-card:nth-child(4), .reveal-visible .project-card:nth-child(4), .reveal-visible .contact-links a:nth-child(4) { transition-delay: 210ms; }
+.reveal-visible .fun-fact-card:nth-child(5), .reveal-visible .project-card:nth-child(5), .reveal-visible .contact-links a:nth-child(5) { transition-delay: 280ms; }
+.reveal-visible .contact-links a:nth-child(6) { transition-delay: 350ms; }
+.reveal-visible .personal-detail:nth-child(2) { transition-delay: 55ms; }
+.reveal-visible .personal-detail:nth-child(3) { transition-delay: 110ms; }
+.reveal-visible .personal-detail:nth-child(4) { transition-delay: 165ms; }
+.reveal-visible .personal-detail:nth-child(5) { transition-delay: 220ms; }
+.reveal-visible .personal-detail:nth-child(6) { transition-delay: 275ms; }
+.reveal-visible .skill-item:nth-child(2) { transition-delay: 45ms; }
+.reveal-visible .skill-item:nth-child(3) { transition-delay: 90ms; }
+.reveal-visible .skill-item:nth-child(4) { transition-delay: 135ms; }
+.reveal-visible .skill-item:nth-child(5) { transition-delay: 180ms; }
+.reveal-visible .skill-item:nth-child(6) { transition-delay: 225ms; }
+.reveal-visible .skill-item:nth-child(7) { transition-delay: 270ms; }
+.reveal-visible .skill-item:nth-child(8) { transition-delay: 315ms; }
 
 @media (min-width: 1400px) { .hero { min-height: 640px; } }
 @media (max-width: 900px) {
@@ -318,6 +366,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .reveal .about-block, .reveal .personal-detail, .reveal .timeline-entry, .reveal .skill-group, .reveal .skill-item, .reveal .fun-fact-card, .reveal .project-card, .reveal .contact-links a { opacity: 1; transform: none; transition: none; }
   .about-ticker-track { animation: none; }
   .loading-screen { animation-duration: .01ms; animation-delay: 1700ms; }
   .loading-screen-brand, .loading-screen-label { animation: none; opacity: 1; transform: none; }
