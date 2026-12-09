@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 import { portfolio } from '../data'
 
 export function Hero() {
@@ -15,6 +15,9 @@ export function Hero() {
           </a>
           <a className="button button-secondary" href="#contact">
             {portfolio.profile.contact} <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <a className="button button-ghost" href={portfolio.profile.cv} download>
+            {portfolio.profile.downloadCv} <Download size={16} aria-hidden="true" />
           </a>
         </div>
         <div className="hero-social">

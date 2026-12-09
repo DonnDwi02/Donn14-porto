@@ -1,6 +1,6 @@
-# Donn14 — Portofolio Dony Dwi Ristanto Siswa RPL 1
+# Donn14 — Portofolio Dony Dwi Ristanto, Junior Web Developer
 
-Portofolio pribadi Dony Dwi Ristanto dibuat dengan React, TypeScript, dan Vite. Profil, narasi, navigasi, keahlian, proyek, kontak, serta teks aksesibilitas dikelola terpusat di `src/data.ts`. Pengunjung dapat memfilter proyek berdasarkan teknologi, membuka detail proyek, dan memilih tema terang atau gelap.
+Portofolio pribadi Dony Dwi Ristanto dibuat dengan React, TypeScript, dan Vite. Profil, narasi, navigasi, keahlian, proyek, kontak, serta teks aksesibilitas dikelola terpusat di `src/data.ts`. Pengunjung dapat memfilter proyek berdasarkan teknologi, membuka detail proyek, mengunduh CV, dan memilih tema terang atau gelap.
 
 ## Instalasi dan menjalankan
 
@@ -28,7 +28,7 @@ npm run preview
 - `src/data.ts`: satu sumber konten halaman, metadata, teks aksesibilitas, tautan, dan data proyek.
 - `src/App.tsx`: komponen tampilan dan interaksi halaman.
 - `src/index.css`: tema, tata letak, dan breakpoint responsif.
-- `public/`: gambar WebP yang dipakai halaman.
+- `public/`: gambar WebP yang dipakai halaman, serta `cv-dony-dwi-ristanto.pdf` untuk tombol unduh CV.
 
 ## Screenshot dan responsivitas
 
