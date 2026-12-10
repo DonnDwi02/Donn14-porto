@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
   Github,
   Menu,
   Moon,
+  Pause,
+  Play,
+  SkipBack,
+  SkipForward,
   Sun,
   X,
 } from 'lucide-react'
@@ -12,6 +16,47 @@ import { portfolio } from './data'
 import { ProjectDetail } from './components/ProjectDetail'
 import { AboutTicker } from './components/AboutTicker'
 import { LoadingScreen } from './components/LoadingScreen'
+import { contactBrandIcons, techBrandIcons } from './brandIcons'
+
+type SpotifyPlaybackState = {
+  playingURI: string
+  position: number
+  duration: number
+  isPaused: boolean
+  isBuffering: boolean
+}
+
+type SpotifyEmbedController = {
+  addListener: (event: string, listener: (event: { data: unknown }) => void) => void
+  destroy: () => void
+  loadUri: (uri: string, preferVideo?: boolean, startAt?: number, theme?: string) => void
+  pause: () => void
+  play: () => void
+  restart: () => void
+  seek: (seconds: number) => void
+}
+
+type SpotifyIframeApi = {
+  createController: (
+    element: HTMLElement,
+    options: { uri: string; width: string; height: number },
+    callback: (controller: SpotifyEmbedController) => void,
+  ) => void
+}
+
+declare global {
+  interface Window {
+    onSpotifyIframeApiReady?: (api: SpotifyIframeApi) => void
+  }
+}
+
+let spotifyIframeApi: SpotifyIframeApi | null = null
+
+function formatPlaybackTime(seconds: number) {
+  const minutes = Math.floor(seconds / 60)
+  const remainder = Math.floor(seconds % 60).toString().padStart(2, '0')
+  return `${minutes}:${remainder}`
+}
 
 function getProjectIdFromLocation() {
   const projectId = new URLSearchParams(window.location.search).get('project')
@@ -86,6 +131,33 @@ function Navbar() {
   const [activeSection, setActiveSection] = useState('home')
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('donn14-theme') !== 'light')
   const pendingSectionRef = useRef<string | null>(null)
+
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
+    const nextDarkMode = !darkMode
+    const root = document.documentElement
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const originX = bounds.left + bounds.width / 2
+    const originY = bounds.top + bounds.height / 2
+    const radius = Math.hypot(
+      Math.max(originX, window.innerWidth - originX),
+      Math.max(originY, window.innerHeight - originY),
+    )
+
+    root.style.setProperty('--theme-origin-x', `${originX}px`)
+    root.style.setProperty('--theme-origin-y', `${originY}px`)
+    root.style.setProperty('--theme-reveal-radius', `${radius}px`)
+
+    const viewTransitionDocument = document as Document & {
+      startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+    }
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!prefersReducedMotion && viewTransitionDocument.startViewTransition) {
+      viewTransitionDocument.startViewTransition(() => setDarkMode(nextDarkMode))
+    } else {
+      setDarkMode(nextDarkMode)
+    }
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
@@ -210,7 +282,7 @@ function Navbar() {
             type="button"
             aria-label={darkMode ? portfolio.ui.lightTheme : portfolio.ui.darkTheme}
             aria-pressed={darkMode}
-            onClick={() => setDarkMode((mode) => !mode)}
+            onClick={toggleTheme}
           >
             {darkMode ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
           </button>
@@ -245,10 +317,21 @@ function SectionHeading({
 
 function Hero() {
   const headline = portfolio.profile.headline
+  const [photoTilt, setPhotoTilt] = useState({ x: 0, y: 0 })
   const [typedHeadline, setTypedHeadline] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ? headline : '',
   )
   const [deletingHeadline, setDeletingHeadline] = useState(false)
+
+  const movePhoto = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    setPhotoTilt({ x: (0.5 - y) * 9, y: (x - 0.5) * 9 })
+  }
+
+  const resetPhoto = () => setPhotoTilt({ x: 0, y: 0 })
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -299,13 +382,14 @@ function Hero() {
         </div>
       </div>
 
-      <figure className="profile-panel">
+      <figure className="profile-panel" onPointerMove={movePhoto} onPointerLeave={resetPhoto}>
         <img
           className="profile-image"
           src={portfolio.profile.image}
           alt={portfolio.profile.imageAlt}
           width="256"
           height="256"
+          style={{ '--photo-rotate-x': `${photoTilt.x}deg`, '--photo-rotate-y': `${photoTilt.y}deg` } as CSSProperties}
         />
       </figure>
     </section>
@@ -420,14 +504,22 @@ function SkillGroup({
       <h3>{title}</h3>
       <p>{description}</p>
       <div className="skill-grid">
-        {items.map(({ name, icon: Icon }) => (
-          <div className="skill-item" key={name} title={name}>
+        {items.map(({ name, icon: Icon }) => {
+          const brand = techBrandIcons[name]
+          return (
+          <div
+            className={`skill-item${brand ? ' skill-item-branded' : ''}${name === 'GitHub' ? ' skill-item-github' : ''}${name === 'Express' ? ' skill-item-express' : ''}`}
+            key={name}
+            title={name}
+            style={brand ? { '--skill-brand': brand.color } as CSSProperties : undefined}
+          >
             <span className="skill-icon" aria-hidden="true">
-              <Icon size={20} strokeWidth={1.7} />
+              {brand ? <img src={brand.src} alt="" /> : <Icon size={20} strokeWidth={1.7} />}
             </span>
             <span className="skill-name">{name}</span>
           </div>
-        ))}
+          )
+        })}
       </div>
     </article>
   )
@@ -452,7 +544,201 @@ function Skills() {
 
 function FunFacts() {
   const facts = portfolio.funFacts
-  const collections = [facts.hobbies, facts.games, facts.music, facts.screen]
+  const collections = [
+    { fact: facts.games, number: '04' },
+    { fact: facts.screen, number: '05' },
+    { fact: facts.anime, number: '06' },
+  ]
+  const musicTracks = facts.music.tracks
+  const [activeTrackIndex, setActiveTrackIndex] = useState(0)
+  const [isSpotifyReady, setIsSpotifyReady] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [playbackPosition, setPlaybackPosition] = useState(0)
+  const [playbackDuration, setPlaybackDuration] = useState(musicTracks[0].duration)
+  const spotifyEmbedRef = useRef<HTMLDivElement>(null)
+  const spotifyControllerRef = useRef<SpotifyEmbedController | null>(null)
+  const activeTrackIndexRef = useRef(activeTrackIndex)
+  const lastAutoAdvancedTrackRef = useRef<string | null>(null)
+  const autoAdvanceTimerRef = useRef<number | null>(null)
+  const playbackStateRef = useRef<SpotifyPlaybackState | null>(null)
+  activeTrackIndexRef.current = activeTrackIndex
+  const activeTrack = musicTracks[activeTrackIndex]
+  const visualItems = {
+    [facts.hobbies.title]: [
+      { label: facts.hobbies.items[0], image: 'https://images.unsplash.com/photo-1661347561879-c9ab77bac89f?auto=format&fit=crop&w=700&q=80', alt: 'Bermain game di depan komputer' },
+      { label: facts.hobbies.items[1], image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80', alt: 'Suasana menonton film di bioskop' },
+      { label: facts.hobbies.items[2], image: 'https://images.unsplash.com/photo-1729166241032-5b339506a0d7?auto=format&fit=crop&w=700&q=80', alt: 'Pemain badminton di lapangan' },
+    ],
+    [facts.games.title]: [
+      { label: facts.games.items[0], image: 'https://www.gamecharge.net/images/thumbs/0000306_mobile-legends-bang-bang-indonesia_550.jpeg', alt: 'Logo Mobile Legends: Bang Bang' },
+      { label: facts.games.items[1], image: 'https://cn.moonton.com/upload/image/20250424/74110b8b9d3ae79e1b2e487c92f9b3fd.png', alt: 'Logo Magic Chess: Go Go' },
+      { label: facts.games.items[2], image: 'https://logowik.com/content/uploads/images/marvel-spider-man-miles-morales8114.logowik.com.webp', alt: 'Logo Marvel Spider-Man: Miles Morales' },
+    ],
+    [facts.screen.title]: [
+      { label: facts.screen.items[0], image: 'https://www.film.ru/sites/default/files/movies/posters/1628896-904333.jpg', alt: 'Poster Breaking Bad' },
+      { label: facts.screen.items[1], image: 'https://avatars.mds.yandex.net/get-kinopoisk-image/1777765/64d7b805-50c3-4ebf-942b-a59dd5a1c281/1920x', alt: 'Poster Better Call Saul' },
+      { label: facts.screen.items[2], image: 'https://m.media-amazon.com/images/M/MV5BYzg1ZmRhMzMtODZlOC00NjY0LTk2N2ItYWU3NjkwMzJmYWQzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg', alt: 'Poster Now You See Me' },
+    ],
+    [facts.anime.title]: [
+      { label: facts.anime.items[0], image: 'https://image.tmdb.org/t/p/w500/hBM6T4WT8cbPDYgz9bMFBRQx9AJ.jpg', alt: 'Poster Attack on Titan' },
+      { label: facts.anime.items[1], image: 'https://image.tmdb.org/t/p/w500/8D4VmgK82ZrRXiLBiiakph6H58r.jpg', alt: 'Poster Vinland Saga' },
+      { label: facts.anime.items[2], image: 'https://image.tmdb.org/t/p/w500/9t2bhbDXjM5mjLWaq7sOcGwVOPv.jpg', alt: 'Poster Bleach' },
+    ],
+  }
+
+  useEffect(() => {
+    const element = spotifyEmbedRef.current
+    if (!element) return
+
+    let cancelled = false
+    const createSpotifyController = (api: SpotifyIframeApi) => {
+      spotifyIframeApi = api
+      api.createController(
+        element,
+        {
+          uri: `spotify:track:${musicTracks[activeTrackIndexRef.current].spotifyId}`,
+          width: '100%',
+          height: 232,
+        },
+        (controller) => {
+          if (cancelled) {
+            controller.destroy()
+            return
+          }
+
+          spotifyControllerRef.current = controller
+          controller.addListener('ready', () => setIsSpotifyReady(true))
+          controller.loadUri(`spotify:track:${musicTracks[activeTrackIndexRef.current].spotifyId}`)
+          controller.addListener('playback_started', () => setIsPlaying(true))
+          const advanceTrack = (finishedId: string) => {
+            if (lastAutoAdvancedTrackRef.current === finishedId) return
+
+            lastAutoAdvancedTrackRef.current = finishedId
+            if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
+            autoAdvanceTimerRef.current = null
+            playbackStateRef.current = null
+            const finishedIndex = musicTracks.findIndex((track) => track.spotifyId === finishedId)
+            const nextIndex = ((finishedIndex >= 0 ? finishedIndex : activeTrackIndexRef.current) + 1) % musicTracks.length
+            activeTrackIndexRef.current = nextIndex
+            setActiveTrackIndex(nextIndex)
+            setPlaybackPosition(0)
+            setPlaybackDuration(musicTracks[nextIndex].duration)
+            setIsPlaying(true)
+            controller.loadUri(`spotify:track:${musicTracks[nextIndex].spotifyId}`)
+            controller.play()
+          }
+
+          const scheduleTrackEnd = (trackId: string, remainingMs: number) => {
+            if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
+            autoAdvanceTimerRef.current = window.setTimeout(() => advanceTrack(trackId), Math.max(250, remainingMs + 500))
+          }
+
+          controller.addListener('playback_started', (event) => {
+            const started = event.data as { playingURI?: string }
+            const startedParts = started.playingURI?.split(':') ?? []
+            const startedId = startedParts[startedParts.length - 1]
+            const track = musicTracks.find((item) => item.spotifyId === startedId)
+            if (!track) return
+
+            const lastState = playbackStateRef.current
+            const sameTrackState = lastState !== null && lastState.playingURI === started.playingURI
+            const position = sameTrackState ? lastState.position : 0
+            const duration = sameTrackState && lastState.duration > 0
+              ? lastState.duration
+              : track.duration * 1000
+            scheduleTrackEnd(startedId, duration - position)
+          })
+
+          controller.addListener('playback_update', (event) => {
+            const playback = event.data as SpotifyPlaybackState
+            setIsPlaying(!playback.isPaused)
+            setPlaybackPosition(Math.floor(playback.position / 1000))
+            setPlaybackDuration(Math.floor(playback.duration / 1000) || musicTracks[activeTrackIndexRef.current].duration)
+            const playingParts = playback.playingURI?.split(':') ?? []
+            const finishedId = playingParts[playingParts.length - 1] || musicTracks[activeTrackIndexRef.current].spotifyId
+            const previous = playbackStateRef.current
+            playbackStateRef.current = playback
+
+            const endedAtTrackEnd = playback.isPaused && playback.duration > 0 && (
+              playback.position >= playback.duration - 1500 ||
+              (previous?.playingURI === playback.playingURI && previous.isPaused === false && previous.position >= previous.duration - 3000)
+            )
+            if (endedAtTrackEnd) {
+              advanceTrack(finishedId)
+              return
+            }
+
+            if (!playback.isPaused && !playback.isBuffering && playback.duration > 0) {
+              scheduleTrackEnd(finishedId, playback.duration - playback.position)
+            } else if (autoAdvanceTimerRef.current !== null) {
+              window.clearTimeout(autoAdvanceTimerRef.current)
+              autoAdvanceTimerRef.current = null
+            }
+          })
+        },
+      )
+    }
+
+    if (spotifyIframeApi) {
+      createSpotifyController(spotifyIframeApi)
+    } else {
+      window.onSpotifyIframeApiReady = createSpotifyController
+      let script = document.querySelector<HTMLScriptElement>('script[data-spotify-iframe-api]')
+      if (!script) {
+        script = document.createElement('script')
+        script.src = 'https://open.spotify.com/embed/iframe-api/v1'
+        script.async = true
+        script.dataset.spotifyIframeApi = 'true'
+        document.body.append(script)
+      }
+    }
+
+    return () => {
+      cancelled = true
+      if (window.onSpotifyIframeApiReady === createSpotifyController) delete window.onSpotifyIframeApiReady
+      if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
+      spotifyControllerRef.current?.destroy()
+      spotifyControllerRef.current = null
+    }
+  }, [])
+
+  const selectTrack = (index: number) => {
+    activeTrackIndexRef.current = index
+    lastAutoAdvancedTrackRef.current = null
+    playbackStateRef.current = null
+    if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
+    autoAdvanceTimerRef.current = null
+    setActiveTrackIndex(index)
+    const track = musicTracks[index]
+    setPlaybackPosition(0)
+    setPlaybackDuration(track.duration)
+    if (spotifyControllerRef.current) {
+      spotifyControllerRef.current.loadUri(`spotify:track:${track.spotifyId}`)
+      spotifyControllerRef.current.play()
+      setIsPlaying(true)
+    } else {
+      setIsPlaying(false)
+    }
+  }
+
+  const togglePlayback = () => {
+    const controller = spotifyControllerRef.current
+    if (!controller) return
+
+    if (isPlaying) controller.pause()
+    else controller.play()
+  }
+
+  const skipPrevious = () => {
+    if (playbackPosition > 3) {
+      spotifyControllerRef.current?.restart()
+      setPlaybackPosition(0)
+      return
+    }
+    selectTrack((activeTrackIndex - 1 + musicTracks.length) % musicTracks.length)
+  }
+
+  const skipNext = () => selectTrack((activeTrackIndex + 1) % musicTracks.length)
 
   return (
     <section className="fun-facts-section section-space" id="fun-facts">
@@ -465,14 +751,111 @@ function FunFacts() {
               <h3>{facts.career.title}</h3>
               <p>{facts.career.text}</p>
             </article>
-            {collections.map((fact, index) => (
+            <article className="fun-fact-card" key={facts.hobbies.title}>
+              <span className="fun-fact-index">02</span>
+              <h3>{facts.hobbies.title}</h3>
+              <div className="fun-fact-visual-grid fun-fact-visual-hobbies">
+                {visualItems[facts.hobbies.title].map((item) => (
+                  <figure className="fun-fact-visual-tile" key={item.label}>
+                    <div className="fun-fact-visual-image"><img src={item.image} alt={item.alt} loading="lazy" /></div>
+                    <figcaption>{item.label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </article>
+            <article className="fun-fact-card fun-fact-music" style={{ '--album-color': activeTrack.color } as CSSProperties}>
+              <div className="music-heading">
+                <span className="fun-fact-index">03</span>
+                <div>
+                  <h3>{facts.music.title}</h3>
+                  <p>Playlist favorit</p>
+                </div>
+              </div>
+              <div className="music-player-layout">
+                <div className="music-player-column">
+                  <div className="music-player-shell">
+                    <div className={`music-spotify-clip ${isSpotifyReady ? 'is-ready' : ''}`}>
+                      <div className="music-spotify-embed" ref={spotifyEmbedRef} aria-label={`Spotify player: ${activeTrack.title} oleh ${activeTrack.artist}`} />
+                    </div>
+                    {!isSpotifyReady && (
+                      <div className="music-player-fallback" style={{ '--album-color': activeTrack.color } as CSSProperties}>
+                        <img src={activeTrack.cover} alt="" />
+                        <div className="music-player-fallback-copy">
+                          <strong>{activeTrack.title}</strong>
+                          <span>{activeTrack.artist}</span>
+                        </div>
+                      </div>
+                    )}
+                    <div className="music-player-controls">
+                      <button type="button" aria-label="Putar lagu sebelumnya" onClick={skipPrevious} disabled={!isSpotifyReady}>
+                        <SkipBack size={17} fill="currentColor" aria-hidden="true" />
+                      </button>
+                      <button className="music-player-toggle" type="button" aria-label={isPlaying ? 'Jeda lagu' : 'Putar lagu'} onClick={togglePlayback} disabled={!isSpotifyReady} style={{ '--album-color': activeTrack.color } as CSSProperties}>
+                        {isPlaying ? <Pause size={18} fill="currentColor" aria-hidden="true" /> : <Play size={18} fill="currentColor" aria-hidden="true" />}
+                      </button>
+                      <button type="button" aria-label="Putar lagu berikutnya" onClick={skipNext} disabled={!isSpotifyReady}>
+                        <SkipForward size={17} fill="currentColor" aria-hidden="true" />
+                      </button>
+                      <span className="music-controls-track">{activeTrack.title} · {activeTrack.artist}</span>
+                    </div>
+                    <div className="music-progress-row">
+                      <span>{formatPlaybackTime(playbackPosition)}</span>
+                      <input
+                        type="range"
+                        min="0"
+                        max={playbackDuration || activeTrack.duration}
+                        value={Math.min(playbackPosition, playbackDuration || activeTrack.duration)}
+                        aria-label="Posisi lagu"
+                        disabled={!isSpotifyReady}
+                        style={{
+                          '--album-color': activeTrack.color,
+                          '--progress': `${Math.min(100, (playbackPosition / (playbackDuration || activeTrack.duration)) * 100)}%`,
+                        } as CSSProperties}
+                        onChange={(event) => {
+                          const seconds = Number(event.currentTarget.value)
+                          setPlaybackPosition(seconds)
+                          spotifyControllerRef.current?.seek(seconds)
+                        }}
+                      />
+                      <span>{formatPlaybackTime(playbackDuration || activeTrack.duration)}</span>
+                    </div>
+                  </div>
+                </div>
+                <ol className="music-playlist" aria-label="Daftar lagu">
+                  {musicTracks.map((track, index) => (
+                    <li key={track.spotifyId}>
+                      <button
+                        className="music-track-button"
+                        style={{ '--album-color': track.color } as CSSProperties}
+                        type="button"
+                        aria-current={activeTrackIndex === index ? 'true' : undefined}
+                        aria-pressed={activeTrackIndex === index}
+                        onClick={() => selectTrack(index)}
+                      >
+                        <img className="music-track-cover" src={track.cover} alt="" />
+                        <span className="music-track-copy"><strong>{track.title}</strong><small>{track.artist}</small></span>
+                        <span className="music-track-selected" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+            {collections.map(({ fact, number }) => (
               <article className="fun-fact-card" key={fact.title}>
-                <span className="fun-fact-index">0{index + 2}</span>
+                <span className="fun-fact-index">{number}</span>
                 <h3>{fact.title}</h3>
                 {fact.title === facts.games.title && <p>{facts.games.text}</p>}
-                <ol>
-                  {fact.items.map((item) => <li key={item}>{item}</li>)}
-                </ol>
+                <div className={`fun-fact-visual-grid ${fact.title === facts.games.title ? 'fun-fact-visual-games' : fact.title === facts.screen.title || fact.title === facts.anime.title ? 'fun-fact-visual-posters' : 'fun-fact-visual-hobbies'} ${fact.title === facts.anime.title ? 'fun-fact-visual-anime' : ''}`}>
+                  {visualItems[fact.title as keyof typeof visualItems].map((item) => (
+                    <figure className="fun-fact-visual-tile" key={item.label}>
+                      <div className="fun-fact-visual-image">
+                        <img src={item.image} alt={item.alt} loading="lazy" />
+                      </div>
+                      <figcaption>{item.label}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </article>
             ))}
           </div>
@@ -553,28 +936,37 @@ function Contact() {
                 external,
                 variant,
                 ariaLabel,
-              }) => (
-                <a
-                  key={label}
-                  className={[
-                    external && 'contact-link-external',
-                    variant === 'whatsapp' && 'contact-whatsapp',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  href={href}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noreferrer' : undefined}
-                  aria-label={ariaLabel}
-                >
-                  <Icon size={17} aria-hidden="true" />
-                  <span>
-                    <small>{label}</small>
-                    {value}
-                  </span>
-                  {external && <ArrowUpRight size={16} aria-hidden="true" />}
-                </a>
-              ))}
+              }) => {
+                const brand = contactBrandIcons[label]
+                return (
+                  <a
+                    key={label}
+                    className={[
+                      external && 'contact-link-external',
+                      variant === 'whatsapp' && 'contact-whatsapp',
+                      brand && `contact-brand-${brand.slug}`,
+                    ].filter(Boolean).join(' ')}
+                    style={brand ? { '--contact-brand': brand.color } as CSSProperties : undefined}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noreferrer' : undefined}
+                    aria-label={ariaLabel}
+                  >
+                    {brand ? (
+                      <span className="contact-brand-icon" aria-hidden="true">
+                        <img src={brand.src} alt="" />
+                      </span>
+                    ) : (
+                      <Icon size={17} aria-hidden="true" />
+                    )}
+                    <span>
+                      <small>{label}</small>
+                      {value}
+                    </span>
+                    {external && <ArrowUpRight size={16} aria-hidden="true" />}
+                  </a>
+                )
+              })}
             </div>
           </div>
         </Reveal>
