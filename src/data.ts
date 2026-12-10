@@ -20,9 +20,9 @@ import {
 export const portfolio = {
   name: 'Donn14',
   metadata: {
-    title: 'Donn14 — Junior Web Developer',
+    title: 'Donn14 — Calon Business Analyst',
     description:
-      'Portofolio Donn14, Junior Web Developer yang sedang menjalani PKL di ARRE TECH (RRTC), mengembangkan web dengan PHP, JavaScript, dan database.',
+      'Portofolio Dony Dwi Ristanto, pelajar RPL yang berfokus pada Business Analysis dengan bekal web development dan pengalaman membangun website.',
     themeColors: {
       dark: '#090909',
       light: '#f5f5f4',
@@ -68,9 +68,9 @@ export const portfolio = {
     greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
     headline: 'Junior Web Developer & Business Analist.',
     intro:
-      'Seseorang yang tertarik dengan teknologi, analisis data, dan dunia bisnis serta suka mempelajari hal baru.',
+      'Saya tertarik memahami kebutuhan bisnis dan menghubungkannya dengan solusi digital. Web development menjadi bekal teknis saya untuk membangun dan mengelola website.',
     school: 'RPL | SMKS PGRI WLINGI',
-    bio: 'Saya seorang web developer muda yang tertarik pada teknologi, analisis data, dan dunia bisnis digital. Saya senang mempelajari hal-hal baru, mengembangkan kemampuan diri, serta mencari pengalaman yang dapat meningkatkan pengetahuan dan keterampilan. Saya juga memiliki minat dalam bidang digital marketing dan pengelolaan bisnis. Saya berusaha menjadi pribadi yang bertanggung jawab, disiplin, dan mampu beradaptasi dengan lingkungan baru.',
+    bio: 'Saya pelajar Rekayasa Perangkat Lunak yang berfokus mengembangkan diri di bidang Business Analysis. Ketertarikan pada teknologi dan web development menjadi bekal untuk memahami bagaimana solusi digital dapat membantu kebutuhan bisnis. Saya senang mempelajari hal baru, mengembangkan kemampuan, dan mencari pengalaman yang relevan.',
     cv: '/cv-dony-dwi-ristanto.pdf',
     downloadCv: 'Unduh CV',
     image: '/donn14-profile.webp',
@@ -96,11 +96,11 @@ export const portfolio = {
     items: [
       {
         title: 'Minat Saat Ini',
-        text: 'Saat ini saya memiliki minat dalam bidang analisis data, digital marketing, teknologi AI, dan pengembangan bisnis digital. Saya juga tertarik mempelajari bahasa Inggris serta AI dan automation untuk meningkatkan kemampuan dan menunjang karier di masa depan.',
+        text: 'Fokus karier saya adalah Business Analysis. Saya juga tertarik pada analisis data, digital marketing, AI, dan pengembangan bisnis digital, serta terus belajar untuk memahami cara teknologi dapat mendukung kebutuhan bisnis.',
       },
       {
         title: 'Fokus Karier',
-        text: 'Minat utama saya ada di bidang business analist, sementara kemampuan teknis saya saya bangun lewat web development. Saya senang menghubungkan kebutuhan bisnis dengan solusi digital yang bisa dijalankan.',
+        text: 'Saya ingin berkarier di bidang Business Analysis. Kemampuan web development yang saya pelajari menjadi bekal teknis untuk memahami dan menghubungkan kebutuhan bisnis dengan solusi digital.',
       },
       {
         title: 'Tentang Portofolio Ini',
@@ -221,8 +221,8 @@ export const portfolio = {
         year: 'Mei 2026',
         tagline: 'Luxury Sourcing Concierge',
         description:
-          'Situs Jastip byDSI menampilkan layanan personal shopper dan katalog produk, disertai informasi pre-order serta akses pelacakan pesanan.',
-        role: 'Peran saya: pengembang dan admin yang mengoperasikan situs.',
+          'Website untuk bisnis jasa titip yang masih berada di tahap pengembangan awal. Situs ini belum digunakan dan direncanakan mulai dipakai setelah pengembangan selesai.',
+        role: 'Saya mengembangkan website dan panel admin secara mandiri. Panel admin mencakup katalog produk, pesanan, pre-order, dan tracking. Saya juga menjadi salah satu admin yang mengoperasikannya.',
         image: '/jastip-bydsi-hero.webp',
         imageAlt:
           'Produk Stanley Quencher warna merah muda yang ditampilkan Jastip byDSI',
