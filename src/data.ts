@@ -66,7 +66,7 @@ export const portfolio = {
   profile: {
     fullName: 'Dony Dwi Ristanto',
     greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
-    headline: 'Junior Web Developer & Business Analyst.',
+    headline: 'Junior Web Developer & Business Analist.',
     intro:
       'Seseorang yang tertarik dengan teknologi, analisis data, dan dunia bisnis serta suka mempelajari hal baru.',
     school: 'RPL | SMKS PGRI WLINGI',
@@ -100,7 +100,7 @@ export const portfolio = {
       },
       {
         title: 'Fokus Karier',
-        text: 'Minat utama saya ada di bidang business analyst, sementara kemampuan teknis saya saya bangun lewat web development. Saya senang menghubungkan kebutuhan bisnis dengan solusi digital yang bisa dijalankan.',
+        text: 'Minat utama saya ada di bidang business analist, sementara kemampuan teknis saya saya bangun lewat web development. Saya senang menghubungkan kebutuhan bisnis dengan solusi digital yang bisa dijalankan.',
       },
       {
         title: 'Tentang Portofolio Ini',
