@@ -3,7 +3,7 @@ import { portfolio } from '../data'
 
 export function AboutTicker() {
   const greeting = `Hello, I'm ${portfolio.profile.fullName}`
-  const role = 'Junior Web Developer & Business Analyst'
+  const role = 'Junior Web Developer & Business Analist'
   const greetingCopyRef = useRef<HTMLSpanElement>(null)
   const roleCopyRef = useRef<HTMLSpanElement>(null)
 

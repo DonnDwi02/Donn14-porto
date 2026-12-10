@@ -66,7 +66,7 @@ export const portfolio = {
   profile: {
     fullName: 'Dony Dwi Ristanto',
     greeting: 'Salam Kenal Gw Dony Dwi Ristanto',
-    headline: 'Calon Business Analyst.',
+    headline: 'Junior Web Developer & Business Analist.',
     intro:
       'Saya tertarik memahami kebutuhan bisnis dan menghubungkannya dengan solusi digital. Web development menjadi bekal teknis saya untuk membangun dan mengelola website.',
     school: 'RPL | SMKS PGRI WLINGI',
