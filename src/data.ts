@@ -161,11 +161,56 @@ export const portfolio = {
     },
     music: {
       title: 'Lagu yang sering saya dengarkan',
-      items: ['Good Life', 'Multo', 'Magnolia'],
+      tracks: [
+        {
+          title: 'Magnolia',
+          artist: 'Magnolia Celebration',
+          spotifyId: '3JkDuxcnIzBUngCk6peKZi',
+          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a1747c65e8a8dffde09ab201',
+          color: '#d6a34a',
+          duration: 256,
+        },
+        {
+          title: 'Multo',
+          artist: 'Cup of Joe',
+          spotifyId: '5tlb0AxuzsMWL2GtEppXGX',
+          cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0285a7fd707d00e5d255807add',
+          color: '#b85268',
+          duration: 237,
+        },
+        {
+          title: 'Her',
+          artist: 'JVKE',
+          spotifyId: '5zkZ5yLqD5TLXQfl29d8iT',
+          cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0a/02/7f/0a027f39-2abe-432a-e5d6-bfe6635ba254/5056167171577_1.jpg/1000x1000bb.jpg',
+          color: '#828dbb',
+          duration: 171,
+        },
+        {
+          title: 'Good Life',
+          artist: 'G-Eazy, Kehlani',
+          spotifyId: '0Oa9mHOnH14GZ4toWwkf4c',
+          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02857ce1238c0bf9cbca89bf55',
+          color: '#d28b42',
+          duration: 225,
+        },
+        {
+          title: 'Clarity',
+          artist: 'Zedd, Foxes',
+          spotifyId: '60wwxj6Dd9NJlirf84wr2c',
+          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02941dd3b3343d9cb9329d37bf',
+          color: '#5a9ec3',
+          duration: 271,
+        },
+      ],
     },
     screen: {
       title: 'Film dan serial favorit',
       items: ['Breaking Bad', 'Better Call Saul', 'Now You See Me'],
+    },
+    anime: {
+      title: 'Top 3 Anime',
+      items: ['AOT', 'Vinland Saga', 'Bleach'],
     },
   },
   skills: {

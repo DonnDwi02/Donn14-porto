@@ -1,7 +1,20 @@
+import { useState, type CSSProperties, type PointerEvent } from 'react'
 import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
 import { portfolio } from '../data'
 
 export function Hero() {
+  const [photoTilt, setPhotoTilt] = useState({ x: 0, y: 0 })
+
+  const movePhoto = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    setPhotoTilt({ x: (0.5 - y) * 10, y: (x - 0.5) * 10 })
+  }
+
+  const resetPhoto = () => setPhotoTilt({ x: 0, y: 0 })
+
   return (
     <section className="hero page-width" id="home">
       <div className="hero-copy">
@@ -30,13 +43,14 @@ export function Hero() {
         </div>
       </div>
 
-      <figure className="profile-panel">
+      <figure className="profile-panel" onPointerMove={movePhoto} onPointerLeave={resetPhoto}>
         <img
           className="profile-image"
           src={portfolio.profile.image}
           alt={portfolio.profile.imageAlt}
           width="256"
           height="256"
+          style={{ '--photo-rotate-x': `${photoTilt.x}deg`, '--photo-rotate-y': `${photoTilt.y}deg` } as CSSProperties}
         />
       </figure>
     </section>
