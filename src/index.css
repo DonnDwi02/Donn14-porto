@@ -16,6 +16,7 @@
   --background: #090909;
   --surface: #0d0d0e;
   --surface-raised: #111112;
+  --surface-glass: rgba(13,13,14,.82);
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1a6;
   --text-muted: #717178;
@@ -35,6 +36,7 @@
   --background: #f5f5f4;
   --surface: #fff;
   --surface-raised: #eeedeb;
+  --surface-glass: rgba(255,255,255,.86);
   --text-primary: #141414;
   --text-secondary: #55555b;
   --text-muted: #77777c;
@@ -54,7 +56,9 @@
 
 * { box-sizing: border-box; }
 html { min-width: 320px; }
-body { margin: 0; overflow-x: hidden; background: var(--background); }
+body { position: relative; margin: 0; overflow-x: hidden; background-color: var(--background); background-image: radial-gradient(2px 2px at 6% 12%, rgba(232,239,255,.88) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 14% 58%, rgba(255,255,255,.7) 55%, transparent 100%), radial-gradient(2px 2px at 23% 31%, rgba(208,222,255,.8) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 31% 82%, rgba(255,255,255,.62) 55%, transparent 100%), radial-gradient(2px 2px at 42% 16%, rgba(221,232,255,.78) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 49% 65%, rgba(255,255,255,.62) 55%, transparent 100%), radial-gradient(2px 2px at 58% 39%, rgba(217,229,255,.74) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 67% 9%, rgba(255,255,255,.7) 55%, transparent 100%), radial-gradient(2px 2px at 74% 74%, rgba(216,228,255,.78) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 82% 27%, rgba(255,255,255,.68) 55%, transparent 100%), radial-gradient(2px 2px at 91% 53%, rgba(220,230,255,.8) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 97% 88%, rgba(255,255,255,.64) 55%, transparent 100%), radial-gradient(1px 1px at 19% 5%, rgba(255,255,255,.48) 55%, transparent 100%), radial-gradient(2.5px 2.5px at 36% 46%, rgba(220,231,255,.56) 55%, transparent 100%), radial-gradient(1px 1px at 56% 91%, rgba(255,255,255,.42) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 79% 48%, rgba(210,224,255,.5) 55%, transparent 100%), radial-gradient(2.5px 2.5px at 94% 96%, rgba(255,255,255,.46) 55%, transparent 100%), radial-gradient(1px 1px at 3% 36%, rgba(222,231,255,.42) 55%, transparent 100%), radial-gradient(1.2px 1.2px at 10% 91%, rgba(255,255,255,.34) 55%, transparent 100%), radial-gradient(1.4px 1.4px at 17% 73%, rgba(205,220,255,.48) 55%, transparent 100%), radial-gradient(1px 1px at 26% 3%, rgba(255,255,255,.36) 55%, transparent 100%), radial-gradient(1px 1px at 33% 62%, rgba(218,229,255,.38) 55%, transparent 100%), radial-gradient(1.6px 1.6px at 45% 39%, rgba(234,239,255,.5) 55%, transparent 100%), radial-gradient(1px 1px at 54% 7%, rgba(255,255,255,.34) 55%, transparent 100%), radial-gradient(1.3px 1.3px at 61% 86%, rgba(210,224,255,.42) 55%, transparent 100%), radial-gradient(1px 1px at 70% 57%, rgba(255,255,255,.32) 55%, transparent 100%), radial-gradient(1.5px 1.5px at 77% 4%, rgba(226,235,255,.48) 55%, transparent 100%), radial-gradient(1px 1px at 85% 94%, rgba(255,255,255,.38) 55%, transparent 100%), radial-gradient(1.4px 1.4px at 96% 16%, rgba(214,226,255,.42) 55%, transparent 100%), radial-gradient(1px 1px at 4% 76%, rgba(179,218,255,.46) 55%, transparent 100%), radial-gradient(1.2px 1.2px at 8% 29%, rgba(255,215,171,.5) 55%, transparent 100%), radial-gradient(1px 1px at 13% 43%, rgba(204,190,255,.48) 55%, transparent 100%), radial-gradient(1px 1px at 20% 88%, rgba(181,229,255,.38) 55%, transparent 100%), radial-gradient(1.2px 1.2px at 24% 54%, rgba(255,204,222,.42) 55%, transparent 100%), radial-gradient(1px 1px at 30% 20%, rgba(255,224,179,.48) 55%, transparent 100%), radial-gradient(1px 1px at 37% 95%, rgba(190,212,255,.4) 55%, transparent 100%), radial-gradient(1.3px 1.3px at 40% 53%, rgba(187,231,255,.5) 55%, transparent 100%), radial-gradient(1px 1px at 47% 8%, rgba(255,207,177,.4) 55%, transparent 100%), radial-gradient(1px 1px at 52% 79%, rgba(207,194,255,.48) 55%, transparent 100%), radial-gradient(1.2px 1.2px at 59% 28%, rgba(255,220,170,.44) 55%, transparent 100%), radial-gradient(1px 1px at 64% 48%, rgba(175,226,255,.46) 55%, transparent 100%), radial-gradient(1px 1px at 69% 93%, rgba(255,200,222,.4) 55%, transparent 100%), radial-gradient(1.3px 1.3px at 73% 13%, rgba(201,191,255,.5) 55%, transparent 100%), radial-gradient(1px 1px at 80% 65%, rgba(255,221,176,.44) 55%, transparent 100%), radial-gradient(1px 1px at 86% 39%, rgba(183,225,255,.4) 55%, transparent 100%), radial-gradient(1.2px 1.2px at 93% 82%, rgba(212,195,255,.46) 55%, transparent 100%), radial-gradient(1px 1px at 98% 61%, rgba(255,209,184,.4) 55%, transparent 100%), radial-gradient(.9px .9px at 2% 22%, rgba(169,220,255,.32) 55%, transparent 100%), radial-gradient(1px 1px at 5% 63%, rgba(220,198,255,.36) 55%, transparent 100%), radial-gradient(.8px .8px at 9% 96%, rgba(255,217,174,.32) 55%, transparent 100%), radial-gradient(1px 1px at 15% 8%, rgba(170,238,226,.32) 55%, transparent 100%), radial-gradient(.9px .9px at 18% 36%, rgba(255,195,218,.3) 55%, transparent 100%), radial-gradient(1px 1px at 22% 69%, rgba(192,210,255,.36) 55%, transparent 100%), radial-gradient(.8px .8px at 27% 90%, rgba(255,221,170,.3) 55%, transparent 100%), radial-gradient(1px 1px at 32% 42%, rgba(166,225,255,.34) 55%, transparent 100%), radial-gradient(.9px .9px at 35% 7%, rgba(216,196,255,.32) 55%, transparent 100%), radial-gradient(1px 1px at 39% 77%, rgba(255,204,218,.3) 55%, transparent 100%), radial-gradient(.8px .8px at 44% 28%, rgba(174,237,224,.32) 55%, transparent 100%), radial-gradient(1px 1px at 50% 96%, rgba(198,216,255,.34) 55%, transparent 100%), radial-gradient(.9px .9px at 55% 57%, rgba(255,213,167,.3) 55%, transparent 100%), radial-gradient(1px 1px at 60% 11%, rgba(185,216,255,.34) 55%, transparent 100%), radial-gradient(.8px .8px at 65% 73%, rgba(222,197,255,.32) 55%, transparent 100%), radial-gradient(1px 1px at 68% 33%, rgba(170,237,226,.32) 55%, transparent 100%), radial-gradient(.9px .9px at 72% 88%, rgba(255,199,220,.32) 55%, transparent 100%), radial-gradient(1px 1px at 76% 52%, rgba(197,216,255,.36) 55%, transparent 100%), radial-gradient(.8px .8px at 83% 7%, rgba(255,219,173,.3) 55%, transparent 100%), radial-gradient(1px 1px at 88% 72%, rgba(177,233,225,.32) 55%, transparent 100%), radial-gradient(.9px .9px at 92% 32%, rgba(218,198,255,.34) 55%, transparent 100%), radial-gradient(1px 1px at 96% 97%, rgba(255,202,222,.3) 55%, transparent 100%), radial-gradient(.8px .8px at 99% 44%, rgba(187,217,255,.32) 55%, transparent 100%), radial-gradient(2.8px 2.8px at 2% 18%, rgba(169,220,255,.62) 55%, transparent 100%), radial-gradient(1.8px 1.8px at 7% 48%, rgba(225,198,255,.56) 55%, transparent 100%), radial-gradient(2.2px 2.2px at 12% 83%, rgba(255,214,174,.58) 55%, transparent 100%), radial-gradient(1.7px 1.7px at 19% 25%, rgba(175,235,226,.54) 55%, transparent 100%), radial-gradient(2px 2px at 25% 96%, rgba(205,216,255,.56) 55%, transparent 100%), radial-gradient(3px 3px at 30% 13%, rgba(255,201,222,.6) 55%, transparent 100%), radial-gradient(1.8px 1.8px at 34% 73%, rgba(174,224,255,.56) 55%, transparent 100%), radial-gradient(2.4px 2.4px at 41% 47%, rgba(255,220,171,.62) 55%, transparent 100%), radial-gradient(1.7px 1.7px at 46% 88%, rgba(206,190,255,.56) 55%, transparent 100%), radial-gradient(2.5px 2.5px at 51% 23%, rgba(165,232,224,.58) 55%, transparent 100%), radial-gradient(1.8px 1.8px at 57% 62%, rgba(255,205,222,.54) 55%, transparent 100%), radial-gradient(2.8px 2.8px at 63% 4%, rgba(197,215,255,.6) 55%, transparent 100%), radial-gradient(2px 2px at 69% 80%, rgba(255,219,177,.56) 55%, transparent 100%), radial-gradient(2.2px 2.2px at 75% 34%, rgba(185,231,255,.58) 55%, transparent 100%), radial-gradient(1.8px 1.8px at 81% 91%, rgba(222,194,255,.56) 55%, transparent 100%), radial-gradient(2.6px 2.6px at 87% 14%, rgba(255,199,218,.6) 55%, transparent 100%), radial-gradient(2px 2px at 92% 57%, rgba(173,232,223,.58) 55%, transparent 100%), radial-gradient(2.7px 2.7px at 98% 39%, rgba(255,222,171,.58) 55%, transparent 100%), radial-gradient(ellipse at 15% 18%, rgba(37,52,101,.2), transparent 42%), radial-gradient(ellipse at 72% 28%, rgba(74,96,158,.12), transparent 39%), radial-gradient(ellipse at 88% 72%, rgba(52,43,94,.16), transparent 39%); background-attachment: scroll; background-position: center top; background-repeat: no-repeat; background-size: 100vw 100%; transition: background-color 700ms ease; }
+:root[data-theme='light'] body { background-image: radial-gradient(ellipse at 8% 10%, rgba(255,198,132,.42), transparent 34%), radial-gradient(ellipse at 92% 22%, rgba(144,203,244,.4), transparent 38%), radial-gradient(ellipse at 48% 95%, rgba(255,225,184,.38), transparent 43%), linear-gradient(130deg, rgba(255,255,255,.34), transparent 45%); }
+#root { position: relative; z-index: 1; min-height: 100vh; }
 body, button, a { font-family: var(--font-body); }
 button, a { color: inherit; }
 a { text-decoration: none; }
@@ -92,7 +96,24 @@ img { max-width: 100%; }
 .theme-toggle:hover, .menu-toggle:hover { background: var(--surface-raised); color: var(--text-primary); }
 .menu-toggle { display: none; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); min-height: 570px; align-items: center; gap: clamp(40px, 8vw, 100px); padding-block: 66px 76px; }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); min-height: 570px; align-items: center; gap: clamp(40px, 8vw, 100px); padding-block: 66px 76px; }
+.hero::before, .hero::after { position: absolute; z-index: 0; top: -118px; bottom: 0; left: 50%; width: 100vw; content: ''; pointer-events: none; transform: translateX(-50%); transition: opacity 760ms cubic-bezier(.2,.7,.2,1); }
+.hero::before { background: radial-gradient(1px 1px at 11% 18%, rgba(255,255,255,.7) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 25% 31%, rgba(220,229,255,.55) 50%, transparent 100%), radial-gradient(1px 1px at 38% 12%, rgba(255,255,255,.58) 50%, transparent 100%), radial-gradient(1.5px 1.5px at 53% 28%, rgba(220,229,255,.5) 50%, transparent 100%), radial-gradient(1px 1px at 68% 11%, rgba(255,255,255,.56) 50%, transparent 100%), radial-gradient(1px 1px at 91% 36%, rgba(255,255,255,.48) 50%, transparent 100%), radial-gradient(ellipse at 72% 20%, rgba(50,69,126,.24), transparent 39%), linear-gradient(180deg, #080c19 0%, #11182b 45%, color-mix(in srgb, var(--background) 72%, transparent) 68%, transparent 100%); opacity: 1; }
+.hero::after { background: radial-gradient(ellipse at 79% 22%, rgba(255,197,126,.38), transparent 26%), radial-gradient(ellipse at 77% 15%, rgba(255,255,255,.66), transparent 35%), linear-gradient(180deg, #d9edff 0%, #f3e1cb 45%, color-mix(in srgb, var(--background) 72%, transparent) 68%, transparent 100%); opacity: 0; }
+:root[data-theme='light'] .hero::before { opacity: 0; }
+:root[data-theme='light'] .hero::after { opacity: 1; }
+.profile-orbit-system { position: absolute; z-index: 0; inset: -18%; border-radius: 50%; transform: rotate(0deg); transform-origin: center; transition: transform 1180ms cubic-bezier(.24,.72,.2,1); pointer-events: none; }
+.profile-orbit-path { position: absolute; inset: 3%; border: 1px dashed var(--profile-ring-soft); border-radius: 50%; opacity: .24; }
+.profile-orbit-body { position: absolute; left: 50%; display: block; width: clamp(56px, 6vw, 76px); height: auto; overflow: visible; transform: translateX(-50%); transition: opacity 680ms ease, filter 680ms ease; }
+.orbit-moon { bottom: -1%; opacity: 1; filter: drop-shadow(0 0 17px rgba(205,218,255,.7)); }
+.orbit-sun { top: -1%; opacity: .16; filter: none; }
+.orbit-moon > circle:first-of-type { opacity: .52; transition: opacity 680ms ease; }
+.orbit-sun > circle:first-of-type { opacity: 0; transition: opacity 680ms ease; }
+:root[data-theme='light'] .profile-orbit-system { transform: rotate(180deg); }
+:root[data-theme='light'] .orbit-moon { opacity: .16; filter: none; }
+:root[data-theme='light'] .orbit-moon > circle:first-of-type { opacity: 0; }
+:root[data-theme='light'] .orbit-sun { opacity: 1; filter: drop-shadow(0 0 20px rgba(255,205,126,.76)); }
+:root[data-theme='light'] .orbit-sun > circle:first-of-type { opacity: .5; }
 .hero-copy { position: relative; z-index: 2; max-width: 560px; }
 .hero-greeting, .section-label { color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .section-label { display: flex; gap: 8px; }
@@ -115,7 +136,7 @@ img { max-width: 100%; }
 .hero-social { display: flex; align-items: center; gap: 9px; margin-top: 24px; padding-top: 14px; color: var(--text-muted); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .hero-social a { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--border); border-radius: 9px; color: var(--text-secondary); transition: color 160ms ease, border-color 160ms ease, background 160ms ease; }
 .hero-social a:hover { border-color: var(--border-strong); background: var(--surface-raised); color: var(--text-primary); }
-.profile-panel { position: relative; display: grid; width: min(100%, 390px); aspect-ratio: 1; place-items: center; justify-self: center; margin: 0; animation: profile-float 4.2s ease-in-out infinite; }
+.profile-panel { position: relative; z-index: 2; display: grid; width: min(100%, 390px); aspect-ratio: 1; place-items: center; justify-self: center; margin: 0; animation: profile-float 4.2s ease-in-out infinite; }
 .profile-panel::before, .profile-panel::after { position: absolute; inset: 2%; border: 1px solid var(--profile-ring); border-radius: 50%; content: ''; }
 .profile-panel::after { inset: 8%; border-color: var(--profile-ring-soft); }
 .profile-image { --photo-rotate-x: 0deg; --photo-rotate-y: 0deg; position: relative; display: block; width: 76%; aspect-ratio: 1; border: 1px solid var(--profile-ring); border-radius: 50%; background: var(--surface-raised); object-fit: cover; filter: grayscale(1); transform: perspective(700px) rotateX(var(--photo-rotate-x)) rotateY(var(--photo-rotate-y)); transition: filter 360ms ease, transform 240ms ease, box-shadow 240ms ease; will-change: transform; }
@@ -170,13 +191,28 @@ img { max-width: 100%; }
 .personal-detail:nth-child(4) dd { text-decoration: underline; text-underline-offset: 3px; }
 .about-cv { margin-top: 16px; }
 
-.journey-section { background: var(--background); }
+.journey-section { background: transparent; }
 .timeline-entry { position: relative; display: grid; grid-template-columns: minmax(100px, 22%) 1fr; gap: 35px; padding: 28px 0; }
 .timeline-period { color: var(--text-muted); font-size: 9px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
 .timeline-marker { display: none; }
 .timeline-content { max-width: 720px; }
 .timeline-content h3 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -.025em; }
 .timeline-content > p { margin: 7px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+.education-entry .timeline-content { max-width: 760px; }
+.education-card { display: grid; width: 100%; grid-template-columns: 58px minmax(0, 1fr) 22px; align-items: center; gap: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-glass); color: var(--text-primary); text-align: left; cursor: pointer; transition: border-color 220ms ease, background 220ms ease, transform 260ms cubic-bezier(.2,.7,.2,1), box-shadow 260ms ease; }
+.education-card:hover, .education-card[aria-pressed="true"] { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 48%, var(--border)); background: var(--surface-raised); box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 10%, transparent); }
+.education-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.education-logo { display: grid; width: 58px; height: 58px; place-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-raised); transition: transform 300ms cubic-bezier(.2,.7,.2,1), border-radius 300ms ease; }
+.education-card:hover .education-logo, .education-card[aria-pressed="true"] .education-logo { transform: rotate(-4deg) scale(1.06); border-radius: 16px; }
+.education-logo img { display: block; width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+.education-logo-fallback { display: grid; width: 100%; height: 100%; align-content: center; justify-items: center; background: #68bde9; color: #21194f; font-size: 8px; font-weight: 800; line-height: 1; clip-path: polygon(50% 0, 100% 27%, 88% 84%, 50% 100%, 12% 84%, 0 27%); }
+.education-logo-fallback b { font-size: 25px; }
+.education-card-copy { display: grid; gap: 0; min-width: 0; }
+.education-card-title { font-size: 15px; font-weight: 700; }
+.education-card-description { max-height: 0; overflow: hidden; opacity: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.65; transition: max-height 300ms ease, opacity 220ms ease, margin-top 220ms ease; }
+.education-card[aria-pressed="true"] .education-card-description { max-height: 90px; margin-top: 6px; opacity: 1; }
+.education-card-indicator { display: grid; width: 22px; height: 22px; place-items: center; border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); font-size: 16px; transition: color 180ms ease, background 180ms ease, transform 220ms ease; }
+.education-card[aria-pressed="true"] .education-card-indicator { transform: rotate(180deg); border-color: var(--accent); background: var(--accent); color: var(--background); }
 .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
 .timeline-tags li, .project-tags span { padding: 4px 8px; border: 1px solid var(--border); border-radius: 5px; color: var(--text-secondary); font-size: 9px; }
 
@@ -185,7 +221,7 @@ img { max-width: 100%; }
 .skill-group h3 { grid-column: 1; margin: 2px 0 0; color: var(--text-primary); font-size: 14px; font-weight: 650; letter-spacing: -.02em; }
 .skill-group > p { grid-column: 1; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.55; }
 .skill-grid { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(4, minmax(80px, 1fr)); gap: 9px; }
-.skill-item { position: relative; display: flex; min-height: 88px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text-secondary); transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease; }
+.skill-item { position: relative; display: flex; min-height: 88px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-glass); color: var(--text-secondary); transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 220ms cubic-bezier(.2,.7,.2,1), box-shadow 220ms ease; }
 .skill-item:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--skill-brand, var(--border-strong)) 55%, var(--border)); background: var(--surface-raised); color: var(--text-primary); }
 .skill-item-branded:hover { box-shadow: 0 9px 24px color-mix(in srgb, var(--skill-brand) 18%, transparent); }
 .skill-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: var(--surface-raised); transition: transform 220ms cubic-bezier(.2,.7,.2,1), filter 220ms ease, background 180ms ease; }
@@ -198,7 +234,7 @@ img { max-width: 100%; }
 
 .fun-facts-section { border: 0; }
 .fun-facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.fun-fact-card { min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.fun-fact-card { min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-glass); transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
 .fun-fact-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 12px 28px rgba(0,0,0,.12); }
 .fun-fact-career { grid-column: span 2; }
 .fun-fact-index { color: var(--text-muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
@@ -271,12 +307,12 @@ img { max-width: 100%; }
 :root[data-theme='light'] .music-track-selected { border-color: rgba(20,20,20,.48); }
 :root[data-theme='light'] .music-track-button[aria-current='true'] .music-track-copy strong { color: color-mix(in srgb, var(--album-color) 70%, #111); }
 
-.projects-section { background: var(--background); }
+.projects-section { background: transparent; }
 .project-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: -8px 0 23px; }
 .project-filters button { min-height: 30px; padding: 4px 11px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text-secondary); font-size: 10px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease, background 150ms ease; }
 .project-filters button:hover, .project-filters button[aria-pressed='true'] { border-color: var(--border-strong); background: var(--surface-raised); color: var(--text-primary); }
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
-.project-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); transition: border-color 180ms ease, transform 180ms ease; isolation: isolate; }
+.project-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 11px; background: var(--surface-glass); transition: border-color 180ms ease, transform 180ms ease; isolation: isolate; }
 .project-card::after { position: absolute; z-index: 2; inset: -70% -90%; background: linear-gradient(135deg, transparent 38%, rgba(255,255,255,.04) 43%, rgba(255,255,255,.2) 47%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.22) 52%, rgba(214,255,0,.1) 54%, transparent 60%); content: ''; opacity: 0; mix-blend-mode: screen; pointer-events: none; transform: translate(38%, 38%); transition: transform 820ms cubic-bezier(.2,.65,.25,1), opacity 220ms ease; }
 .project-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 12px 32px rgba(0,0,0,.24), 0 0 18px rgba(255,255,255,.06); }
 .project-card:hover::after, .project-card:focus-within::after { opacity: 1; transform: translate(-38%, -38%); }
@@ -319,7 +355,7 @@ img { max-width: 100%; }
 .contact-section { border: 0; }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 720px); justify-content: center; gap: 22px; }
 .contact-links { display: grid; align-content: start; gap: 8px; }
-.contact-links a { display: grid; grid-template-columns: 23px minmax(0, 1fr) 16px; min-width: 0; min-height: 49px; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
+.contact-links a { display: grid; grid-template-columns: 23px minmax(0, 1fr) 16px; min-width: 0; min-height: 49px; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-glass); transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
 .contact-links a:hover { transform: translateX(2px); border-color: var(--border-strong); background: var(--surface-raised); }
 .contact-links a > svg:first-child { color: var(--text-secondary); }
 .contact-brand-icon { display: grid; width: 23px; height: 23px; place-items: center; transition: transform 180ms ease, filter 180ms ease; }
@@ -423,7 +459,9 @@ img { max-width: 100%; }
   .hero-copy { order: 1; }
   .hero-copy h1 { font-size: clamp(55px, 15vw, 75px); }
   .hero-intro { font-size: 13px; }
-  .profile-panel { order: 0; width: min(72vw, 310px); margin-bottom: 4px; }
+  .profile-panel { order: 0; width: min(72vw, 310px); margin-bottom: 28px; }
+  .profile-orbit-system { inset: -18%; }
+  .profile-orbit-body { width: 54px; }
   .hero-social { margin-top: 20px; }
   .section-space { padding-block: 62px; }
   .section-heading { margin-bottom: 26px; }
@@ -440,6 +478,10 @@ img { max-width: 100%; }
   .personal-detail dd { font-size: 11px; }
   .timeline-entry { grid-template-columns: 1fr; gap: 10px; padding: 20px 0; }
   .timeline-content h3 { font-size: 15px; }
+  .education-card { grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 12px; padding: 12px; }
+  .education-logo { width: 48px; height: 48px; border-radius: 10px; }
+  .education-card-title { font-size: 13px; }
+  .education-card-description { font-size: 11px; }
   .skills-layout { width: 100%; min-width: 0; margin-inline: auto; gap: 20px; }
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 17px; }
   .skill-group h3, .skill-group > p, .skill-grid { grid-column: 1; grid-row: auto; }
@@ -459,6 +501,11 @@ img { max-width: 100%; }
   .music-player-controls .music-player-toggle { width: 40px; height: 40px; }
   .music-controls-track { font-size: 8px; }
   .music-progress-row { gap: 6px; font-size: 8px; }
+  .music-playlist { gap: 6px; }
+  .music-track-button { min-height: 70px; grid-template-columns: 48px minmax(0, 1fr) 18px; gap: 10px; padding: 9px 11px; border: 1px solid color-mix(in srgb, var(--album-color) 22%, var(--border)); border-radius: 10px; }
+  .music-track-cover { width: 48px; height: 48px; border-radius: 8px; }
+  .music-track-copy strong { font-size: 12px; }
+  .music-track-copy small { font-size: 10px; }
   .fun-fact-card { padding: 17px; }
   .project-image-preview { aspect-ratio: 1.65 / 1; }
   .project-description { min-height: 185px; }
@@ -475,6 +522,8 @@ img { max-width: 100%; }
 @media (max-width: 390px) {
   .page-width { width: calc(100% - 40px); }
   .profile-panel { width: min(68vw, 260px); }
+  .profile-orbit-system { inset: -18%; }
+  .profile-orbit-body { width: 48px; }
   .about-block + .about-block { padding-top: 17px; }
   .about-image-frame { width: min(100%, 330px); height: min(112vw, 390px); min-height: 290px; }
   .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -334,9 +334,7 @@ function Hero() {
   const resetPhoto = () => setPhotoTilt({ x: 0, y: 0 })
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     if (!deletingHeadline && typedHeadline === headline) {
       const pause = window.setTimeout(() => setDeletingHeadline(true), 1400)
@@ -383,6 +381,52 @@ function Hero() {
       </div>
 
       <figure className="profile-panel" onPointerMove={movePhoto} onPointerLeave={resetPhoto}>
+        <div className="profile-orbit-system" aria-hidden="true">
+          <span className="profile-orbit-path" />
+          <svg className="profile-orbit-body orbit-moon" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="orbit-moon-surface" cx="34%" cy="27%" r="72%">
+                <stop offset="0" stopColor="#fffdf4" />
+                <stop offset=".55" stopColor="#d5d9e4" />
+                <stop offset="1" stopColor="#737b90" />
+              </radialGradient>
+              <filter id="orbit-moon-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="7" />
+              </filter>
+              <clipPath id="orbit-moon-clip"><circle cx="50" cy="50" r="33" /></clipPath>
+            </defs>
+            <circle cx="50" cy="50" r="38" fill="#d7deff" opacity=".52" filter="url(#orbit-moon-glow)" />
+            <circle cx="50" cy="50" r="33" fill="url(#orbit-moon-surface)" />
+            <g clipPath="url(#orbit-moon-clip)" fill="none" stroke="#555e73" strokeOpacity=".32">
+              <circle cx="38" cy="36" r="5" strokeWidth="2" />
+              <circle cx="61" cy="42" r="7" strokeWidth="2.5" />
+              <circle cx="43" cy="59" r="9" strokeWidth="2.5" />
+              <circle cx="65" cy="65" r="4" strokeWidth="2" />
+              <path d="M28 49q8-8 17 0M51 28q7-5 12-1M52 75q8-5 15 1" strokeWidth="3" />
+            </g>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#f7f5ea" strokeOpacity=".68" />
+          </svg>
+          <svg className="profile-orbit-body orbit-sun" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="orbit-sun-surface" cx="34%" cy="28%" r="75%">
+                <stop offset="0" stopColor="#fffbea" />
+                <stop offset=".52" stopColor="#ffe4a0" />
+                <stop offset="1" stopColor="#d9913f" />
+              </radialGradient>
+              <filter id="orbit-sun-glow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+            </defs>
+            <circle cx="50" cy="50" r="39" fill="#f4bc67" opacity=".5" filter="url(#orbit-sun-glow)" />
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#f4c77d" strokeOpacity=".75" strokeWidth="1.5" />
+            <g stroke="#f5cb84" strokeOpacity=".82" strokeWidth="2" strokeLinecap="round">
+              <path d="M50 7v8M50 85v8M7 50h8M85 50h8M20 20l6 6M74 74l6 6M80 20l-6 6M26 74l-6 6" />
+            </g>
+            <circle cx="50" cy="50" r="27" fill="url(#orbit-sun-surface)" />
+            <path d="M31 40q17-19 36-5M30 52q11-9 23-7" fill="none" stroke="#fff9e7" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="50" cy="50" r="27" fill="none" stroke="#fff1cc" strokeOpacity=".85" />
+          </svg>
+        </div>
         <img
           className="profile-image"
           src={portfolio.profile.image}
@@ -458,24 +502,37 @@ function Experience() {
 }
 
 function Journey() {
+  const [selectedEntry, setSelectedEntry] = useState<number | null>(0)
+
   return (
     <section className="journey-section section-space" id="journey">
       <div className="page-width">
         <Reveal>
           <SectionHeading {...portfolio.journey.section} />
           <div className="timeline">
-            {portfolio.journey.entries.map((item) => (
-              <article className="timeline-entry" key={item.title}>
+            {portfolio.journey.entries.map((item, index) => (
+              <article className={`timeline-entry education-entry ${selectedEntry === index ? 'is-selected' : ''}`} key={item.title}>
                 <span className="timeline-period">{item.period}</span>
                 <div className="timeline-marker" aria-hidden="true" />
                 <div className="timeline-content">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  {item.technologies.length > 0 && (
+                  <button
+                    type="button"
+                    className="education-card"
+                    aria-pressed={selectedEntry === index}
+                    onClick={() => setSelectedEntry(selectedEntry === index ? null : index)}
+                  >
+                    <span className="education-logo" aria-hidden="true">
+                      {item.logo ? <img src={item.logo} alt="" loading="lazy" /> : <span className="education-logo-fallback">SMP<br /><b>2</b></span>}
+                    </span>
+                    <span className="education-card-copy">
+                      <span className="education-card-title">{item.title}</span>
+                      <span className="education-card-description">{item.description}</span>
+                    </span>
+                    <span className="education-card-indicator" aria-hidden="true">{selectedEntry === index ? '−' : '+'}</span>
+                  </button>
+                  {selectedEntry === index && item.technologies.length > 0 && (
                     <ul className="timeline-tags" aria-label={portfolio.ui.technologiesLabel}>
-                      {item.technologies.map((technology) => (
-                        <li key={technology}>{technology}</li>
-                      ))}
+                      {item.technologies.map((technology) => <li key={technology}>{technology}</li>)}
                     </ul>
                   )}
                 </div>
@@ -589,6 +646,13 @@ function FunFacts() {
   useEffect(() => {
     const element = spotifyEmbedRef.current
     if (!element) return
+    const embedContainer = element.parentElement
+
+    const allowFullSpotifyPlayback = () => {
+      const iframe = embedContainer?.querySelector<HTMLIFrameElement>('iframe')
+      if (!iframe) return
+      iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture')
+    }
 
     let cancelled = false
     const createSpotifyController = (api: SpotifyIframeApi) => {
@@ -607,8 +671,13 @@ function FunFacts() {
           }
 
           spotifyControllerRef.current = controller
-          controller.addListener('ready', () => setIsSpotifyReady(true))
-          controller.loadUri(`spotify:track:${musicTracks[activeTrackIndexRef.current].spotifyId}`)
+          allowFullSpotifyPlayback()
+          controller.addListener('ready', () => {
+            allowFullSpotifyPlayback()
+            setIsSpotifyReady(true)
+          })
+          const initialTrack = musicTracks[activeTrackIndexRef.current]
+          controller.loadUri(`spotify:track:${initialTrack.spotifyId}`, false, initialTrack.previewStart)
           controller.addListener('playback_started', () => setIsPlaying(true))
           const advanceTrack = (finishedId: string) => {
             if (lastAutoAdvancedTrackRef.current === finishedId) return
@@ -624,7 +693,8 @@ function FunFacts() {
             setPlaybackPosition(0)
             setPlaybackDuration(musicTracks[nextIndex].duration)
             setIsPlaying(true)
-            controller.loadUri(`spotify:track:${musicTracks[nextIndex].spotifyId}`)
+            const nextTrack = musicTracks[nextIndex]
+            controller.loadUri(`spotify:track:${nextTrack.spotifyId}`, false, nextTrack.previewStart)
             controller.play()
           }
 
@@ -713,7 +783,7 @@ function FunFacts() {
     setPlaybackPosition(0)
     setPlaybackDuration(track.duration)
     if (spotifyControllerRef.current) {
-      spotifyControllerRef.current.loadUri(`spotify:track:${track.spotifyId}`)
+      spotifyControllerRef.current.loadUri(`spotify:track:${track.spotifyId}`, false, track.previewStart)
       spotifyControllerRef.current.play()
       setIsPlaying(true)
     } else {
