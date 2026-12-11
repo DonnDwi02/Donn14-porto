@@ -16,6 +16,12 @@ import {
   Wind,
   Zap,
 } from 'lucide-react'
+import smkLogo from './assets/portfolio/smk-logo.webp'
+import musicMagnolia from './assets/portfolio/music-magnolia.webp'
+import musicMulto from './assets/portfolio/music-multo.webp'
+import musicHer from './assets/portfolio/music-her.webp'
+import musicGoodLife from './assets/portfolio/music-good-life.webp'
+import musicClarity from './assets/portfolio/music-clarity.webp'
 
 export const portfolio = {
   name: 'Donn14',
@@ -73,7 +79,7 @@ export const portfolio = {
     bio: 'Saya pelajar Rekayasa Perangkat Lunak yang berfokus mengembangkan diri di bidang Business Analysis. Ketertarikan pada teknologi dan web development menjadi bekal untuk memahami bagaimana solusi digital dapat membantu kebutuhan bisnis. Saya senang mempelajari hal baru, mengembangkan kemampuan, dan mencari pengalaman yang relevan.',
     cv: '/cv-dony-dwi-ristanto.pdf',
     downloadCv: 'Unduh CV',
-    image: '/donn14-profile.webp',
+    image: '/donn14-profile-v1.webp',
     imageAlt: 'Siluet foto profil Donn14',
     socialLinks: [
       { label: 'GitHub', href: 'https://github.com/DonnDwi02', icon: Github },
@@ -126,7 +132,7 @@ export const portfolio = {
       {
         period: '2025 — sekarang',
         title: 'SMKS PGRI WLINGI',
-        logo: 'https://www.smkpgriwlingi.sch.id/gambar/dropzone/logosmk-CifpkEgh_1760931916.png',
+        logo: smkLogo,
         logoAlt: 'Logo SMKS PGRI Wlingi',
         description:
           'Kelas XI, menempuh pendidikan SMK jurusan Rekayasa Perangkat Lunak (RPL). Belum ada pengalaman kerja penuh waktu; fokus saat ini belajar dan menjalani PKL.',
@@ -173,7 +179,7 @@ export const portfolio = {
           artist: 'Magnolia Celebration',
           spotifyId: '3JkDuxcnIzBUngCk6peKZi',
           previewStart: 0,
-          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a1747c65e8a8dffde09ab201',
+          cover: musicMagnolia,
           color: '#d6a34a',
           duration: 256,
         },
@@ -181,8 +187,8 @@ export const portfolio = {
           title: 'Multo',
           artist: 'Cup of Joe',
           spotifyId: '5tlb0AxuzsMWL2GtEppXGX',
-          previewStart: 75,
-          cover: 'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0285a7fd707d00e5d255807add',
+          previewStart: 0,
+          cover: musicMulto,
           color: '#b85268',
           duration: 237,
         },
@@ -190,8 +196,8 @@ export const portfolio = {
           title: 'Her',
           artist: 'JVKE',
           spotifyId: '5zkZ5yLqD5TLXQfl29d8iT',
-          previewStart: 30,
-          cover: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0a/02/7f/0a027f39-2abe-432a-e5d6-bfe6635ba254/5056167171577_1.jpg/1000x1000bb.jpg',
+          previewStart: 0,
+          cover: musicHer,
           color: '#828dbb',
           duration: 171,
         },
@@ -199,8 +205,8 @@ export const portfolio = {
           title: 'Good Life',
           artist: 'G-Eazy, Kehlani',
           spotifyId: '0Oa9mHOnH14GZ4toWwkf4c',
-          previewStart: 42,
-          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02857ce1238c0bf9cbca89bf55',
+          previewStart: 0,
+          cover: musicGoodLife,
           color: '#d28b42',
           duration: 225,
         },
@@ -208,8 +214,8 @@ export const portfolio = {
           title: 'Clarity',
           artist: 'Zedd, Foxes',
           spotifyId: '60wwxj6Dd9NJlirf84wr2c',
-          previewStart: 52,
-          cover: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02941dd3b3343d9cb9329d37bf',
+          previewStart: 0,
+          cover: musicClarity,
           color: '#5a9ec3',
           duration: 271,
         },
