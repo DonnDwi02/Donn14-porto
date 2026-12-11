@@ -44,6 +44,7 @@ type SpotifyEmbedController = {
   loadUri: (uri: string, preferVideo?: boolean, startAt?: number, theme?: string) => void
   pause: () => void
   play: () => void
+  resume?: () => void
   restart: () => void
   seek: (seconds: number) => void
 }
@@ -518,6 +519,7 @@ function Experience() {
 
 function Journey() {
   const [selectedEntry, setSelectedEntry] = useState<number | null>(null)
+  const [failedLogos, setFailedLogos] = useState<Set<string>>(() => new Set())
 
   return (
     <section className="journey-section section-space" id="journey">
@@ -537,7 +539,9 @@ function Journey() {
                     onClick={() => setSelectedEntry(selectedEntry === index ? null : index)}
                   >
                     <span className="education-logo" aria-hidden="true">
-                      {item.logo ? <img src={item.logo} alt="" loading="lazy" /> : <span className="education-logo-fallback">SMP<br /><b>2</b></span>}
+                      {item.logo && !failedLogos.has(item.title)
+                        ? <img src={item.logo} alt="" loading="lazy" onError={() => setFailedLogos((current) => new Set(current).add(item.title))} />
+                        : <span className="education-logo-fallback">{index === 1 ? <>SMP<br /><b>2</b></> : index === 2 ? <>TUT<br /><b>W</b></> : <>SMK<br /><b>P</b></>}</span>}
                     </span>
                     <span className="education-card-copy">
                       <span className="education-card-title">{item.title}</span>
@@ -633,11 +637,66 @@ function FunFacts() {
   const lastAutoAdvancedTrackRef = useRef<string | null>(null)
   const autoAdvanceTimerRef = useRef<number | null>(null)
   const playbackStateRef = useRef<SpotifyPlaybackState | null>(null)
+  const trackEndAtRef = useRef(0)
+  const trackEndIdRef = useRef<string | null>(null)
+  const pauseRequestedUntilRef = useRef(0)
+  const intentionallyPausedRef = useRef(false)
+  const playRetryTimerRef = useRef<number | null>(null)
+  const playRetryTargetRef = useRef<string | null>(null)
+  const playRetryCountRef = useRef(0)
   const isSeekingRef = useRef(false)
   activeTrackIndexRef.current = activeTrackIndex
   const playbackPositionRef = useRef(playbackPosition)
   playbackPositionRef.current = playbackPosition
   const activeTrack = musicTracks[activeTrackIndex]
+  const resumeSpotify = (controller: SpotifyEmbedController) => {
+    if (controller.resume) controller.resume()
+    else controller.play()
+  }
+  const loadAndPlayTrack = (controller: SpotifyEmbedController, track: (typeof musicTracks)[number]) => {
+    if (playRetryTimerRef.current !== null) window.clearTimeout(playRetryTimerRef.current)
+    playRetryTargetRef.current = track.spotifyId
+    playRetryCountRef.current = 0
+    setIsPlaying(false)
+    controller.loadUri(`spotify:track:${track.spotifyId}`, false, track.previewStart)
+
+    const attemptPlay = () => {
+      if (playRetryTargetRef.current !== track.spotifyId || spotifyControllerRef.current !== controller) return
+      if (intentionallyPausedRef.current) {
+        playRetryTargetRef.current = null
+        playRetryTimerRef.current = null
+        return
+      }
+
+      const playback = playbackStateRef.current
+      if (playback?.playingURI.endsWith(track.spotifyId) && !playback.isPaused) {
+        playRetryTargetRef.current = null
+        playRetryTimerRef.current = null
+        return
+      }
+
+      resumeSpotify(controller)
+      playRetryCountRef.current += 1
+      if (playRetryCountRef.current < 5) {
+        playRetryTimerRef.current = window.setTimeout(attemptPlay, 1_000)
+      } else {
+        playRetryTargetRef.current = null
+        playRetryTimerRef.current = null
+      }
+    }
+
+    playRetryTimerRef.current = window.setTimeout(attemptPlay, 500)
+  }
+
+  const confirmTrackPlayback = (playingURI?: string) => {
+    const uriParts = playingURI?.split(':') ?? []
+    const playingId = uriParts[uriParts.length - 1]
+    if (!playingId || playRetryTargetRef.current !== playingId) return
+    if (playRetryTimerRef.current !== null) window.clearTimeout(playRetryTimerRef.current)
+    playRetryTimerRef.current = null
+    playRetryTargetRef.current = null
+    playRetryCountRef.current = 0
+  }
   const visualItems = {
     [facts.hobbies.title]: [
       { label: facts.hobbies.items[0], image: hobbyGaming, alt: 'Bermain game di depan komputer' },
@@ -674,6 +733,7 @@ function FunFacts() {
 
     let cancelled = false
     let started = false
+    let removeVisibilityListener = () => {}
     const createSpotifyController = (api: SpotifyIframeApi) => {
       spotifyIframeApi = api
       api.createController(
@@ -697,13 +757,16 @@ function FunFacts() {
           })
           const initialTrack = musicTracks[activeTrackIndexRef.current]
           controller.loadUri(`spotify:track:${initialTrack.spotifyId}`, false, initialTrack.previewStart)
-          controller.addListener('playback_started', () => setIsPlaying(true))
           const advanceTrack = (finishedId: string) => {
             if (lastAutoAdvancedTrackRef.current === finishedId) return
 
             lastAutoAdvancedTrackRef.current = finishedId
             if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
             autoAdvanceTimerRef.current = null
+            trackEndAtRef.current = 0
+            trackEndIdRef.current = null
+            intentionallyPausedRef.current = false
+            pauseRequestedUntilRef.current = 0
             playbackStateRef.current = null
             const finishedIndex = musicTracks.findIndex((track) => track.spotifyId === finishedId)
             const nextIndex = ((finishedIndex >= 0 ? finishedIndex : activeTrackIndexRef.current) + 1) % musicTracks.length
@@ -711,21 +774,49 @@ function FunFacts() {
             setActiveTrackIndex(nextIndex)
             setPlaybackPosition(0)
             setPlaybackDuration(musicTracks[nextIndex].duration)
-            setIsPlaying(true)
+            setIsPlaying(false)
             const nextTrack = musicTracks[nextIndex]
-            controller.loadUri(`spotify:track:${nextTrack.spotifyId}`, false, nextTrack.previewStart)
-            controller.play()
+            loadAndPlayTrack(controller, nextTrack)
           }
 
           const scheduleTrackEnd = (trackId: string, remainingMs: number) => {
             if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
-            autoAdvanceTimerRef.current = window.setTimeout(() => advanceTrack(trackId), Math.max(250, remainingMs + 500))
+            const remaining = Math.max(0, remainingMs)
+            trackEndAtRef.current = Date.now() + remaining
+            trackEndIdRef.current = trackId
+            autoAdvanceTimerRef.current = window.setTimeout(() => {
+              if (!intentionallyPausedRef.current) advanceTrack(trackId)
+            }, Math.max(250, remaining + 500))
           }
 
+          const recoverTrackEndAfterTabSwitch = () => {
+            if (document.visibilityState !== 'visible') return
+            const trackId = trackEndIdRef.current
+            const lastPlayback = playbackStateRef.current
+            const pauseWasRequested = intentionallyPausedRef.current || pauseRequestedUntilRef.current > Date.now()
+            const trackFinished = Boolean(trackId && Date.now() >= trackEndAtRef.current)
+            const previewFinished = Boolean(
+              lastPlayback?.isPaused && !lastPlayback.isBuffering &&
+              lastPlayback.playingURI?.endsWith(musicTracks[activeTrackIndexRef.current].spotifyId) &&
+              lastPlayback.position >= 25_000 && lastPlayback.duration - lastPlayback.position > 15_000,
+            )
+
+            if (!pauseWasRequested && (trackFinished || previewFinished)) {
+              advanceTrack(trackId || musicTracks[activeTrackIndexRef.current].spotifyId)
+            }
+          }
+          document.addEventListener('visibilitychange', recoverTrackEndAfterTabSwitch)
+          removeVisibilityListener = () => document.removeEventListener('visibilitychange', recoverTrackEndAfterTabSwitch)
+
           controller.addListener('playback_started', (event) => {
+            pauseRequestedUntilRef.current = 0
+            intentionallyPausedRef.current = false
             const started = event.data as { playingURI?: string }
             const startedParts = started.playingURI?.split(':') ?? []
             const startedId = startedParts[startedParts.length - 1]
+            if (startedId !== musicTracks[activeTrackIndexRef.current].spotifyId) return
+            confirmTrackPlayback(started.playingURI)
+            setIsPlaying(true)
             const track = musicTracks.find((item) => item.spotifyId === startedId)
             if (!track) return
 
@@ -740,21 +831,34 @@ function FunFacts() {
 
           controller.addListener('playback_update', (event) => {
             const playback = event.data as SpotifyPlaybackState
+            const playingParts = playback.playingURI?.split(':') ?? []
+            const playingId = playingParts[playingParts.length - 1]
+            if (playingId && playingId !== musicTracks[activeTrackIndexRef.current].spotifyId) return
             setIsPlaying(!playback.isPaused)
+            if (!playback.isPaused) confirmTrackPlayback(playback.playingURI)
             if (!isSeekingRef.current) setPlaybackPosition(Math.floor(playback.position / 1000))
             setPlaybackDuration(Math.floor(playback.duration / 1000) || musicTracks[activeTrackIndexRef.current].duration)
-            const playingParts = playback.playingURI?.split(':') ?? []
-            const finishedId = playingParts[playingParts.length - 1] || musicTracks[activeTrackIndexRef.current].spotifyId
+            const finishedId = playingId || musicTracks[activeTrackIndexRef.current].spotifyId
             const previous = playbackStateRef.current
             playbackStateRef.current = playback
 
-            const endedAtTrackEnd = playback.isPaused && playback.duration > 0 && (
+            const stoppedAfterPlaying = playback.isPaused && !playback.isBuffering && previous?.isPaused === false
+            const endedAtTrackEnd = stoppedAfterPlaying && playback.duration > 0 && (
               playback.position >= playback.duration - 1500 ||
-              (previous?.playingURI === playback.playingURI && previous.isPaused === false && previous.position >= previous.duration - 3000)
+              (previous?.playingURI === playback.playingURI && previous.position >= previous.duration - 3000) ||
+              (playback.position >= 25_000 && playback.duration - playback.position > 15_000)
             )
-            if (endedAtTrackEnd) {
+            const pauseWasRequested = intentionallyPausedRef.current || pauseRequestedUntilRef.current > Date.now()
+            if (endedAtTrackEnd && !pauseWasRequested) {
               advanceTrack(finishedId)
               return
+            }
+
+            if (playback.isPaused) {
+              if (pauseWasRequested) intentionallyPausedRef.current = true
+              pauseRequestedUntilRef.current = 0
+            } else {
+              intentionallyPausedRef.current = false
             }
 
             if (!playback.isPaused && !playback.isBuffering && playback.duration > 0) {
@@ -762,6 +866,8 @@ function FunFacts() {
             } else if (autoAdvanceTimerRef.current !== null) {
               window.clearTimeout(autoAdvanceTimerRef.current)
               autoAdvanceTimerRef.current = null
+              trackEndAtRef.current = 0
+              trackEndIdRef.current = null
             }
           })
         },
@@ -804,6 +910,14 @@ function FunFacts() {
       observer?.disconnect()
       if (window.onSpotifyIframeApiReady === createSpotifyController) delete window.onSpotifyIframeApiReady
       if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
+      if (playRetryTimerRef.current !== null) window.clearTimeout(playRetryTimerRef.current)
+      removeVisibilityListener()
+      trackEndAtRef.current = 0
+      trackEndIdRef.current = null
+      pauseRequestedUntilRef.current = 0
+      intentionallyPausedRef.current = false
+      playRetryTargetRef.current = null
+      playRetryCountRef.current = 0
       spotifyControllerRef.current?.destroy()
       spotifyControllerRef.current = null
     }
@@ -815,14 +929,16 @@ function FunFacts() {
     playbackStateRef.current = null
     if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
     autoAdvanceTimerRef.current = null
+    trackEndAtRef.current = 0
+    trackEndIdRef.current = null
+    pauseRequestedUntilRef.current = 0
+    intentionallyPausedRef.current = false
     setActiveTrackIndex(index)
     const track = musicTracks[index]
     setPlaybackPosition(0)
     setPlaybackDuration(track.duration)
     if (spotifyControllerRef.current) {
-      spotifyControllerRef.current.loadUri(`spotify:track:${track.spotifyId}`, false, track.previewStart)
-      spotifyControllerRef.current.play()
-      setIsPlaying(true)
+      loadAndPlayTrack(spotifyControllerRef.current, track)
     } else {
       setIsPlaying(false)
     }
@@ -832,8 +948,15 @@ function FunFacts() {
     const controller = spotifyControllerRef.current
     if (!controller) return
 
-    if (isPlaying) controller.pause()
-    else controller.play()
+    if (isPlaying) {
+      pauseRequestedUntilRef.current = Date.now() + 10_000
+      intentionallyPausedRef.current = true
+      controller.pause()
+    } else {
+      pauseRequestedUntilRef.current = 0
+      intentionallyPausedRef.current = false
+      resumeSpotify(controller)
+    }
   }
 
   const skipPrevious = () => {
@@ -877,8 +1000,15 @@ function FunFacts() {
       setPlaybackPosition(Math.floor(target))
     }
     const handlers: Partial<Record<MediaSessionAction, MediaSessionActionHandler>> = {
-      play: () => spotifyControllerRef.current?.play(),
-      pause: () => spotifyControllerRef.current?.pause(),
+      play: () => {
+        const controller = spotifyControllerRef.current
+        if (controller) resumeSpotify(controller)
+      },
+      pause: () => {
+        pauseRequestedUntilRef.current = Date.now() + 10_000
+        intentionallyPausedRef.current = true
+        spotifyControllerRef.current?.pause()
+      },
       nexttrack: skipNext,
       previoustrack: skipPrevious,
       seekto: (details) => {

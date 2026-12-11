@@ -17,6 +17,8 @@ import {
   Zap,
 } from 'lucide-react'
 import smkLogo from './assets/portfolio/smk-logo.webp'
+import smpLogo from './assets/portfolio/smp-negeri-2-wlingi.webp'
+import tutWuriLogo from './assets/portfolio/tut-wuri-handayani.webp'
 import musicMagnolia from './assets/portfolio/music-magnolia.webp'
 import musicMulto from './assets/portfolio/music-multo.webp'
 import musicHer from './assets/portfolio/music-her.webp'
@@ -141,7 +143,7 @@ export const portfolio = {
       {
         period: '2022 — 2025',
         title: 'SMP NEGERI 2 WLINGI',
-        logo: '/smp-negeri-2-wlingi.svg',
+        logo: smpLogo,
         logoAlt: 'Logo SMP Negeri 2 Wlingi',
         description: 'Melanjutkan pendidikan menengah pertama di SMPN WLINGI 02.',
         technologies: [],
@@ -149,7 +151,7 @@ export const portfolio = {
       {
         period: '2016 — 2022',
         title: 'SDN WLINGI 02',
-        logo: '/tut-wuri-handayani.svg',
+        logo: tutWuriLogo,
         logoAlt: 'Logo Tut Wuri Handayani',
         description: 'Memulai pendidikan dasar di SDN WLINGI 02.',
         technologies: [],
@@ -266,7 +268,8 @@ export const portfolio = {
         items: [
           { name: 'PHP', icon: Code2 },
           { name: 'Express', icon: Server },
-          { name: 'Database', icon: Database },
+          { name: 'MySQL', icon: Database },
+          { name: 'Navicat', icon: HardDrive },
           { name: 'Supabase', icon: HardDrive },
         ],
       },

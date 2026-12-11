@@ -6,6 +6,8 @@ import github from './assets/brand-icons/github.svg'
 import html5 from './assets/brand-icons/html5.svg'
 import instagram from './assets/brand-icons/instagram.svg'
 import javascript from './assets/brand-icons/javascript.svg'
+import mysql from './assets/brand-icons/mysql.svg'
+import navicat from './assets/brand-icons/navicat.svg'
 import php from './assets/brand-icons/php.svg'
 import react from './assets/brand-icons/react.svg'
 import supabase from './assets/brand-icons/supabase.svg'
@@ -28,6 +30,8 @@ export const techBrandIcons: Record<string, { src: string; color: string }> = {
   GitHub: { src: github, color: '#181717' },
   PHP: { src: php, color: '#777bb4' },
   Express: { src: express, color: '#000000' },
+  MySQL: { src: mysql, color: '#00758f' },
+  Navicat: { src: navicat, color: '#13a6a6' },
   Supabase: { src: supabase, color: '#3ecf8e' },
 }
 
