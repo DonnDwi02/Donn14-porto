@@ -238,39 +238,73 @@ export const portfolio = {
       label: 'SKILLS & TOOLS',
       title: 'Tech Stack',
       description:
-        'Teknologi yang saya gunakan untuk membangun antarmuka, sisi server, serta mengelola data pada proyek web.',
+        'Bahasa pemrograman, framework, database, dan tools yang saya gunakan dalam proyek.',
     },
     groups: [
       {
-        title: 'Frontend',
+        title: 'Frontend Development',
         description: 'Teknologi untuk membangun antarmuka web.',
         items: [
           { name: 'HTML', icon: CodeXml },
           { name: 'CSS', icon: PanelsTopLeft },
-          { name: 'JavaScript', icon: Braces },
-          { name: 'TypeScript', icon: FileCode2 },
+          { name: 'Bootstrap 5', icon: PanelsTopLeft },
           { name: 'React', icon: Code2 },
-          { name: 'Vite', icon: Zap },
           { name: 'Tailwind CSS', icon: Wind },
         ],
       },
       {
-        title: 'Peralatan & Alur Kerja',
-        description: 'Perangkat untuk mengelola kode dan berkolaborasi.',
+        title: 'Backend Development',
+        description: 'Framework dan layanan untuk membangun sisi server.',
         items: [
-          { name: 'Git', icon: GitBranch },
-          { name: 'GitHub', icon: Github },
+          { name: 'Laravel', icon: Code2 },
+          { name: 'Express.js', icon: Server },
+          { name: 'Supabase', icon: HardDrive },
         ],
       },
       {
-        title: 'Backend & Data',
-        description: 'Teknologi untuk logika server dan penyimpanan data.',
+        title: 'Mobile Development',
+        description: 'Teknologi untuk mengembangkan aplikasi mobile.',
         items: [
+          { name: 'Flutter', icon: Code2 },
+        ],
+      },
+      {
+        title: 'Programming Languages',
+        description: 'Bahasa yang digunakan untuk mengembangkan aplikasi.',
+        items: [
+          { name: 'JavaScript', icon: Braces },
+          { name: 'TypeScript', icon: FileCode2 },
           { name: 'PHP', icon: Code2 },
-          { name: 'Express', icon: Server },
+          { name: 'Python', icon: Code2 },
+        ],
+      },
+      {
+        title: 'Database',
+        description: 'Teknologi untuk menyimpan dan mengelola data.',
+        items: [
           { name: 'MySQL', icon: Database },
+        ],
+      },
+      {
+        title: 'Tools & Design',
+        description: 'Aplikasi untuk menulis kode, mengelola database, dan merancang UI.',
+        items: [
+          { name: 'Git', icon: GitBranch },
+          { name: 'GitHub', icon: Github },
+          { name: 'VS Code', icon: Code2 },
           { name: 'Navicat', icon: HardDrive },
-          { name: 'Supabase', icon: HardDrive },
+          { name: 'phpMyAdmin', icon: HardDrive },
+          { name: 'Figma', icon: PanelsTopLeft },
+          { name: 'Canva', icon: PanelsTopLeft },
+        ],
+      },
+      {
+        title: 'Platforms & Deployment',
+        description: 'Platform untuk menjalankan, mengembangkan, dan menerbitkan proyek.',
+        items: [
+          { name: 'Vite', icon: Zap },
+          { name: 'Laragon', icon: Server },
+          { name: 'Vercel', icon: Zap },
         ],
       },
     ],
