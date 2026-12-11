@@ -2,15 +2,23 @@ import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type 
 import {
   ArrowDown,
   ArrowUpRight,
+  Braces,
+  CloudUpload,
+  Clock3,
+  Database,
   Github,
   Menu,
   Moon,
+  PanelsTopLeft,
   Pause,
   Play,
   SkipBack,
   SkipForward,
+  Smartphone,
   Sun,
   X,
+  Server,
+  Wrench,
 } from 'lucide-react'
 import { portfolio } from './data'
 import { ProjectDetail } from './components/ProjectDetail'
@@ -64,6 +72,12 @@ declare global {
 }
 
 let spotifyIframeApi: SpotifyIframeApi | null = null
+const navClockFormatter = new Intl.DateTimeFormat('id-ID', {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+})
 
 function formatPlaybackTime(seconds: number) {
   const minutes = Math.floor(seconds / 60)
@@ -143,7 +157,13 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('donn14-theme') !== 'light')
+  const [now, setNow] = useState(() => new Date())
   const pendingSectionRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     const nextDarkMode = !darkMode
@@ -233,7 +253,12 @@ function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="nav-shell page-width" aria-label={portfolio.ui.navigationLabel}>
+      <div className="nav-row">
+        <time className="nav-clock" dateTime={now.toISOString()} aria-label="Waktu lokal">
+          <Clock3 size={13} aria-hidden="true" />
+          {navClockFormatter.format(now)}
+        </time>
+        <nav className="nav-shell" aria-label={portfolio.ui.navigationLabel}>
         <a
           className="brand"
           href="#home"
@@ -300,7 +325,8 @@ function Navbar() {
             {darkMode ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
           </button>
         </div>
-      </nav>
+        </nav>
+      </div>
     </header>
   )
 }
@@ -457,15 +483,76 @@ function Hero() {
 }
 
 function About() {
+  const [isPhotoColorFull, setIsPhotoColorFull] = useState(false)
+  const photoFrameRef = useRef<HTMLElement | null>(null)
+  const pointerPositionRef = useRef({ x: 0, y: 0 })
+  const pointerFrameRequestRef = useRef<number | null>(null)
+
+  const movePhotoReveal = (event: PointerEvent<HTMLElement>) => {
+    photoFrameRef.current = event.currentTarget
+    pointerPositionRef.current = { x: event.clientX, y: event.clientY }
+    if (pointerFrameRequestRef.current !== null) return
+
+    pointerFrameRequestRef.current = window.requestAnimationFrame(() => {
+      const frame = photoFrameRef.current
+      if (!frame) return
+      const bounds = frame.getBoundingClientRect()
+      frame.style.setProperty('--photo-pointer-x', `${pointerPositionRef.current.x - bounds.left}px`)
+      frame.style.setProperty('--photo-pointer-y', `${pointerPositionRef.current.y - bounds.top}px`)
+      frame.dataset.pointerActive = 'true'
+      pointerFrameRequestRef.current = null
+    })
+  }
+
+  const clearPhotoReveal = () => {
+    if (pointerFrameRequestRef.current !== null) {
+      window.cancelAnimationFrame(pointerFrameRequestRef.current)
+      pointerFrameRequestRef.current = null
+    }
+    if (photoFrameRef.current) delete photoFrameRef.current.dataset.pointerActive
+    photoFrameRef.current = null
+  }
+
+  const togglePhotoColor = (event: MouseEvent<HTMLButtonElement>) => {
+    const frame = event.currentTarget
+    if (pointerFrameRequestRef.current !== null) {
+      window.cancelAnimationFrame(pointerFrameRequestRef.current)
+      pointerFrameRequestRef.current = null
+    }
+    const bounds = frame.getBoundingClientRect()
+    frame.style.setProperty('--photo-pointer-x', `${event.clientX - bounds.left}px`)
+    frame.style.setProperty('--photo-pointer-y', `${event.clientY - bounds.top}px`)
+    delete frame.dataset.pointerActive
+    if (!isPhotoColorFull) {
+      frame.dataset.clickOrigin = 'true'
+      // Commit the zero-radius circle first so the color layer has a clear
+      // starting point for its expansion from the click location.
+      void frame.offsetWidth
+    } else {
+      delete frame.dataset.clickOrigin
+    }
+    setIsPhotoColorFull((active) => !active)
+  }
+
   return (
     <section className="about-section section-space" id="about">
       <div className="page-width">
         <Reveal>
           <SectionHeading {...portfolio.about.section} />
           <div className="about-layout">
-            <figure className="about-image-frame">
+            <button
+              className={`about-image-frame${isPhotoColorFull ? ' is-color-active' : ''}`}
+              type="button"
+              aria-label={isPhotoColorFull ? 'Kembalikan foto ke efek warna mengikuti pointer' : 'Tampilkan warna pada seluruh foto'}
+              aria-pressed={isPhotoColorFull}
+              onClick={togglePhotoColor}
+              onPointerDown={movePhotoReveal}
+              onPointerMove={movePhotoReveal}
+              onPointerLeave={clearPhotoReveal}
+            >
               <img className="about-image" src={portfolio.profile.image} alt={portfolio.profile.imageAlt} width="256" height="256" loading="lazy" />
-            </figure>
+              <img className="about-image-color-reveal" src={portfolio.profile.image} alt="" aria-hidden="true" width="256" height="256" loading="lazy" decoding="async" />
+            </button>
             <div className="about-copy">
               {portfolio.about.items.map((item) => (
                 <article className="about-block" key={item.title}>
@@ -566,6 +653,16 @@ function Journey() {
 
 type SkillItem = (typeof portfolio.skills.groups)[number]['items'][number]
 
+const skillCategoryIcons = {
+  'Frontend Development': PanelsTopLeft,
+  'Backend Development': Server,
+  'Mobile Development': Smartphone,
+  'Programming Languages': Braces,
+  Database,
+  'Tools & Design': Wrench,
+  'Platforms & Deployment': CloudUpload,
+}
+
 function SkillGroup({
   title,
   description,
@@ -575,22 +672,47 @@ function SkillGroup({
   description: string
   items: SkillItem[]
 }) {
+  const CategoryIcon = skillCategoryIcons[title as keyof typeof skillCategoryIcons]
+
   return (
     <article className="skill-group">
-      <h3>{title}</h3>
-      <p>{description}</p>
+      <div className="skill-group-info">
+        <h3><CategoryIcon size={15} strokeWidth={1.8} aria-hidden="true" />{title}</h3>
+        <p>{description}</p>
+      </div>
       <div className="skill-grid">
         {items.map(({ name, icon: Icon }) => {
           const brand = techBrandIcons[name]
           return (
           <div
-            className={`skill-item${brand ? ' skill-item-branded' : ''}${name === 'GitHub' ? ' skill-item-github' : ''}${name === 'Express' ? ' skill-item-express' : ''}`}
+            className={`skill-item${brand ? ` skill-item-branded skill-item-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}` : ''}${name === 'GitHub' ? ' skill-item-github' : ''}${name === 'Express.js' ? ' skill-item-express-js' : ''}`}
             key={name}
             title={name}
             style={brand ? { '--skill-brand': brand.color } as CSSProperties : undefined}
           >
             <span className="skill-icon" aria-hidden="true">
-              {brand ? <img src={brand.src} alt="" /> : <Icon size={20} strokeWidth={1.7} />}
+              {brand ? (
+                <>
+                  <img
+                    src={brand.src}
+                    alt=""
+                    width="25"
+                    height="25"
+                    loading="lazy"
+                    decoding="async"
+                    onError={(event) => {
+                      const image = event.currentTarget
+                      if (brand.fallbackSrc && image.dataset.fallback !== 'true') {
+                        image.dataset.fallback = 'true'
+                        image.src = brand.fallbackSrc
+                        return
+                      }
+                      image.parentElement?.setAttribute('data-logo-failed', 'true')
+                    }}
+                  />
+                  <Icon className="skill-icon-fallback" size={20} strokeWidth={1.7} />
+                </>
+              ) : <Icon size={20} strokeWidth={1.7} />}
             </span>
             <span className="skill-name">{name}</span>
           </div>
@@ -1309,6 +1431,14 @@ function Contact() {
   )
 }
 
+function NightSkyStars() {
+  return (
+    <div className="night-sky-stars" aria-hidden="true">
+      {Array.from({ length: 10 }, (_, index) => <i className="night-sky-star" key={index} />)}
+    </div>
+  )
+}
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -1372,6 +1502,7 @@ export default function App() {
 
   return (
     <>
+      <NightSkyStars />
       <LoadingScreen />
       <a
         className="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-3 focus:text-white"

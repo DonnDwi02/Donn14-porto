@@ -18,7 +18,7 @@ import typescript from './assets/brand-icons/typescript.svg'
 import vite from './assets/brand-icons/vite.svg'
 import whatsapp from './assets/brand-icons/whatsapp.svg'
 
-export const techBrandIcons: Record<string, { src: string; color: string }> = {
+export const techBrandIcons: Record<string, { src: string; color: string; fallbackSrc?: string }> = {
   HTML: { src: html5, color: '#e34f26' },
   CSS: { src: css, color: '#663399' },
   JavaScript: { src: javascript, color: '#f7df1e' },
@@ -26,13 +26,32 @@ export const techBrandIcons: Record<string, { src: string; color: string }> = {
   React: { src: react, color: '#61dafb' },
   Vite: { src: vite, color: '#646cff' },
   'Tailwind CSS': { src: tailwindcss, color: '#06b6d4' },
+  'Bootstrap 5': { src: 'https://cdn.simpleicons.org/bootstrap/7952B3', color: '#7952b3' },
+  Flutter: { src: 'https://cdn.simpleicons.org/flutter/02569B', color: '#02569b' },
   Git: { src: git, color: '#f05032' },
   GitHub: { src: github, color: '#181717' },
+  'VS Code': {
+    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg',
+    fallbackSrc: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg',
+    color: '#007acc',
+  },
   PHP: { src: php, color: '#777bb4' },
+  Python: { src: 'https://cdn.simpleicons.org/python/3776AB', color: '#3776ab' },
   Express: { src: express, color: '#000000' },
+  'Express.js': { src: express, color: '#000000' },
+  Laravel: { src: 'https://cdn.simpleicons.org/laravel/FF2D20', color: '#ff2d20' },
   MySQL: { src: mysql, color: '#00758f' },
   Navicat: { src: navicat, color: '#13a6a6' },
+  phpMyAdmin: { src: 'https://cdn.simpleicons.org/phpmyadmin/6C78AF', color: '#6c78af' },
   Supabase: { src: supabase, color: '#3ecf8e' },
+  Laragon: { src: 'https://cdn.simpleicons.org/laragon/0E83CD', color: '#0e83cd' },
+  Vercel: { src: 'https://cdn.simpleicons.org/vercel/000000', color: '#000000' },
+  Figma: { src: 'https://cdn.simpleicons.org/figma/F24E1E', color: '#f24e1e' },
+  Canva: {
+    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg',
+    fallbackSrc: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/canva/canva-original.svg',
+    color: '#00c4cc',
+  },
 }
 
 export const contactBrandIcons: Record<string, { src: string; slug: string; color: string }> = {
