@@ -17,6 +17,18 @@ import { ProjectDetail } from './components/ProjectDetail'
 import { AboutTicker } from './components/AboutTicker'
 import { LoadingScreen } from './components/LoadingScreen'
 import { contactBrandIcons, techBrandIcons } from './brandIcons'
+import hobbyGaming from './assets/portfolio/hobby-gaming.webp'
+import hobbyMovie from './assets/portfolio/hobby-movie.webp'
+import hobbyBadminton from './assets/portfolio/hobby-badminton.webp'
+import gameMlbb from './assets/portfolio/game-mlbb.webp'
+import gameMagicChess from './assets/portfolio/game-magic-chess.webp'
+import gameSpiderman from './assets/portfolio/game-spiderman.webp'
+import filmBreakingBad from './assets/portfolio/film-breaking-bad.webp'
+import filmBetterCallSaul from './assets/portfolio/film-better-call-saul.webp'
+import filmNowYouSeeMe from './assets/portfolio/film-now-you-see-me.webp'
+import animeAot from './assets/portfolio/anime-aot.webp'
+import animeVinland from './assets/portfolio/anime-vinland.webp'
+import animeBleach from './assets/portfolio/anime-bleach.webp'
 
 type SpotifyPlaybackState = {
   playingURI: string
@@ -433,6 +445,9 @@ function Hero() {
           alt={portfolio.profile.imageAlt}
           width="256"
           height="256"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           style={{ '--photo-rotate-x': `${photoTilt.x}deg`, '--photo-rotate-y': `${photoTilt.y}deg` } as CSSProperties}
         />
       </figure>
@@ -502,7 +517,7 @@ function Experience() {
 }
 
 function Journey() {
-  const [selectedEntry, setSelectedEntry] = useState<number | null>(0)
+  const [selectedEntry, setSelectedEntry] = useState<number | null>(null)
 
   return (
     <section className="journey-section section-space" id="journey">
@@ -618,28 +633,31 @@ function FunFacts() {
   const lastAutoAdvancedTrackRef = useRef<string | null>(null)
   const autoAdvanceTimerRef = useRef<number | null>(null)
   const playbackStateRef = useRef<SpotifyPlaybackState | null>(null)
+  const isSeekingRef = useRef(false)
   activeTrackIndexRef.current = activeTrackIndex
+  const playbackPositionRef = useRef(playbackPosition)
+  playbackPositionRef.current = playbackPosition
   const activeTrack = musicTracks[activeTrackIndex]
   const visualItems = {
     [facts.hobbies.title]: [
-      { label: facts.hobbies.items[0], image: 'https://images.unsplash.com/photo-1661347561879-c9ab77bac89f?auto=format&fit=crop&w=700&q=80', alt: 'Bermain game di depan komputer' },
-      { label: facts.hobbies.items[1], image: 'https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=700&q=80', alt: 'Suasana menonton film di bioskop' },
-      { label: facts.hobbies.items[2], image: 'https://images.unsplash.com/photo-1729166241032-5b339506a0d7?auto=format&fit=crop&w=700&q=80', alt: 'Pemain badminton di lapangan' },
+      { label: facts.hobbies.items[0], image: hobbyGaming, alt: 'Bermain game di depan komputer' },
+      { label: facts.hobbies.items[1], image: hobbyMovie, alt: 'Suasana menonton film di bioskop' },
+      { label: facts.hobbies.items[2], image: hobbyBadminton, alt: 'Pemain badminton di lapangan' },
     ],
     [facts.games.title]: [
-      { label: facts.games.items[0], image: 'https://www.gamecharge.net/images/thumbs/0000306_mobile-legends-bang-bang-indonesia_550.jpeg', alt: 'Logo Mobile Legends: Bang Bang' },
-      { label: facts.games.items[1], image: 'https://cn.moonton.com/upload/image/20250424/74110b8b9d3ae79e1b2e487c92f9b3fd.png', alt: 'Logo Magic Chess: Go Go' },
-      { label: facts.games.items[2], image: 'https://logowik.com/content/uploads/images/marvel-spider-man-miles-morales8114.logowik.com.webp', alt: 'Logo Marvel Spider-Man: Miles Morales' },
+      { label: facts.games.items[0], image: gameMlbb, alt: 'Logo Mobile Legends: Bang Bang' },
+      { label: facts.games.items[1], image: gameMagicChess, alt: 'Logo Magic Chess: Go Go' },
+      { label: facts.games.items[2], image: gameSpiderman, alt: 'Logo Marvel Spider-Man: Miles Morales' },
     ],
     [facts.screen.title]: [
-      { label: facts.screen.items[0], image: 'https://www.film.ru/sites/default/files/movies/posters/1628896-904333.jpg', alt: 'Poster Breaking Bad' },
-      { label: facts.screen.items[1], image: 'https://avatars.mds.yandex.net/get-kinopoisk-image/1777765/64d7b805-50c3-4ebf-942b-a59dd5a1c281/1920x', alt: 'Poster Better Call Saul' },
-      { label: facts.screen.items[2], image: 'https://m.media-amazon.com/images/M/MV5BYzg1ZmRhMzMtODZlOC00NjY0LTk2N2ItYWU3NjkwMzJmYWQzXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg', alt: 'Poster Now You See Me' },
+      { label: facts.screen.items[0], image: filmBreakingBad, alt: 'Poster Breaking Bad' },
+      { label: facts.screen.items[1], image: filmBetterCallSaul, alt: 'Poster Better Call Saul' },
+      { label: facts.screen.items[2], image: filmNowYouSeeMe, alt: 'Poster Now You See Me' },
     ],
     [facts.anime.title]: [
-      { label: facts.anime.items[0], image: 'https://image.tmdb.org/t/p/w500/hBM6T4WT8cbPDYgz9bMFBRQx9AJ.jpg', alt: 'Poster Attack on Titan' },
-      { label: facts.anime.items[1], image: 'https://image.tmdb.org/t/p/w500/8D4VmgK82ZrRXiLBiiakph6H58r.jpg', alt: 'Poster Vinland Saga' },
-      { label: facts.anime.items[2], image: 'https://image.tmdb.org/t/p/w500/9t2bhbDXjM5mjLWaq7sOcGwVOPv.jpg', alt: 'Poster Bleach' },
+      { label: facts.anime.items[0], image: animeAot, alt: 'Poster Attack on Titan' },
+      { label: facts.anime.items[1], image: animeVinland, alt: 'Poster Vinland Saga' },
+      { label: facts.anime.items[2], image: animeBleach, alt: 'Poster Bleach' },
     ],
   }
 
@@ -655,6 +673,7 @@ function FunFacts() {
     }
 
     let cancelled = false
+    let started = false
     const createSpotifyController = (api: SpotifyIframeApi) => {
       spotifyIframeApi = api
       api.createController(
@@ -722,7 +741,7 @@ function FunFacts() {
           controller.addListener('playback_update', (event) => {
             const playback = event.data as SpotifyPlaybackState
             setIsPlaying(!playback.isPaused)
-            setPlaybackPosition(Math.floor(playback.position / 1000))
+            if (!isSeekingRef.current) setPlaybackPosition(Math.floor(playback.position / 1000))
             setPlaybackDuration(Math.floor(playback.duration / 1000) || musicTracks[activeTrackIndexRef.current].duration)
             const playingParts = playback.playingURI?.split(':') ?? []
             const finishedId = playingParts[playingParts.length - 1] || musicTracks[activeTrackIndexRef.current].spotifyId
@@ -749,22 +768,40 @@ function FunFacts() {
       )
     }
 
-    if (spotifyIframeApi) {
-      createSpotifyController(spotifyIframeApi)
-    } else {
-      window.onSpotifyIframeApiReady = createSpotifyController
-      let script = document.querySelector<HTMLScriptElement>('script[data-spotify-iframe-api]')
-      if (!script) {
-        script = document.createElement('script')
-        script.src = 'https://open.spotify.com/embed/iframe-api/v1'
-        script.async = true
-        script.dataset.spotifyIframeApi = 'true'
-        document.body.append(script)
+    const startSpotify = () => {
+      if (started) return
+      started = true
+
+      if (spotifyIframeApi) {
+        createSpotifyController(spotifyIframeApi)
+      } else {
+        window.onSpotifyIframeApiReady = createSpotifyController
+        let script = document.querySelector<HTMLScriptElement>('script[data-spotify-iframe-api]')
+        if (!script) {
+          script = document.createElement('script')
+          script.src = 'https://open.spotify.com/embed/iframe-api/v1'
+          script.async = true
+          script.dataset.spotifyIframeApi = 'true'
+          document.body.append(script)
+        }
       }
     }
 
+    let observer: IntersectionObserver | null = null
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return
+        observer?.disconnect()
+        startSpotify()
+      }, { rootMargin: '500px 0px' })
+    }
+
+    if (observer) observer.observe(element)
+    else startSpotify()
+
     return () => {
       cancelled = true
+      observer?.disconnect()
       if (window.onSpotifyIframeApiReady === createSpotifyController) delete window.onSpotifyIframeApiReady
       if (autoAdvanceTimerRef.current !== null) window.clearTimeout(autoAdvanceTimerRef.current)
       spotifyControllerRef.current?.destroy()
@@ -810,6 +847,84 @@ function FunFacts() {
 
   const skipNext = () => selectTrack((activeTrackIndex + 1) % musicTracks.length)
 
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `${activeTrack.title} — Donn14 SPlaylist`,
+      artist: activeTrack.artist,
+      album: 'Donn14 SPlaylist',
+      artwork: [{ src: activeTrack.cover, sizes: '512x512' }],
+    })
+  }, [activeTrack])
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return
+    navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused'
+  }, [isPlaying])
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return
+
+    const session = navigator.mediaSession
+    const seek = (position: number) => {
+      const track = musicTracks[activeTrackIndexRef.current]
+      const duration = playbackStateRef.current?.duration
+        ? playbackStateRef.current.duration / 1000
+        : track.duration
+      const target = Math.max(0, Math.min(position, duration))
+      spotifyControllerRef.current?.seek(target)
+      setPlaybackPosition(Math.floor(target))
+    }
+    const handlers: Partial<Record<MediaSessionAction, MediaSessionActionHandler>> = {
+      play: () => spotifyControllerRef.current?.play(),
+      pause: () => spotifyControllerRef.current?.pause(),
+      nexttrack: skipNext,
+      previoustrack: skipPrevious,
+      seekto: (details) => {
+        if (details.seekTime !== undefined) seek(details.seekTime)
+      },
+      seekbackward: (details) => seek(playbackPositionRef.current - (details.seekOffset ?? 10)),
+      seekforward: (details) => seek(playbackPositionRef.current + (details.seekOffset ?? 10)),
+    }
+
+    for (const [action, handler] of Object.entries(handlers) as [MediaSessionAction, MediaSessionActionHandler][]) {
+      try {
+        session.setActionHandler(action, handler)
+      } catch {
+        // Some browsers expose Media Session but do not support every action.
+      }
+    }
+
+    return () => {
+      for (const action of Object.keys(handlers) as MediaSessionAction[]) {
+        try {
+          session.setActionHandler(action, null)
+        } catch {
+          // Ignore unsupported actions while cleaning up.
+        }
+      }
+      session.metadata = null
+      session.playbackState = 'none'
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return
+    const duration = playbackDuration || activeTrack.duration
+    if (duration <= 0) return
+
+    try {
+      navigator.mediaSession.setPositionState({
+        duration,
+        playbackRate: 1,
+        position: Math.min(playbackPosition, duration),
+      })
+    } catch {
+      // Position state is optional and may be unavailable in some browsers.
+    }
+  }, [activeTrack.duration, playbackDuration, playbackPosition])
+
   return (
     <section className="fun-facts-section section-space" id="fun-facts">
       <div className="page-width">
@@ -849,7 +964,7 @@ function FunFacts() {
                     </div>
                     {!isSpotifyReady && (
                       <div className="music-player-fallback" style={{ '--album-color': activeTrack.color } as CSSProperties}>
-                        <img src={activeTrack.cover} alt="" />
+                        <img src={activeTrack.cover} alt="" loading="lazy" decoding="async" />
                         <div className="music-player-fallback-copy">
                           <strong>{activeTrack.title}</strong>
                           <span>{activeTrack.artist}</span>
@@ -877,6 +992,25 @@ function FunFacts() {
                         value={Math.min(playbackPosition, playbackDuration || activeTrack.duration)}
                         aria-label="Posisi lagu"
                         disabled={!isSpotifyReady}
+                        onPointerDown={() => { isSeekingRef.current = true }}
+                        onPointerUp={(event) => {
+                          const seconds = Number(event.currentTarget.value)
+                          isSeekingRef.current = false
+                          setPlaybackPosition(seconds)
+                          spotifyControllerRef.current?.seek(seconds)
+                        }}
+                        onPointerCancel={(event) => {
+                          const seconds = Number(event.currentTarget.value)
+                          isSeekingRef.current = false
+                          setPlaybackPosition(seconds)
+                          spotifyControllerRef.current?.seek(seconds)
+                        }}
+                        onKeyUp={(event) => {
+                          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageDown', 'PageUp'].includes(event.key)) return
+                          const seconds = Number(event.currentTarget.value)
+                          setPlaybackPosition(seconds)
+                          spotifyControllerRef.current?.seek(seconds)
+                        }}
                         style={{
                           '--album-color': activeTrack.color,
                           '--progress': `${Math.min(100, (playbackPosition / (playbackDuration || activeTrack.duration)) * 100)}%`,
@@ -884,7 +1018,7 @@ function FunFacts() {
                         onChange={(event) => {
                           const seconds = Number(event.currentTarget.value)
                           setPlaybackPosition(seconds)
-                          spotifyControllerRef.current?.seek(seconds)
+                          if (!isSeekingRef.current) spotifyControllerRef.current?.seek(seconds)
                         }}
                       />
                       <span>{formatPlaybackTime(playbackDuration || activeTrack.duration)}</span>
@@ -902,7 +1036,7 @@ function FunFacts() {
                         aria-pressed={activeTrackIndex === index}
                         onClick={() => selectTrack(index)}
                       >
-                        <img className="music-track-cover" src={track.cover} alt="" />
+                        <img className="music-track-cover" src={track.cover} alt="" loading="lazy" decoding="async" />
                         <span className="music-track-copy"><strong>{track.title}</strong><small>{track.artist}</small></span>
                         <span className="music-track-selected" aria-hidden="true" />
                       </button>
