@@ -14,6 +14,7 @@ import {
   Play,
   SkipBack,
   SkipForward,
+  Sparkles,
   Smartphone,
   Sun,
   X,
@@ -661,6 +662,7 @@ const skillCategoryIcons = {
   Database,
   'Tools & Design': Wrench,
   'Platforms & Deployment': CloudUpload,
+  'AI Tools': Sparkles,
 }
 
 function SkillGroup({

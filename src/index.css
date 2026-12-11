@@ -266,7 +266,8 @@ img { max-width: 100%; }
 .skills-section .skill-item-branded .skill-icon-fallback { display: none; }
 .skills-section .skill-icon[data-logo-failed='true'] .skill-icon-fallback { display: block; }
 .skills-section .skill-item:hover .skill-icon { transform: scale(1.08); }
-.skills-section .skill-item-github .skill-icon, .skills-section .skill-item-express-js .skill-icon, .skills-section .skill-item-vercel .skill-icon { border-radius: 9px; background: #fff; }
+.skills-section .skill-item-github .skill-icon, .skills-section .skill-item-express-js .skill-icon, .skills-section .skill-item-vercel .skill-icon, .skills-section .skill-item-github-copilot .skill-icon { border-radius: 9px; background: #fff; }
+.skills-section .skill-item-chatgpt .skill-icon { border-radius: 9px; background: #fff; }
 .skills-section .skill-item-github .skill-icon img, .skills-section .skill-item-express-js .skill-icon img { width: 23px; height: 23px; }
 .skills-section .skill-name { color: var(--text-primary); font-size: 10px; font-weight: 600; line-height: 1.25; text-align: center; }
 
