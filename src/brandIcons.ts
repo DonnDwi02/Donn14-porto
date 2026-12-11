@@ -8,6 +8,7 @@ import instagram from './assets/brand-icons/instagram.svg'
 import javascript from './assets/brand-icons/javascript.svg'
 import mysql from './assets/brand-icons/mysql.svg'
 import navicat from './assets/brand-icons/navicat.svg'
+import openai from './assets/brand-icons/openai.svg'
 import php from './assets/brand-icons/php.svg'
 import react from './assets/brand-icons/react.svg'
 import supabase from './assets/brand-icons/supabase.svg'
@@ -52,6 +53,10 @@ export const techBrandIcons: Record<string, { src: string; color: string; fallba
     fallbackSrc: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/canva/canva-original.svg',
     color: '#00c4cc',
   },
+  ChatGPT: { src: openai, color: '#74aa9c' },
+  Claude: { src: 'https://cdn.simpleicons.org/claude/D97757', color: '#d97757' },
+  Gemini: { src: 'https://cdn.simpleicons.org/googlegemini/8E75B2', color: '#8e75b2' },
+  'GitHub Copilot': { src: 'https://cdn.simpleicons.org/githubcopilot/000000', color: '#000000' },
 }
 
 export const contactBrandIcons: Record<string, { src: string; slug: string; color: string }> = {

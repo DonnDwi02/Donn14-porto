@@ -307,6 +307,16 @@ export const portfolio = {
           { name: 'Vercel', icon: Zap },
         ],
       },
+      {
+        title: 'AI Tools',
+        description: 'Asisten AI untuk membantu proses belajar dan pengembangan.',
+        items: [
+          { name: 'ChatGPT', icon: Code2 },
+          { name: 'Claude', icon: Code2 },
+          { name: 'Gemini', icon: Code2 },
+          { name: 'GitHub Copilot', icon: Github },
+        ],
+      },
     ],
   },
   projects: {
