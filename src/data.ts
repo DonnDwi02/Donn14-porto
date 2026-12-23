@@ -16,9 +16,12 @@ import {
   Wind,
   Zap,
 } from 'lucide-react'
-import smkLogo from './assets/portfolio/smk-logo.webp'
-import smpLogo from './assets/portfolio/smp-negeri-2-wlingi.webp'
-import tutWuriLogo from './assets/portfolio/tut-wuri-handayani.webp'
+import smkLogo from './assets/portfolio/smk-logo-128.webp'
+import smkLogo2x from './assets/portfolio/smk-logo-192.webp'
+import smpLogo from './assets/portfolio/smp-negeri-2-wlingi-128.webp'
+import smpLogo2x from './assets/portfolio/smp-negeri-2-wlingi-192.webp'
+import tutWuriLogo from './assets/portfolio/tut-wuri-handayani-128.webp'
+import tutWuriLogo2x from './assets/portfolio/tut-wuri-handayani-192.webp'
 import musicMagnolia from './assets/portfolio/music-magnolia.webp'
 import musicMulto from './assets/portfolio/music-multo.webp'
 import musicHer from './assets/portfolio/music-her.webp'
@@ -135,6 +138,7 @@ export const portfolio = {
         period: '2025 — sekarang',
         title: 'SMKS PGRI WLINGI',
         logo: smkLogo,
+        logo2x: smkLogo2x,
         logoAlt: 'Logo SMKS PGRI Wlingi',
         description:
           'Kelas XI, menempuh pendidikan SMK jurusan Rekayasa Perangkat Lunak (RPL). Belum ada pengalaman kerja penuh waktu; fokus saat ini belajar dan menjalani PKL.',
@@ -144,6 +148,7 @@ export const portfolio = {
         period: '2022 — 2025',
         title: 'SMP NEGERI 2 WLINGI',
         logo: smpLogo,
+        logo2x: smpLogo2x,
         logoAlt: 'Logo SMP Negeri 2 Wlingi',
         description: 'Melanjutkan pendidikan menengah pertama di SMPN WLINGI 02.',
         technologies: [],
@@ -152,6 +157,7 @@ export const portfolio = {
         period: '2016 — 2022',
         title: 'SDN WLINGI 02',
         logo: tutWuriLogo,
+        logo2x: tutWuriLogo2x,
         logoAlt: 'Logo Tut Wuri Handayani',
         description: 'Memulai pendidikan dasar di SDN WLINGI 02.',
         technologies: [],
@@ -323,8 +329,44 @@ export const portfolio = {
     section: { number: '05', label: 'PORTOFOLIO', title: 'Proyek Pilihan' },
     items: [
       {
-        id: 'jastip-bydsi',
+        id: 'the-last-night',
         number: '01',
+        title: 'The Last Night',
+        category: 'Project Tim · Pengembangan Game',
+        year: 'Desember 2026',
+        tagline: 'Menelusuri misteri di balik pintu sebuah mansion',
+        description:
+          'Game horor 3D di browser. Pemain menjelajahi rumah tua, mencari petunjuk, dan menggunakan kamera untuk menghadapi hantu.',
+        role: 'Saya mengembangkan mekanik permainan bersama tim, termasuk interaksi pemain dengan lingkungan, penggunaan kamera, dan alur akhir cerita.',
+        image: '/the-last-night-liart.webp',
+        imageAlt: 'Menu utama The Last Night dengan latar rumah tua berkabut di malam hari',
+        imageWidth: 1440,
+        imageHeight: 900,
+        url: 'https://the-last-night-liart.vercel.app/',
+        repository: 'https://github.com/DonnDwi02/The-Last-Night.git',
+        technologies: ['Three.js', 'TypeScript', 'Vite'],
+      },
+      {
+        id: 'aan-wedding-invitation',
+        number: '02',
+        title: 'Undangan Pernikahan Anif & Anindita',
+        category: 'Undangan Digital · Pengembangan Web',
+        year: 'Desember 2026',
+        tagline: 'Undangan bernuansa Jawa dengan ornamen bunga dan aksen emas',
+        description:
+          'Tamu dapat melihat jadwal dan lokasi acara, membaca kisah pasangan, serta menjelajahi galeri foto dengan iringan musik.',
+        role: 'Saya merancang tampilan undangan untuk ponsel dan desktop serta membuat galeri dan pemutar musik. Saya juga membuat demo konfirmasi kehadiran dan buku ucapan yang menyimpan data di browser tamu.',
+        image: '/aan-wedding-invitation.webp',
+        imageAlt: 'Sampul undangan Anif dan Anindita dengan bingkai emas dan bunga merah',
+        imageWidth: 1440,
+        imageHeight: 900,
+        url: 'https://aan-wedding-invitation.vercel.app/',
+        repository: 'https://github.com/donyristanto/Undangan-Pernikahan-Test.git',
+        technologies: ['TypeScript', 'Vite', 'CSS'],
+      },
+      {
+        id: 'jastip-bydsi',
+        number: '03',
         title: 'Jastip byDSI',
         category: 'Project Unggulan · Pengembangan Web',
         year: 'Mei 2026',
@@ -343,7 +385,7 @@ export const portfolio = {
       },
       {
         id: 'donn14-portfolio',
-        number: '02',
+        number: '04',
         title: 'Portofolio Donn14',
         category: 'Project Pribadi · Portofolio Web',
         year: 'Desember 2026',
