@@ -1,8 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
   Braces,
+  ChevronLeft,
+  ChevronRight,
   CloudUpload,
   Clock3,
   Database,
@@ -21,7 +23,6 @@ import { portfolio } from './data'
 import { AboutTicker } from './components/AboutTicker'
 import { LoadingScreen } from './components/LoadingScreen'
 import { contactBrandIcons, techBrandIcons } from './brandIcons'
-import { DeferredSection } from './components/DeferredSection'
 import { Reveal } from './components/Reveal'
 import { SectionHeading } from './components/SectionHeading'
 
@@ -51,7 +52,9 @@ function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) =
         <Experience />
         <Journey />
         <Skills />
-        <FunFacts />
+        <Suspense fallback={<div id="fun-facts" className="section-space" role="status">Memuat Fun Facts?</div>}>
+          <LazyFunFacts />
+        </Suspense>
         <Projects onOpenProject={onOpenProject} />
         <Contact />
       </main>
@@ -62,46 +65,6 @@ function PortfolioHome({ onOpenProject }: { onOpenProject: (projectId: string) =
 
 const githubProfile = portfolio.links.github
 const navigation = portfolio.navigation
-
-function Reveal({
-  children,
-  className = '',
-}: {
-  children: ReactNode
-  className?: string
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(
-    () =>
-      typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      !('IntersectionObserver' in window),
-  )
-
-  useEffect(() => {
-    const element = ref.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting)
-      },
-      { threshold: 0.18, rootMargin: '0px 0px -6% 0px' },
-    )
-
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div
-      ref={ref}
-      className={`reveal${visible ? ' reveal-visible' : ''}${className ? ` ${className}` : ''}`}
-    >
-      {children}
-    </div>
-  )
-}
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -278,29 +241,6 @@ function Navbar() {
         </nav>
       </div>
     </header>
-  )
-}
-
-function SectionHeading({
-  number,
-  label,
-  title,
-  description,
-}: {
-  number: string
-  label: string
-  title: string
-  description?: string
-}) {
-  return (
-    <div className="section-heading">
-      <div className="section-label">
-        <span>{number}</span>
-        <span>{label}</span>
-      </div>
-      <h2>{title}</h2>
-      {description && <p>{description}</p>}
-    </div>
   )
 }
 
@@ -703,6 +643,33 @@ function Skills() {
 
 function Projects({ onOpenProject }: { onOpenProject: (projectId: string) => void }) {
   const [technology, setTechnology] = useState(portfolio.ui.allProjects)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [canPrev, setCanPrev] = useState(false)
+  const [canNext, setCanNext] = useState(false)
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const update = () => {
+      setCanPrev(track.scrollLeft > 1)
+      setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1)
+    }
+    track.scrollLeft = 0
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(track)
+    track.addEventListener('scroll', update)
+    return () => {
+      observer.disconnect()
+      track.removeEventListener('scroll', update)
+    }
+  }, [technology])
+
+  const slide = (direction: number) => {
+    const track = trackRef.current
+    if (!track || track.children.length < 2) return
+    const step = track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left
+    track.scrollBy({ left: direction * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
   const technologies = [portfolio.ui.allProjects, ...new Set(portfolio.projects.items.flatMap((project) => project.technologies))]
   const projects = portfolio.projects.items.filter((project) => technology === portfolio.ui.allProjects || project.technologies.includes(technology))
 
@@ -714,7 +681,7 @@ function Projects({ onOpenProject }: { onOpenProject: (projectId: string) => voi
           <div className="project-filters" aria-label={portfolio.ui.projectFiltersLabel}>
             {technologies.map((item) => <button key={item} type="button" aria-pressed={technology === item} onClick={() => setTechnology(item)}>{item}</button>)}
           </div>
-          <div className="projects-grid">{projects.map((project) => <article className="project-card" key={project.id}>
+          <div className="projects-grid" ref={trackRef}>{projects.map((project) => <article className="project-card" key={project.id}>
             <a
               className="project-preview project-image-preview"
               href={`?project=${encodeURIComponent(project.id)}`}
@@ -744,12 +711,23 @@ function Projects({ onOpenProject }: { onOpenProject: (projectId: string) => voi
                 <a className="project-link" href={`?project=${encodeURIComponent(project.id)}`} onClick={(event) => { event.preventDefault(); onOpenProject(project.id) }}>
                   {portfolio.ui.projectDetails} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
+                {project.repository && (
+                  <a className="project-open" href={project.repository} target="_blank" rel="noreferrer" aria-label={`${portfolio.ui.openRepository}: ${project.title}`}>
+                    <Github size={15} aria-hidden="true" />
+                  </a>
+                )}
                 <a className="project-open" href={project.url} target="_blank" rel="noreferrer" aria-label={`${portfolio.ui.viewProject}: ${project.title}`}>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </div>
             </div>
           </article>)}</div>
+          {(canPrev || canNext) && (
+            <div className="project-controls">
+              <button type="button" aria-label="Proyek sebelumnya" disabled={!canPrev} onClick={() => slide(-1)}><ChevronLeft size={18} /></button>
+              <button type="button" aria-label="Proyek berikutnya" disabled={!canNext} onClick={() => slide(1)}><ChevronRight size={18} /></button>
+            </div>
+          )}
         </Reveal>
       </div>
     </section>
@@ -891,7 +869,9 @@ export default function App() {
         {portfolio.ui.skipLink}
       </a>
       {selectedProject ? (
-        <ProjectDetail project={selectedProject} onBack={backToProjects} />
+        <Suspense fallback={<div className="page-width section-space" role="status">Memuat detail proyek?</div>}>
+          <LazyProjectDetail project={selectedProject} onBack={backToProjects} />
+        </Suspense>
       ) : (
         <PortfolioHome onOpenProject={openProject} />
       )}

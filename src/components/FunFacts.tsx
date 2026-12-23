@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { portfolio } from '../data'
 import { Reveal } from './Reveal'
@@ -84,15 +84,19 @@ export default function FunFacts() {
   const playRetryTargetRef = useRef<string | null>(null)
   const playRetryCountRef = useRef(0)
   const isSeekingRef = useRef(false)
-  activeTrackIndexRef.current = activeTrackIndex
   const playbackPositionRef = useRef(playbackPosition)
-  playbackPositionRef.current = playbackPosition
   const activeTrack = musicTracks[activeTrackIndex]
+  useEffect(() => {
+    activeTrackIndexRef.current = activeTrackIndex
+  }, [activeTrackIndex])
+  useEffect(() => {
+    playbackPositionRef.current = playbackPosition
+  }, [playbackPosition])
   const resumeSpotify = (controller: SpotifyEmbedController) => {
     if (controller.resume) controller.resume()
     else controller.play()
   }
-  const loadAndPlayTrack = (controller: SpotifyEmbedController, track: (typeof musicTracks)[number]) => {
+  const loadAndPlayTrack = useCallback((controller: SpotifyEmbedController, track: (typeof musicTracks)[number]) => {
     if (playRetryTimerRef.current !== null) window.clearTimeout(playRetryTimerRef.current)
     playRetryTargetRef.current = track.spotifyId
     playRetryCountRef.current = 0
@@ -125,7 +129,7 @@ export default function FunFacts() {
     }
 
     playRetryTimerRef.current = window.setTimeout(attemptPlay, 500)
-  }
+  }, [])
 
   const confirmTrackPlayback = (playingURI?: string) => {
     const uriParts = playingURI?.split(':') ?? []
@@ -360,9 +364,9 @@ export default function FunFacts() {
       spotifyControllerRef.current?.destroy()
       spotifyControllerRef.current = null
     }
-  }, [])
+  }, [loadAndPlayTrack, musicTracks])
 
-  const selectTrack = (index: number) => {
+  const selectTrack = useCallback((index: number) => {
     activeTrackIndexRef.current = index
     lastAutoAdvancedTrackRef.current = null
     playbackStateRef.current = null
@@ -381,7 +385,7 @@ export default function FunFacts() {
     } else {
       setIsPlaying(false)
     }
-  }
+  }, [loadAndPlayTrack, musicTracks])
 
   const togglePlayback = () => {
     const controller = spotifyControllerRef.current
@@ -398,16 +402,19 @@ export default function FunFacts() {
     }
   }
 
-  const skipPrevious = () => {
+  const skipPrevious = useCallback(() => {
     if (playbackPosition > 3) {
       spotifyControllerRef.current?.restart()
       setPlaybackPosition(0)
       return
     }
     selectTrack((activeTrackIndex - 1 + musicTracks.length) % musicTracks.length)
-  }
+  }, [activeTrackIndex, musicTracks, playbackPosition, selectTrack])
 
-  const skipNext = () => selectTrack((activeTrackIndex + 1) % musicTracks.length)
+  const skipNext = useCallback(
+    () => selectTrack((activeTrackIndex + 1) % musicTracks.length),
+    [activeTrackIndex, musicTracks, selectTrack],
+  )
 
   useEffect(() => {
     if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return
@@ -476,7 +483,7 @@ export default function FunFacts() {
       session.metadata = null
       session.playbackState = 'none'
     }
-  }, [])
+  }, [musicTracks, skipNext, skipPrevious])
 
   useEffect(() => {
     if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return
