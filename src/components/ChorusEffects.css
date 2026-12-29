@@ -1,0 +1,332 @@
+.lyric-tail { white-space: nowrap; }
+.accent-bloom { --spark-color: #ffe0cf; --spark-glow: #ee8577; --spark-ink: #922c4a; }
+.accent-echo { --spark-color: #ffa29b; --spark-glow: #dc324c; --spark-ink: #9b1632; }
+.accent-tide { --spark-color: #e0ffff; --spark-glow: #55cedf; --spark-ink: #136780; }
+.accent-city { --spark-color: #ffdb91; --spark-glow: #ff985d; --spark-ink: #972f08; }
+.lyric-accent {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: .38em;
+  vertical-align: -.17em;
+  overflow: visible;
+  fill: currentColor;
+  color: var(--spark-color, #fff3ce);
+  opacity: 0;
+  transform: scale(.12) rotate(-45deg);
+  transition: opacity 230ms ease, transform 300ms ease, filter 240ms ease;
+}
+.lyric-accent[data-phase='rising'] {
+  opacity: .55;
+  transform: scale(.62) rotate(-16deg);
+  transition-duration: 650ms;
+}
+.lyric-accent[data-phase='lit'] {
+  opacity: 1;
+  transform: scale(1) rotate(0);
+  filter: drop-shadow(0 0 .13em var(--spark-glow, #ffda83)) drop-shadow(0 0 .42em var(--spark-glow, #ffae55));
+  transition-duration: 250ms;
+}
+.lyric-accent[data-phase='lit'] > g {
+  transform-origin: center;
+  animation: lyric-shimmer 1.2s ease-in-out infinite alternate paused;
+}
+[data-playing='true'] .lyric-accent[data-phase='lit'] > g { animation-play-state: running; }
+:root[data-theme='light'] .lyric-accent { color: var(--spark-ink, #bc6913); }
+@keyframes lyric-shimmer { to { transform: scale(.86); opacity: .86; } }
+
+.chorus-scene {
+  --glint: #fff3d0;
+  --haze: #ed684140;
+  --sunset: #d22f1f87;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 43% 85% at -9% 18%, var(--haze), transparent),
+    radial-gradient(ellipse 32% 70% at 104% 79%, var(--haze), transparent),
+    radial-gradient(ellipse 36% 58% at 98% 0%, var(--sunset), transparent),
+    radial-gradient(ellipse 40% 55% at 0% 100%, var(--sunset), transparent);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 750ms ease-in-out, visibility 0s 750ms;
+}
+:root[data-theme='light'] .chorus-sky { --glint: #ae6011; --haze: #ffa86245; --sunset: #ef533d85; }
+.chorus-scene[data-phase='rising'] { visibility: visible; opacity: .62; transition: opacity 800ms ease-in; }
+.chorus-scene[data-phase='lit'] { visibility: visible; opacity: 1; transition: opacity 650ms ease-out; }
+
+/* Her */
+.her-tree {
+  position: absolute;
+  bottom: -2%;
+  left: -.8%;
+  width: clamp(103px, 13.5vw, 260px);
+  max-height: 56vh;
+  transform: translate(-30%, 8%) rotate(-6deg);
+  transform-origin: bottom left;
+  transition: transform 950ms ease;
+  filter: drop-shadow(0 3px 6px #531b1445);
+}
+.her-tree-far { inset: -2% -.8% auto auto; rotate: 180deg; transform-origin: center; }
+.chorus-sky:not([data-phase='off']) .her-tree { transform: none; transition: transform 1.8s cubic-bezier(.15,.75,.24,1); }
+.her-tree use[href='#her-flower'] { transform: scale(.12); transition: transform 800ms ease-out; }
+.chorus-sky:not([data-phase='off']) .her-tree use[href='#her-flower'] { transform: scale(1); }
+.chorus-sky::before {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  color: var(--glint);
+  background:
+    radial-gradient(1px at 6% 34%, currentColor, transparent),
+    radial-gradient(1.6px at 26% 74%, currentColor, transparent),
+    radial-gradient(2px at 61% 15%, currentColor, transparent),
+    radial-gradient(1.5px at 88% 55%, currentColor, transparent),
+    radial-gradient(1.3px at 46% 47%, currentColor, transparent),
+    radial-gradient(1px at 72% 88%, currentColor, transparent);
+  background-size: 123px 143px, 148px 136px, 172px 219px, 133px 114px, 196px 110px, 157px 187px;
+  mask-image: radial-gradient(ellipse closest-side, transparent 65%, #000 103%);
+  transform: scale(.91);
+  transition: transform 1.4s cubic-bezier(.19,1,.32,1);
+}
+.chorus-sky:not([data-phase='off'])::before { transform: scale(1); }
+.chorus-sky .spark {
+  position: absolute;
+  fill: var(--glint);
+  filter: drop-shadow(0 0 5px #ffb265);
+  transform: translate(-50%, -50%) scale(0) rotate(-50deg);
+  transition: transform 400ms ease;
+}
+.chorus-sky:not([data-phase='off']) .spark {
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 720ms cubic-bezier(.18,.72,.24,1) var(--delay);
+}
+.chorus-sky[data-phase='lit'] .spark path {
+  transform-origin: center;
+  animation: sky-glimmer 1.5s ease-in-out var(--delay) infinite alternate;
+}
+.chorus-sky i {
+  position: absolute;
+  width: clamp(60px, 10vw, 160px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--glint), transparent);
+  box-shadow: 0 0 8px #ffd6a252;
+  opacity: 0;
+}
+.chorus-sky i:first-of-type { top: 4%; left: 21%; }
+.chorus-sky[data-phase='lit'] i { animation: sky-trail 1.45s ease-out both; }
+
+@keyframes sky-glimmer { to { opacity: .42; transform: scale(.58) rotate(15deg); } }
+@keyframes sky-trail {
+  from { transform: rotate(-29deg) translateX(0); opacity: 0; }
+  24% { opacity: .9; }
+  to { transform: rotate(-29deg) translateX(-34vw); opacity: 0; }
+}
+@media (max-width: 680px) {
+  .chorus-sky .spark { max-width: 3.4vw; }
+  .chorus-sky i { width: 14vw; }
+}
+
+.echo-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--glint);
+  stroke-width: .75px;
+  opacity: .48;
+}
+.echo-lines path, .tide-waves path { vector-effect: non-scaling-stroke; }
+
+/* Magnolia */
+.chorus-bloom { --haze: #ec73804d; --sunset: #ffbd6261; }
+.magnolia-branch {
+  position: absolute;
+  bottom: -1%;
+  left: -1%;
+  width: clamp(94px, 15vw, 250px);
+  transform-origin: bottom left;
+  transform: translate(-15%, 18%) rotate(-12deg);
+  transition: transform 1.6s cubic-bezier(.15,.82,.3,1), filter .65s ease;
+}
+.chorus-bloom[data-phase='lit'] .magnolia-branch { transform: none; }
+.falling-petal {
+  position: absolute;
+  top: -5%;
+  width: clamp(7px, .83vw, 16px);
+  aspect-ratio: .6;
+  border-radius: 90% 15% 75% 18%;
+  background: linear-gradient(120deg, #fff1d9 12%, #ffc3b1 50%, #d75c7f 98%);
+  box-shadow: inset 1px 0 2px #fff6, 0 0 12px #ffbaa635;
+  animation: petal-drift linear infinite;
+}
+.falling-petal:nth-child(3n) { filter: blur(1.6px); }
+@keyframes petal-drift {
+  0% { transform: translate(0, 0) rotate(20deg); opacity: 0; }
+  21% { transform: translate(-1.5vw, 23vh) rotate(93deg); opacity: .87; }
+  54% { transform: translate(1vw, 58vh) rotate(192deg) rotateY(65deg); }
+  80% { transform: translate(-1vw, 89vh) rotate(305deg); opacity: .76; }
+  100% { transform: translate(2vw, 110vh) rotate(350deg); opacity: 0; }
+}
+
+/* Multo */
+.chorus-echo { --haze: #95062b56; --sunset: #61001e85; --glint: #ef5257; }
+.echo-mist {
+  position: absolute;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 22% 12% at 10% 50%, #e5616d52, transparent),
+    radial-gradient(ellipse 28% 18% at 95% 22%, #ad519747, transparent),
+    radial-gradient(ellipse 28% 8% at 26% 94%, #df535455, transparent);
+  animation: echo-mist 7s ease-in-out infinite alternate;
+}
+@keyframes echo-mist { to { transform: translate(4%, -8%) skewY(-4deg); } }
+.echo-door {
+  position: absolute;
+  bottom: 7%;
+  left: 2%;
+  width: clamp(24px, 3.6vw, 66px);
+  aspect-ratio: .5;
+  background: linear-gradient(#fff2ba, #fc5950 65%, #ce0f22);
+  box-shadow: 0 0 7px #e63435, 0 0 42px #f3294299;
+  perspective: 180px;
+  transition: filter .65s ease;
+}
+.echo-door::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: -300%;
+  width: 400%;
+  height: 10vh;
+  clip-path: polygon(15% 0, 25% 0, 100% 100%, 12% 100%);
+  background: linear-gradient(#ff513abe, transparent);
+}
+.echo-door i {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  background: linear-gradient(90deg, #360817, #79132b);
+  border: 1px solid #ff837f;
+  transition: transform 2.8s cubic-bezier(.15,.7,.3,1);
+}
+.echo-door i::before {
+  content: '';
+  position: absolute;
+  top: 51%;
+  right: 8%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffb896;
+}
+.chorus-echo[data-phase='lit'] .echo-door i { transform: rotateY(-56deg); }
+.echo-lines { animation: echo-sway 5s ease-in-out infinite alternate; }
+@keyframes echo-sway { to { transform: translateX(1.5%); opacity: .14; } }
+
+/* To The Bone */
+.chorus-tide { --haze: #147da755; --sunset: #83d3dc52; }
+.tide-moon {
+  position: absolute;
+  top: 12%;
+  right: 2%;
+  width: clamp(26px, 3.8vw, 70px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 30%, #fffde6, #fee4b2 72%, #ecab6e);
+  box-shadow: 0 0 22px #ffe1a88a, 0 0 72px #8ce2fa;
+  transform: translateY(60%);
+  transition: transform 3s ease-out, filter .65s ease;
+}
+.chorus-tide[data-phase='lit'] .tide-moon { transform: none; }
+.tide-moon::after {
+  content: '';
+  position: absolute;
+  inset: 117% -30% -120%;
+  background: repeating-linear-gradient(#fdd79d 0 1.5px, transparent 1.5px 6px);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 70%);
+  animation: moon-reflection 3s ease-in-out infinite alternate;
+}
+@keyframes moon-reflection { to { transform: scaleX(.65) skewX(9deg); } }
+.tide-waves {
+  position: absolute;
+  bottom: -1%;
+  left: -25%;
+  width: 155%;
+  height: clamp(65px, 10vh, 128px);
+  fill: none;
+  stroke: #99eeff;
+  stroke-width: 1;
+  opacity: .58;
+  mask-image: linear-gradient(transparent, #000 70%);
+  animation: tide-roll 8s ease-in-out infinite alternate;
+}
+.tide-waves:last-child { animation-direction: alternate-reverse; animation-duration: 10s; stroke: #6091fe; height: 8vh; }
+@keyframes tide-roll { from { transform: translate(-16%, 6%); } to { transform: translate(14%, -12%); } }
+:root[data-theme='light'] .tide-waves { stroke: #067494; }
+:root[data-theme='light'] .tide-moon { box-shadow: 0 0 24px #eda153ad; }
+
+/* Good Life */
+.chorus-city { --haze: #468bda42; --sunset: #f8a76e55; }
+.city-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(136px, 18vw, 244px);
+  mask-image: linear-gradient(to right, #000 12%, #000a 40%, transparent 99%);
+  transform: translateY(60%);
+  transition: transform 1.1s cubic-bezier(.2,.7,.25,1), filter .65s ease;
+}
+.city-far { left: auto; right: 0; scale: -1 1; width: clamp(112px, 15vw, 195px); }
+.chorus-city:not([data-phase='off']) .city-silhouette { transform: none; }
+.city-trails {
+  position: absolute;
+  inset: auto 0 0;
+  height: 32px;
+  background: linear-gradient(transparent, #12203380);
+}
+.city-trails i {
+  position: absolute;
+  top: 53%;
+  width: 29%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffad71 86%, #fff1ca);
+  filter: drop-shadow(0 0 3px #ff884b);
+  animation: highway 4.2s ease-in-out infinite;
+}
+.city-trails i:nth-child(2) {
+  top: 76%;
+  background: linear-gradient(90deg, #e5faff, #80c8fc 15%, transparent);
+  filter: drop-shadow(0 0 3px #75caff);
+  animation-delay: -2.1s;
+  animation-direction: reverse;
+}
+@keyframes highway { from { transform: translateX(-110%); } 70%, to { transform: translateX(356%); } }
+
+/* Let the corner details catch the light as the matching lyric lands. */
+.chorus-bloom[data-highlight] .magnolia-branch { filter: drop-shadow(0 0 7px #ffb79799); }
+.chorus-echo[data-highlight] .echo-door { filter: drop-shadow(0 0 10px #ff533ecc); }
+.chorus-tide[data-highlight] .tide-moon { filter: drop-shadow(0 0 12px #fff1c0c9); }
+.chorus-city[data-highlight] .city-silhouette { filter: brightness(1.45) drop-shadow(0 -2px 6px #78c5ff4d); }
+
+.chorus-scene:is([data-playing='false'], [data-phase='off']) *,
+.chorus-scene:is([data-playing='false'], [data-phase='off']) .tide-moon::after { animation-play-state: paused !important; }
+@media (max-width: 1200px) {
+  .her-tree { width: 108px; left: -15px; }
+  .her-tree-far { right: -15px; left: auto; }
+}
+@media (max-width: 680px) {
+  .her-tree { width: 82px; bottom: -13px; left: -11px; }
+  .her-tree-far { inset: -10px -4px auto auto; }
+  .magnolia-branch { left: -12px; width: clamp(106px, 30vw, 132px); }
+  .echo-door { left: 4px; bottom: 5%; width: 27px; }
+  .tide-moon { right: 1.2%; top: 10%; width: 32px; }
+  .tide-waves, .tide-waves:last-child { height: clamp(62px, 8vh, 84px); }
+  .falling-petal { width: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chorus-scene *, .lyric-accent > g, .tide-moon::after { animation: none !important; }
+  .chorus-sky i, .city-trails i { display: none; }
+}

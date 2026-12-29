@@ -33,6 +33,12 @@ import toTheBoneAudio from './assets/music/to-the-bone.mp3'
 import herAudio from './assets/music/her.mp3'
 import goodLifeAudio from './assets/music/good-life.mp3'
 
+export type ChorusEffect = {
+  theme: 'bloom' | 'echo' | 'tide' | 'sky' | 'city'
+  // Seconds in the supplied recordings. Each accent lights up one lyric line.
+  sections: [start: number, end: number, ...accents: number[]][]
+}
+
 export const portfolio = {
   name: 'Donn14',
   metadata: {
@@ -192,6 +198,19 @@ export const portfolio = {
           artist: 'Magnolia Celebration',
           audio: magnoliaAudio,
           lyricsId: 10446731,
+          effect: {
+            theme: 'bloom',
+            sections: [
+              [9.6, 31.79, 11.9, 22.4, 28.4],
+              [57.09, 71.71, 59.8, 66.8],
+              [103.4, 115.6, 106.1, 112.2],
+              [117.78, 145.82, 120, 128, 133.5, 144.2],
+              [152.75, 175.23, 158.4, 163, 173.5],
+              [186.25, 200.6, 188, 193.3, 197.6],
+              [208.28, 216.5, 210.2, 214.3],
+              [230.73, 245, 233.8, 239.2],
+            ],
+          } satisfies ChorusEffect,
           cover: musicMagnolia,
           color: '#d6a34a',
           aura: '#c44350',
@@ -203,6 +222,17 @@ export const portfolio = {
           artist: 'Cup of Joe',
           audio: multoAudio,
           lyricsId: 16638952,
+          effect: {
+            theme: 'echo',
+            sections: [
+              [59.78, 78.06, 62, 71.1, 76.1],
+              [96.67, 110.6, 100.1, 108.4],
+              [115.06, 128.73, 116.6, 121.8, 125.7],
+              [133.36, 184.09, 134.9, 145.1, 148.3, 155.6, 159.9, 168.7, 172.3, 181],
+              [188.89, 208.44, 190.2, 200.1, 203.9],
+              [212.62, 227.1, 214, 222.7],
+            ],
+          } satisfies ChorusEffect,
           cover: musicMulto,
           color: '#e56068',
           aura: '#753058',
@@ -214,6 +244,21 @@ export const portfolio = {
           artist: 'Pamungkas',
           audio: toTheBoneAudio,
           lyricsId: 12606394,
+          effect: {
+            theme: 'tide',
+            sections: [
+              [34.26, 41.37, 36, 40.2],
+              [58.69, 75.87, 60.4, 64.1, 71],
+              [105.06, 135.64, 106.6, 109.9, 116.8, 120.1, 130.2],
+              [144.97, 162.93, 147, 160.4],
+              [172.97, 193.43, 174.8, 178, 184.9, 188.3, 191.5],
+              [200.34, 215.82, 202.1, 208.8, 212.7],
+              [241.96, 275.58, 243.6, 247.2, 253.6, 257.5, 268],
+              [282.57, 295.94, 284, 290.4],
+              [309.07, 328.95, 311.2, 317.9, 324.9],
+              [336.51, 346.73, 338.6, 345.1],
+            ],
+          } satisfies ChorusEffect,
           cover: musicToTheBone,
           color: '#92b4ce',
           aura: '#c99745',
@@ -225,8 +270,16 @@ export const portfolio = {
           artist: 'JVKE',
           audio: herAudio,
           lyricsId: 22062931,
-          // Vocal onset of the held "her" in each "'Til I found her" line.
-          lyricStarTimes: [33.43, 53.55, 113.43, 133.55, 146.85, 153.43],
+          effect: {
+            theme: 'sky',
+            sections: [
+              [31.7, 44.94, 33.43, 40.2],
+              [51.28, 60.06, 53.55],
+              [111.7, 124.98, 113.43, 120.2],
+              [131.28, 137.43, 133.55],
+              [144.67, 158.36, 146.85, 153.43],
+            ],
+          } satisfies ChorusEffect,
           cover: musicHer,
           color: '#e5836c',
           aura: '#dcb477',
@@ -238,6 +291,19 @@ export const portfolio = {
           artist: 'G-Eazy, Kehlani',
           audio: goodLifeAudio,
           lyricsId: 1017440,
+          effect: {
+            theme: 'city',
+            sections: [
+              [0.46, 15.69, 2.6, 9.1, 14.4],
+              [22.44, 34.69, 24.1, 27.1, 32.3],
+              [45.22, 53.87, 46.8, 52.6],
+              [69.2, 84.32, 71.3, 77.4, 83],
+              [90.75, 103.47, 92.6, 95.9, 101.3],
+              [137.83, 152.97, 140.2, 146.2, 151.6],
+              [159.66, 180.53, 161.6, 164.5, 169.9, 173.4, 179.2],
+              [189.4, 220.23, 193.6, 196.3, 198.8, 207.4, 210.3, 218.6],
+            ],
+          } satisfies ChorusEffect,
           cover: musicGoodLife,
           color: '#9bc9e8',
           aura: '#5269af',
