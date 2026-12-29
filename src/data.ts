@@ -26,7 +26,12 @@ import musicMagnolia from './assets/portfolio/music-magnolia.webp'
 import musicMulto from './assets/portfolio/music-multo.webp'
 import musicHer from './assets/portfolio/music-her.webp'
 import musicGoodLife from './assets/portfolio/music-good-life.webp'
-import musicClarity from './assets/portfolio/music-clarity.webp'
+import musicToTheBone from './assets/portfolio/music-to-the-bone.jpg'
+import magnoliaAudio from './assets/music/magnolia.mp3'
+import multoAudio from './assets/music/multo.mp3'
+import toTheBoneAudio from './assets/music/to-the-bone.mp3'
+import herAudio from './assets/music/her.mp3'
+import goodLifeAudio from './assets/music/good-life.mp3'
 
 export const portfolio = {
   name: 'Donn14',
@@ -185,47 +190,59 @@ export const portfolio = {
         {
           title: 'Magnolia',
           artist: 'Magnolia Celebration',
-          spotifyId: '3JkDuxcnIzBUngCk6peKZi',
-          previewStart: 0,
+          audio: magnoliaAudio,
+          lyricsId: 10446731,
           cover: musicMagnolia,
           color: '#d6a34a',
+          aura: '#c44350',
+          driftSeconds: 13,
           duration: 256,
         },
         {
           title: 'Multo',
           artist: 'Cup of Joe',
-          spotifyId: '5tlb0AxuzsMWL2GtEppXGX',
-          previewStart: 0,
+          audio: multoAudio,
+          lyricsId: 16638952,
           cover: musicMulto,
-          color: '#b85268',
-          duration: 237,
+          color: '#e56068',
+          aura: '#753058',
+          driftSeconds: 17,
+          duration: 240,
+        },
+        {
+          title: 'To The Bone',
+          artist: 'Pamungkas',
+          audio: toTheBoneAudio,
+          lyricsId: 12606394,
+          cover: musicToTheBone,
+          color: '#92b4ce',
+          aura: '#c99745',
+          driftSeconds: 16,
+          duration: 353,
         },
         {
           title: 'Her',
           artist: 'JVKE',
-          spotifyId: '5zkZ5yLqD5TLXQfl29d8iT',
-          previewStart: 0,
+          audio: herAudio,
+          lyricsId: 22062931,
+          // Vocal onset of the held "her" in each "'Til I found her" line.
+          lyricStarTimes: [33.43, 53.55, 113.43, 133.55, 146.85, 153.43],
           cover: musicHer,
-          color: '#828dbb',
+          color: '#e5836c',
+          aura: '#dcb477',
+          driftSeconds: 15,
           duration: 171,
         },
         {
           title: 'Good Life',
           artist: 'G-Eazy, Kehlani',
-          spotifyId: '0Oa9mHOnH14GZ4toWwkf4c',
-          previewStart: 0,
+          audio: goodLifeAudio,
+          lyricsId: 1017440,
           cover: musicGoodLife,
-          color: '#d28b42',
+          color: '#9bc9e8',
+          aura: '#5269af',
+          driftSeconds: 9,
           duration: 225,
-        },
-        {
-          title: 'Clarity',
-          artist: 'Zedd, Foxes',
-          spotifyId: '60wwxj6Dd9NJlirf84wr2c',
-          previewStart: 0,
-          cover: musicClarity,
-          color: '#5a9ec3',
-          duration: 271,
         },
       ],
     },
