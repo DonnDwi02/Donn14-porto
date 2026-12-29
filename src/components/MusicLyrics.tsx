@@ -1,33 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { createPortal } from 'react-dom'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import type { ChorusEffect } from '../data'
+import { ChorusScene, LyricAccent } from './ChorusEffects'
 import { AudioLines, Crosshair, RotateCcw, X } from 'lucide-react'
 
 type Lyric = { time: number; text: string }
 
 const lyricsCache = new Map<number, Lyric[]>()
-
-const starShape = 'M16 0C17.8 12.6 19.4 14.2 32 16C19.4 17.8 17.8 19.4 16 32C14.2 19.4 12.6 17.8 0 16C12.6 14.2 14.2 12.6 16 0Z'
-
-// Leave the middle of the viewport clear for the page and playback controls.
-const skyStars = [
-  [4, 15, 21], [12, 7, 10], [27, 3, 15], [2, 37, 9], [5, 56, 15],
-  [2, 74, 20], [7, 89, 10], [19, 96, 14], [39, 93, 8],
-  [96, 9, 16], [83, 5, 21], [69, 3, 9], [98, 25, 11], [95, 42, 20],
-  [98, 59, 10], [96, 81, 18], [88, 94, 9], [73, 97, 16],
-].map(([x, y, size], index) => (
-  <svg
-    key={index}
-    viewBox="0 0 32 32"
-    style={{ left: `${x}%`, top: `${y}%`, width: size, '--delay': `${(index * 137) % 540}ms` } as CSSProperties}
-  >
-    <path d={starShape} />
-  </svg>
-))
-
-function starPhase(time: number, peak?: number) {
-  if (peak === undefined || time < peak - 1) return 'off'
-  return time < peak - 0.25 ? 'rising' : 'lit'
-}
 
 function parseLyrics(lrc: string) {
   const lines: Lyric[] = []
@@ -43,14 +21,14 @@ function parseLyrics(lrc: string) {
 
 type MusicLyricsProps = {
   lyricsId: number
-  starTimes?: number[]
+  effect: ChorusEffect
   playing: boolean
   position: number
   duration: number
   onSeek: (seconds: number) => void
 }
 
-export function MusicLyrics({ lyricsId, starTimes, playing, position, duration, onSeek }: MusicLyricsProps) {
+export function MusicLyrics({ lyricsId, effect, playing, position, duration, onSeek }: MusicLyricsProps) {
   const [lines, setLines] = useState(() => lyricsCache.get(lyricsId))
   const [attempt, setAttempt] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -91,15 +69,13 @@ export function MusicLyrics({ lyricsId, starTimes, playing, position, duration, 
     }
   }, [lyricsId, lines, attempt])
 
+  const accents = useMemo(() => effect.sections.flatMap(([, , ...times]) => times), [effect])
   const time = position + (offset ?? 0)
   const next = lines?.findIndex(line => line.time > time) ?? 0
   const current = next < 0 ? (lines?.length ?? 0) - 1 : next - 1
-  function starForLine(index: number) {
-    if (!lines || index < 0) return
-    const end = lines[index + 1]?.time ?? duration
-    return starTimes?.find(at => at >= lines[index].time && at < end)
-  }
-  const phase = aligning ? 'off' : starPhase(time, starForLine(current))
+  const section = effect.sections.find(([start, end]) => time >= start && time < end)
+  const phase = !section || aligning ? 'off' : time < section[0] + 0.75 ? 'rising' : 'lit'
+  const highlight = phase === 'lit' && effect.theme !== 'sky' && accents.some(at => time >= at - 0.55 && time < at + 0.8)
   const follow = following && !aligning
   const tabIndex = !aligning && lines?.[current]?.text ? current : lines?.findIndex(line => line.text)
 
@@ -150,14 +126,7 @@ export function MusicLyrics({ lyricsId, starTimes, playing, position, duration, 
 
   return (
     <section className="music-lyrics" aria-label="Lirik lagu">
-      {starTimes && createPortal(
-        <div className="lyric-sky" data-phase={phase} data-playing={playing} aria-hidden="true">
-          {skyStars}
-          <i />
-          <i />
-        </div>,
-        document.getElementById('root')!,
-      )}
+      <ChorusScene theme={effect.theme} phase={phase} playing={playing} highlight={highlight} />
       <div className="lyrics-heading">
         <AudioLines size={16} aria-hidden="true" />
         <strong>Lirik</strong>
@@ -194,6 +163,8 @@ export function MusicLyrics({ lyricsId, starTimes, playing, position, duration, 
         >
           {lines.map((line, index) => {
             const active = !aligning && index === current
+            const end = lines[index + 1]?.time ?? duration
+            const peak = accents.find(at => at >= line.time && at < end)
             return (
               <button
                 key={index}
@@ -204,17 +175,13 @@ export function MusicLyrics({ lyricsId, starTimes, playing, position, duration, 
                 disabled={!line.text}
                 onClick={() => selectLine(line)}
               >
-                {line.text || <span aria-label="Musik instrumental">•••</span>}
-                {starForLine(index) !== undefined && (
-                  <svg
-                    className="lyric-star"
-                    viewBox="0 0 32 32"
-                    aria-hidden="true"
-                    data-phase={active ? phase : 'off'}
-                  >
-                    <path d={starShape} />
-                  </svg>
-                )}
+                {line.text && peak !== undefined ? (
+                  <LyricAccent
+                    theme={effect.theme}
+                    text={line.text}
+                    untilPeak={active && section ? peak - time : Infinity}
+                  />
+                ) : line.text || <span aria-label="Musik instrumental">•••</span>}
               </button>
             )
           })}

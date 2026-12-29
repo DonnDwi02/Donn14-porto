@@ -219,7 +219,7 @@ export function MusicPlayer() {
           <MusicLyrics
             key={activeTrack.audio}
             lyricsId={activeTrack.lyricsId}
-            starTimes={activeTrack.lyricStarTimes}
+            effect={activeTrack.effect}
             playing={isPlaying}
             position={playbackPosition}
             duration={playbackDuration}
